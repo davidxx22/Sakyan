@@ -149,25 +149,26 @@ button, a, input, select { -webkit-tap-highlight-color: transparent; }
 .mini-map::before { content: ""; position: absolute; inset: -18px; transform: rotate(-22deg); background: repeating-linear-gradient(90deg, transparent 0 15px, #fff 15px 17px, transparent 17px 29px), repeating-linear-gradient(0deg, transparent 0 11px, #fff 11px 13px, transparent 13px 25px), linear-gradient(90deg, transparent 55%, #c1b2f0 55% 63%, transparent 63%); }
 .mini-map .icon { position: relative; width: 23px; height: 23px; fill: #f5f0ff; }
 
-.vehicle-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.vehicle-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .home-car-section { margin-block-start: 6px; }
 .home-car-section .section-head { margin-block-end: 16px; }
 .home-vehicles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.vehicle-card { display: grid; grid-template-rows: auto 1fr; width: 100%; min-width: 0; overflow: hidden; padding: 10px; border: 1px solid var(--line); border-radius: 16px; background: var(--paper); color: var(--ink); text-align: left; transition: border-color var(--easing); }
-.vehicle-card:hover { border-color: #a88df1; }
+.vehicle-card { display: grid; grid-template-rows: auto 1fr; width: 100%; min-width: 0; overflow: hidden; padding: 12px; border: 0; border-radius: 16px; background: var(--paper); color: var(--ink); text-align: left; box-shadow: 0 4px 12px #211b361c, 0 1px 3px #211b3614; }
+:root[data-theme="dark"] .vehicle-card { box-shadow: 0 4px 12px #0006, 0 1px 3px #0004; }
 .vehicle-media { display: block; position: relative; width: 100%; aspect-ratio: 1.52; overflow: hidden; background: #e9e5ec center / cover no-repeat; }
-.vehicle-card > .vehicle-media { aspect-ratio: 1.62; border-radius: 10px; }
+.vehicle-card > .vehicle-media { aspect-ratio: 1.45; border-radius: 10px; }
 .vehicle-media.innova { background-image: url("assets/innova.jpg"); }
-.vehicle-body { display: flex; flex-direction: column; gap: 5px; min-width: 0; padding: 10px 2px 2px; }
-.vehicle-name { font-size: 18px; font-weight: 650; line-height: 1.15; letter-spacing: -.025em; overflow-wrap: anywhere; }
+.vehicle-body { display: flex; flex-direction: column; gap: 6px; min-width: 0; padding: 12px 2px 4px; }
+.vehicle-name { font-size: 20px; font-weight: 650; line-height: 1.15; letter-spacing: -.025em; overflow-wrap: anywhere; }
 .vehicle-location, .vehicle-spec { display: flex; align-items: center; gap: 4px; color: var(--muted); font-size: 12px; line-height: 1.35; }
 .vehicle-location .icon, .vehicle-spec .icon { width: 14px; height: 14px; }
 .vehicle-location span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.vehicle-card .vehicle-location { margin-block-end: 5px; }
-.vehicle-footer { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-block-start: auto; padding-block-start: 8px; border-block-start: 1px solid var(--line); }
+.vehicle-card .vehicle-location { margin-block-end: 5px; font-size: 13px; }
+.vehicle-spec { font-size: 13px; }
+.vehicle-footer { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-block-start: auto; padding-block-start: 10px; border-block-start: 1px solid var(--line); }
 .vehicle-price { margin-top: 2px; color: var(--violet-ink); font-size: 18px; font-weight: 650; line-height: 1.2; }
 .vehicle-price small { color: var(--muted); font-size: 12px; font-weight: 400; }
-.vehicle-footer .vehicle-price { margin: 0; margin-inline-start: auto; font-size: 16px; white-space: nowrap; }
+.vehicle-footer .vehicle-price { margin: 0; margin-inline-start: auto; font-size: 22px; font-weight: 750; white-space: nowrap; }
 .status { display: inline-flex; width: fit-content; align-items: center; gap: 5px; padding: 4px 8px; border-radius: 8px; background: var(--violet-soft); color: var(--violet-ink); font-size: 11px; font-weight: 650; line-height: 1.25; white-space: nowrap; }
 .status.positive { background: var(--green-soft); color: var(--green); }
 .status.warning { background: var(--amber-soft); color: var(--amber); }
@@ -176,7 +177,7 @@ button, a, input, select { -webkit-tap-highlight-color: transparent; }
 .vehicle-status { position: absolute; top: 8px; left: 8px; }
 .vehicle-grid.is-list { grid-template-columns: 1fr; }
 .is-list .vehicle-card { grid-template: 1fr / minmax(116px, 29%) minmax(0, 1fr); gap: 12px; }
-.is-list .vehicle-card > .vehicle-media { height: 100%; min-height: 110px; aspect-ratio: auto; }
+.is-list .vehicle-card > .vehicle-media { height: 100%; min-height: 124px; aspect-ratio: auto; }
 .is-list .vehicle-body { padding: 4px 4px 4px 0; }
 
 .catalog-toolbar { display: grid; gap: 12px; }
@@ -424,31 +425,35 @@ dialog[open] { animation: panel-enter 180ms ease-out both; }
   .section-head h2, .section-title { font-size: 18px; }
   .pickup-card { min-height: 76px; padding: 8px; padding-inline-end: 14px; }
   .mini-map { height: 60px; }
-  .vehicle-grid { gap: 8px; }
+  .vehicle-grid { gap: 12px; }
   .vehicle-media { border-radius: 0; }
-  .vehicle-card { padding: 8px; }
-  .vehicle-body { padding: 8px 0 2px; gap: 4px; }
-  .vehicle-name { font-size: 16px; }
+  .vehicle-card { padding: 10px; }
+  .vehicle-body { padding: 10px 0 4px; gap: 5px; }
+  .vehicle-name { font-size: 18px; }
   .vehicle-price { font-size: 16px; }
-  .vehicle-spec { font-size: 11px; }
+  .vehicle-card .vehicle-location, .vehicle-spec { font-size: 12px; }
   .vehicle-location { font-size: 11px; }
   .vehicle-spec .icon { width: 12px; height: 12px; }
   .vehicle-footer { column-gap: 6px; }
-  .vehicle-footer .vehicle-price { font-size: 14px; }
-  .vehicle-footer .vehicle-price small { font-size: 10px; }
+  .vehicle-footer .vehicle-price { font-size: 18px; }
+  .vehicle-footer .vehicle-price small { font-size: 11px; }
   .home-vehicles {
     grid-template-columns: none;
     grid-auto-flow: column;
-    grid-auto-columns: min(74%, 360px);
-    gap: 12px;
+    grid-auto-columns: min(80%, 380px);
+    gap: 14px;
     margin-inline: calc(-1 * var(--sheet-inline-padding));
+    margin-block: -6px -14px;
     padding-inline: var(--sheet-inline-padding);
+    padding-block: 6px 14px;
     overflow-x: auto;
     overscroll-behavior-x: contain;
     scrollbar-width: none;
     scroll-snap-type: x mandatory;
     scroll-padding-inline: var(--sheet-inline-padding);
   }
+  .home-vehicles .vehicle-name { font-size: 20px; }
+  .home-vehicles .vehicle-price { font-size: 22px; }
   .home-vehicles .vehicle-card { scroll-snap-align: start; }
   .home-vehicles .vehicle-card:focus-visible { outline-offset: -3px; }
   .vehicle-card, .booking-card { border-radius: 12px; }
