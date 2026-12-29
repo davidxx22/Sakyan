@@ -150,7 +150,7 @@ button, a, input, select { -webkit-tap-highlight-color: transparent; }
 .mini-map .icon { position: relative; width: 23px; height: 23px; fill: #f5f0ff; }
 
 .vehicle-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-.home-car-section { margin-block-start: 6px; }
+.home-sheet > :is(.partner-section, .pickup-card, .home-car-section) { margin-block-start: 6px; }
 .home-car-section .section-head { margin-block-end: 16px; }
 .home-vehicles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .vehicle-card { display: grid; grid-template-rows: auto 1fr; width: 100%; min-width: 0; overflow: hidden; padding: 12px; border: 0; border-radius: 16px; background: var(--paper); color: var(--ink); text-align: left; box-shadow: 0 4px 12px #211b361c, 0 1px 3px #211b3614; }

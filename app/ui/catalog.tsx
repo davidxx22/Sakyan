@@ -208,7 +208,7 @@ export function Home({ area, onLocation, onMessages, onNotifications, onVehicle,
         <IconButton name="chat" label="Messages" onClick={onMessages} />
         <IconButton name="bell" label="Notifications" onClick={onNotifications} />
       </div>} />
-    <div className="sheet">
+    <div className="sheet home-sheet">
       <SearchBar query={query} onQuery={setQuery}
         onSubmit={() => { location.assign(catalogHref({ ...emptyFilters, query, area })); }} />
       <FeaturedPartnerCarousel />
