@@ -240,6 +240,8 @@ button, a, input, select { -webkit-tap-highlight-color: transparent; }
   bottom: 4px;
   width: min(calc(100% - 164px), 304px);
   height: auto;
+  transform: scale(1.35);
+  transform-origin: left bottom;
   filter: drop-shadow(0 6px 8px #26165680);
   pointer-events: none;
 }
