@@ -118,7 +118,7 @@ button, a, input, select { -webkit-tap-highlight-color: transparent; }
 }
 .hero-tools .icon-button:active .icon, .hero-tools .location-button:active .location-mark .icon { transform: scale(.88); }
 .hero h1 { max-width: 620px; font-size: clamp(32px, 3.3vw, 48px); font-weight: 650; line-height: .99; letter-spacing: -.055em; text-wrap: balance; }
-.home-greeting { display: block; font-weight: 400; }
+.home-greeting { display: block; }
 .home-greeting strong { display: block; margin-top: 4px; font-weight: 700; }
 .hero p { margin-top: 12px; color: var(--hero-sub); font-size: 15px; line-height: 1.45; }
 .route-art { position: absolute; z-index: -1; inset: 0 0 0 auto; width: min(58%, 660px); height: 100%; color: #ab90f5; pointer-events: none; opacity: .46; }
