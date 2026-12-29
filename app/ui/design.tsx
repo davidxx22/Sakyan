@@ -24,12 +24,12 @@ export function Navigation({ screen }: { screen: Screen }) {
 export function LocationButton({ area, onClick }: { area: string; onClick: () => void }) {
   return <button type="button" className="location-button" onClick={onClick}>
     <span className="location-mark"><Icon name="pin" /></span>
-    <span className="location-text"><small>Pickup area</small><strong>{area || city} <Icon name="down" /></strong></span>
+    <span className="location-text"><small>Your location</small><strong><span>{area || city}</span><Icon name="down" /></strong></span>
   </button>;
 }
 
 export function Hero({ title, subtitle, location, action }: {
-  title: ReactNode; subtitle: string; location?: ReactNode; action?: ReactNode;
+  title: ReactNode; subtitle?: string; location?: ReactNode; action?: ReactNode;
 }) {
   return <section className={location ? "hero home" : "hero"} aria-labelledby="page-title">
     <svg className="route-art" viewBox="0 0 580 248" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
@@ -44,7 +44,7 @@ export function Hero({ title, subtitle, location, action }: {
       {action}
     </div>}
     <h1 id="page-title">{title}</h1>
-    <p>{subtitle}</p>
+    {subtitle && <p>{subtitle}</p>}
   </section>;
 }
 

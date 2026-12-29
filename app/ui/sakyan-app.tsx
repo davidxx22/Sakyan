@@ -101,7 +101,7 @@ export default function SakyanApp({ screen }: { screen: Screen }) {
     setArea(next);
     const saved = saveLocal(storageKeys.area, next);
     setDialog(null);
-    flash(saved ? "Pickup area updated" : "Pickup area changed for this session");
+    flash(saved ? "Location updated" : "Location changed for this session");
   }
 
   function refreshBookings() {
@@ -133,7 +133,7 @@ export default function SakyanApp({ screen }: { screen: Screen }) {
     if (!dialog) return null;
     switch (dialog.kind) {
       case "location":
-        return { title: "Pickup area", body: <AreaChoices current={area} onSelect={chooseLocation} /> };
+        return { title: "Your location", body: <AreaChoices current={area} onSelect={chooseLocation} /> };
       case "areas":
         return { title: "Find cars near you", body: <AreaChoices current={screen === "cars" ? filters.area : area}
           onSelect={(next) => { setDialog(null); changeFilters({ ...filters, area: next }); }} /> };
@@ -190,7 +190,7 @@ export default function SakyanApp({ screen }: { screen: Screen }) {
         <div className="screen pwa-screen">
           {!pwa.online && <p className="offline-notice" role="status"><strong>You’re offline.</strong> Demo cars and bookings are available on this device. Live updates need a connection.</p>}
           {screen === "home" && <Home {...catalogActions} area={area} onLocation={() => setDialog({ kind: "location" })}
-            onNotifications={() => setDialog({ kind: "notifications" })} />}
+            onMessages={() => setDialog({ kind: "messages" })} onNotifications={() => setDialog({ kind: "notifications" })} />}
           {screen === "cars" && <Cars {...catalogActions} filters={filters} view={view} onChange={changeFilters}
             onSort={() => setDialog({ kind: "sort" })} onLayout={() => setView((current) => current === "grid" ? "list" : "grid")} />}
           {screen === "bookings" && <Bookings bookings={bookings} tab={tab} ready={ready} onTab={changeTab} onRefresh={refreshBookings}

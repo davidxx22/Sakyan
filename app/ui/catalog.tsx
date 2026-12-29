@@ -3,17 +3,16 @@ import { categories, catalogHref, filterCars, partners, vehicles, emptyFilters, 
 import { Icon } from "./icons";
 import { Chip, Empty, Hero, IconButton, LocationButton, SectionHead, VehicleCard, VehicleMedia } from "./design";
 
-function SearchBar({ query, onQuery, onSubmit, onFilters, home, filtered }: {
+function SearchBar({ query, onQuery, onSubmit, onFilters, filtered }: {
   query: string; onQuery: (value: string) => void; onSubmit: () => void;
-  onFilters: () => void; home?: boolean; filtered?: boolean;
+  onFilters: () => void; filtered?: boolean;
 }) {
   return <div className="search-bar">
     <form className="search-form" role="search" onSubmit={(event) => { event.preventDefault(); onSubmit(); }}>
       <Icon name="search" />
-      <label className="clip-label" htmlFor="vehicle-search">Search by car, brand or pickup area</label>
-      <input id="vehicle-search" name="q" type="search" placeholder="Search cars or areas" value={query}
-        onChange={(event) => onQuery(event.target.value)} autoComplete="off" maxLength={120} />
-      {home && <button className="search-submit" type="submit">Search</button>}
+      <label className="clip-label" htmlFor="vehicle-search">Search cars, companies, or location</label>
+      <input id="vehicle-search" name="q" type="search" placeholder="Search cars, companies, or location" value={query}
+        onChange={(event) => onQuery(event.target.value)} enterKeyHint="search" autoComplete="off" maxLength={120} />
     </form>
     <IconButton name="filters" label="Filter cars" className={filtered ? "is-filtered" : ""} onClick={onFilters} />
   </div>;
@@ -23,16 +22,18 @@ type CatalogActions = {
   onVehicle: (car: Vehicle) => void; onFilters: () => void; onArea: () => void;
 };
 
-export function Home({ area, onLocation, onNotifications, onVehicle, onFilters, onArea }: CatalogActions & {
-  area: string; onLocation: () => void; onNotifications: () => void;
+export function Home({ area, onLocation, onMessages, onNotifications, onVehicle, onFilters, onArea }: CatalogActions & {
+  area: string; onLocation: () => void; onMessages: () => void; onNotifications: () => void;
 }) {
   const [query, setQuery] = useState("");
   return <>
-    <Hero title={<>Find your ride<br />in Davao</>} subtitle="Rent from local car partners"
-      location={<LocationButton area={area} onClick={onLocation} />}
-      action={<IconButton name="bell" label="Notifications" onClick={onNotifications} />} />
+    <Hero title="Find your ride" location={<LocationButton area={area} onClick={onLocation} />}
+      action={<div className="hero-action-pill" role="group" aria-label="Home actions">
+        <IconButton name="chat" label="Messages" onClick={onMessages} />
+        <IconButton name="bell" label="Notifications" onClick={onNotifications} />
+      </div>} />
     <div className="sheet">
-      <SearchBar home query={query} onQuery={setQuery}
+      <SearchBar query={query} onQuery={setQuery}
         onSubmit={() => { location.assign(catalogHref({ ...emptyFilters, query, area })); }} onFilters={onFilters} />
       <div className="discovery">
         <section aria-label="Browse by category">
