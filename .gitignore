@@ -1,0 +1,11 @@
+node_modules/
+.next/
+out/
+.vercel/
+.env*
+next-env.d.ts
+*.tsbuildinfo
+
+# Local prototype used as a redesign reference
+/app.js
+/index.html

@@ -1,0 +1,117 @@
+import { useState } from "react";
+import { categories, catalogHref, filterCars, partners, vehicles, emptyFilters, type Filters, type Vehicle, type View } from "./data";
+import { Icon } from "./icons";
+import { Chip, Empty, Hero, IconButton, LocationButton, SectionHead, VehicleCard, VehicleMedia } from "./design";
+
+function SearchBar({ query, onQuery, onSubmit, onFilters, home, filtered }: {
+  query: string; onQuery: (value: string) => void; onSubmit: () => void;
+  onFilters: () => void; home?: boolean; filtered?: boolean;
+}) {
+  return <div className="search-bar">
+    <form className="search-form" role="search" onSubmit={(event) => { event.preventDefault(); onSubmit(); }}>
+      <Icon name="search" />
+      <label className="clip-label" htmlFor="vehicle-search">Search by car, brand or pickup area</label>
+      <input id="vehicle-search" name="q" type="search" placeholder="Search cars or areas" value={query}
+        onChange={(event) => onQuery(event.target.value)} autoComplete="off" maxLength={120} />
+      {home && <button className="search-submit" type="submit">Search</button>}
+    </form>
+    <IconButton name="filters" label="Filter cars" className={filtered ? "is-filtered" : ""} onClick={onFilters} />
+  </div>;
+}
+
+type CatalogActions = {
+  onVehicle: (car: Vehicle) => void; onFilters: () => void; onArea: () => void;
+};
+
+export function Home({ area, onLocation, onNotifications, onVehicle, onFilters, onArea }: CatalogActions & {
+  area: string; onLocation: () => void; onNotifications: () => void;
+}) {
+  const [query, setQuery] = useState("");
+  return <>
+    <Hero title={<>Find your ride<br />in Davao</>} subtitle="Rent from local car partners"
+      location={<LocationButton area={area} onClick={onLocation} />}
+      action={<IconButton name="bell" label="Notifications" onClick={onNotifications} />} />
+    <div className="sheet">
+      <SearchBar home query={query} onQuery={setQuery}
+        onSubmit={() => { location.assign(catalogHref({ ...emptyFilters, query, area })); }} onFilters={onFilters} />
+      <div className="discovery">
+        <section aria-label="Browse by category">
+          <SectionHead title="Browse by category" />
+          <div className="category-list">{categories.map(({ value, label, icon }) =>
+            <a key={label} className="category" href={catalogHref({ ...emptyFilters, category: value, area })}><Icon name={icon} />{label}</a>)}</div>
+        </section>
+        <button type="button" className="pickup-card" onClick={onArea}>
+          <span className="mini-map" aria-hidden="true"><Icon name="pin" /></span>
+          <span><strong>Find cars near you</strong><small>Browse by pickup area</small></span>
+          <span className="arrow"><Icon name="right" /></span>
+        </button>
+      </div>
+      <section aria-label="Featured cars">
+        <SectionHead title="Featured cars"><a className="text-link" href="/cars/">See all <Icon name="arrow" /></a></SectionHead>
+        <div className="vehicle-grid home-vehicles">{vehicles.map((car) => <VehicleCard key={car.id} car={car} onOpen={onVehicle} />)}</div>
+      </section>
+      <dl className="stats" aria-label="Sample figures from the proposed design">
+        <div><dt>Cars</dt><dd>11+</dd></div><div><dt>Partners</dt><dd>4</dd></div>
+        <div><dt>Bookings</dt><dd>5+</dd></div><div><dt>Customers</dt><dd>14+</dd></div>
+      </dl>
+    </div>
+  </>;
+}
+
+export function Cars({ filters, view, onChange, onSort, onLayout, onVehicle, onFilters, onArea }: CatalogActions & {
+  filters: Filters; view: View; onChange: (filters: Filters) => void; onSort: () => void; onLayout: () => void;
+}) {
+  const { query, category, partner, area, available, sort } = filters;
+  const filtered = Boolean(category || partner || area || available || sort);
+  const cars = filterCars(filters);
+  const updateCategory = (value: "Manual" | "Automatic") => onChange({ ...filters, category: category === value ? "" : value });
+  return <>
+    <Hero title="Browse cars" subtitle="Compare rentals from Davao partners" />
+    <div className="sheet">
+      <div className="catalog-toolbar">
+        <SearchBar query={query} filtered={filtered} onQuery={(value) => onChange({ ...filters, query: value })}
+          onSubmit={() => document.getElementById("results-title")?.focus()} onFilters={onFilters} />
+        <div className="chip-list" aria-label="Quick filters">
+          <Chip label="Available" icon="check" pressed={available} onClick={() => onChange({ ...filters, available: !available })} />
+          <Chip label={sort === "low" ? "Price low to high" : sort === "high" ? "Price high to low" : "Sort"} icon="sort" onClick={onSort} />
+          <Chip label="Manual" icon="manual" pressed={category === "Manual"} onClick={() => updateCategory("Manual")} />
+          <Chip label="Automatic" icon="automatic" pressed={category === "Automatic"} onClick={() => updateCategory("Automatic")} />
+          {area && <Chip label={area} icon="pin" pressed onClick={onArea} />}
+        </div>
+      </div>
+      <section className="partner-card" aria-label="Featured rental partner">
+        <div className="partner-copy">
+          <p>Featured rental partner</p><h2>{partners[0]}</h2>
+          <button type="button" className="partner-action" onClick={() => {
+            onChange({ ...emptyFilters, partner: partners[0] });
+            document.getElementById("results-title")?.focus();
+          }}>Browse partner cars <Icon name="arrow" /></button>
+        </div>
+        <VehicleMedia car={vehicles[0]} />
+      </section>
+      <section className="partner-section" aria-label="Our partners">
+        <SectionHead title="Our partners" />
+        <div className="chip-list">
+          <Chip label="All partners" pressed={!partner} onClick={() => onChange({ ...filters, partner: "" })} />
+          {partners.map((name) => <Chip key={name} label={name} pressed={partner === name} onClick={() => onChange({ ...filters, partner: name })} />)}
+        </div>
+      </section>
+      <section aria-label="Car results">
+        <div className="results-head">
+          <h2 className="section-title" aria-live="polite" id="results-title" tabIndex={-1}>{cars.length} {cars.length === 1 ? "car" : "cars"} found</h2>
+          <div className="results-actions">
+            {(query || filtered) && <button className="text-link" type="button" onClick={() => {
+              onChange(emptyFilters);
+              document.getElementById("vehicle-search")?.focus();
+            }}>Clear filters</button>}
+            <IconButton name={view === "list" ? "grid" : "list"}
+              label={view === "list" ? "Switch to grid view" : "Switch to list view"} onClick={onLayout} />
+          </div>
+        </div>
+        {cars.length ? <div className={view === "list" ? "vehicle-grid is-list" : "vehicle-grid"}>
+          {cars.map((car) => <VehicleCard key={car.id} car={car} onOpen={onVehicle} />)}
+        </div> : <Empty title="No cars found">Try another name, pickup area or filter.</Empty>}
+      </section>
+    </div>
+  </>;
+}
