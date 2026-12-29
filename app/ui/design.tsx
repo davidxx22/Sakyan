@@ -71,8 +71,10 @@ export function VehicleCard({ car, onOpen }: { car: Vehicle; onOpen: (car: Vehic
     <span className="vehicle-body">
       <span className="vehicle-name">{car.name}</span>
       <span className="vehicle-location"><Icon name="pin" /><span>{car.area}</span></span>
-      <span className="vehicle-spec">{car.transmission} <span aria-hidden="true">·</span> {car.seats} seats</span>
-      <span className="vehicle-price">{money.format(car.rate)} <small>/ day</small></span>
+      <span className="vehicle-footer">
+        <span className="vehicle-spec"><Icon name={car.transmission === "Manual" ? "manual" : "automatic"} />{car.transmission}</span>
+        <span className="vehicle-price">{money.format(car.rate)} <small>/ day</small></span>
+      </span>
     </span>
   </button>;
 }
