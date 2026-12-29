@@ -183,7 +183,7 @@ button, a, input, select { -webkit-tap-highlight-color: transparent; }
 .chip[aria-pressed="true"] { border-color: transparent; background: var(--violet-soft); color: var(--violet-ink); }
 .chip .icon { width: 16px; height: 16px; }
 .chip .count { color: var(--muted); font-size: 11px; }
-.partner-carousel { position: relative; }
+.partner-carousel { --partner-purple: #442eaf; }
 .partner-carousel-track {
   position: relative;
   display: grid;
@@ -197,13 +197,10 @@ button, a, input, select { -webkit-tap-highlight-color: transparent; }
   border-radius: 16px;
 }
 .partner-carousel-track > .partner-card { scroll-snap-align: start; scroll-snap-stop: always; }
-.partner-carousel-controls { position: absolute; left: 50%; bottom: 2px; display: flex; transform: translateX(-50%); }
+.partner-carousel-controls { display: flex; justify-content: center; }
 .partner-carousel-controls button { display: grid; width: 24px; height: 24px; align-items: center; justify-items: center; border: 0; border-radius: 8px; padding: 0; background: transparent; }
-.partner-carousel-controls button::before { content: ""; width: 8px; height: 8px; border-radius: 8px; background: #b4ada5; box-shadow: 0 1px 2px #25164d70; }
-.partner-carousel-controls button[aria-current="true"]::before { width: 22px; background: #fff; }
-.partner-carousel-rotation { position: absolute; z-index: 2; top: 8px; right: 8px; width: 28px; height: 28px; border: 0; border-radius: 50%; background: #2c205188; color: #fff; }
-.partner-carousel-rotation:hover { background: #2c2051c9; color: #fff; }
-.partner-carousel-rotation .icon { width: 15px; height: 15px; }
+.partner-carousel-controls button::before { content: ""; width: 5px; height: 5px; border-radius: 5px; background: var(--partner-purple); opacity: .45; }
+.partner-carousel-controls button[aria-current="true"]::before { width: 16px; opacity: 1; }
 .partner-card {
   position: relative;
   isolation: isolate;
@@ -212,7 +209,7 @@ button, a, input, select { -webkit-tap-highlight-color: transparent; }
   grid-template-columns: minmax(0, 1fr) min(42%, 240px);
   overflow: hidden;
   border-radius: 16px;
-  background: #442eaf;
+  background: var(--partner-purple);
   color: #fff;
 }
 .partner-card::before {
