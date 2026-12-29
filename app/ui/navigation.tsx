@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties, type MouseEvent, type PointerEvent } from "react";
-import { routes, type Screen } from "./data";
+import { routes } from "./data";
 import { Icon } from "./icons";
 
 const tabs = Object.entries(routes);
@@ -15,7 +15,7 @@ function tabPosition(bar: HTMLElement, x: number) {
   return Math.max(0, Math.min(tabs.length - 1, position));
 }
 
-export function Navigation({ screen }: { screen: Exclude<Screen, "notifications"> }) {
+export function Navigation({ screen }: { screen: keyof typeof routes }) {
   const activeIndex = tabs.findIndex(([id]) => id === screen);
   const [preview, setPreview] = useState<number | null>(null);
   const [dragging, setDragging] = useState(false);

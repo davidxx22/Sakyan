@@ -7,7 +7,7 @@ export const routes = {
   profile: { label: "Profile", icon: "profile", href: "/profile/" },
 } as const;
 
-export type Screen = keyof typeof routes | "notifications";
+export type Screen = keyof typeof routes | "notifications" | "messages";
 export type Theme = "light" | "dark";
 export const categories = [
   { value: "", label: "All cars", icon: "car" },

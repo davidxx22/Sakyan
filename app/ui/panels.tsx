@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import {
-  categories, city, dateLabel, fee, findBookingVehicle, localToday, money, partners, pickupAreas, rentalDays, sorts,
-  type Booking, type Category, type Filters, type Message, type Sort, type Vehicle,
+  categories, city, dateLabel, fee, findBookingVehicle, localToday, money, pickupAreas, rentalDays, sorts,
+  type Booking, type Category, type Filters, type Sort, type Vehicle,
 } from "./data";
 import { BookingState, RouteDates, Timeline } from "./account";
 import { Empty, IconButton, VehicleMedia } from "./design";
@@ -141,42 +141,4 @@ export function BookingDetails({ booking }: { booking: Booking }) {
     <Timeline status={booking.status} />
     <p className="vehicle-price">{money.format(booking.total)} <small>including {money.format(fee)} fee</small></p>
   </div>;
-}
-
-export function Messages({ messages, online, onSave }: {
-  messages: Message[]; online: boolean; onSave: (partner: string, text: string) => boolean;
-}) {
-  const [partner, setPartner] = useState(partners[0]);
-  const [input, setInput] = useState("");
-  const [feedback, setFeedback] = useState({ error: false, text: "" });
-  const drafts = messages.filter((message) => message.partner === partner);
-  function save(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    if (!input.trim()) {
-      setFeedback({ error: true, text: "Write a message before saving." });
-      return;
-    }
-    if (!onSave(partner, input.trim())) {
-      setFeedback({ error: true, text: "This browser couldn’t save your draft. Try again." });
-      return;
-    }
-    setInput("");
-    setFeedback({ error: false, text: "Demo draft saved" });
-  }
-  return <>
-    <p className="panel-copy">{online ? "Demo drafts stay on this device. Live partner messaging isn’t connected." :
-      "You’re offline. Live messaging needs a connection. You can still save a demo draft here."}</p>
-    <form className="panel-form" onSubmit={save}>
-      <label>Rental partner<select value={partner} onChange={(event) => { setPartner(event.target.value); setFeedback({ error: false, text: "" }); }}>
-        {partners.map((name) => <option key={name}>{name}</option>)}
-      </select></label>
-      <label>Message<textarea value={input} onChange={(event) => setInput(event.target.value)} rows={3} maxLength={500} required /></label>
-      <button className="primary-action" type="submit">Save demo draft</button>
-      {feedback.text && <p className={feedback.error ? "form-error" : "state-copy"} role={feedback.error ? "alert" : "status"}>{feedback.text}</p>}
-    </form>
-    <section className="panel-inset" aria-label="Saved drafts">
-      {drafts.length ? <ul className="panel-list">{drafts.map((draft) => <li key={draft.id} className="state-copy message-content">{draft.text}</li>)}</ul> :
-        <Empty title="No saved drafts">Drafts for this partner will appear here.</Empty>}
-    </section>
-  </>;
 }

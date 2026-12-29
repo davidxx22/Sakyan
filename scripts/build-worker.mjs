@@ -9,6 +9,7 @@ const routes = {
   "/bookings/": "bookings/index.html",
   "/profile/": "profile/index.html",
   "/notifications/": "notifications/index.html",
+  "/messages/": "messages/index.html",
 };
 const files = new Map(Object.entries(routes));
 files.set("/offline.html", "offline.html");

@@ -8,14 +8,15 @@ import {
   saveLocal, sorts, storageKeys, type Booking, type BookingTab, type Filters, type Message, type Screen, type Theme, type Vehicle, type View,
 } from "./data";
 import { Icon } from "./icons";
+import { Messages } from "./messages";
 import { Navigation } from "./navigation";
 import { Notifications } from "./notifications";
-import { AreaChoices, BookingDetails, BookingForm, FiltersForm, Messages, Panel, VehicleDetails } from "./panels";
+import { AreaChoices, BookingDetails, BookingForm, FiltersForm, Panel, VehicleDetails } from "./panels";
 import { PullToRefresh } from "./pull-to-refresh";
 import { usePwa } from "./use-pwa";
 
 type Dialog =
-  | { kind: "location" | "areas" | "messages" | "sort" | "filters" | "appearance" | "partner" | "install" }
+  | { kind: "location" | "areas" | "sort" | "filters" | "appearance" | "partner" | "install" }
   | { kind: "vehicle" | "dates"; car: Vehicle }
   | { kind: "booking"; booking: Booking };
 
@@ -166,8 +167,6 @@ export default function SakyanApp({ screen }: { screen: Screen }) {
         return { title: `Book ${dialog.car.name}`, body: <BookingForm car={dialog.car} onSave={(details) => saveBooking(dialog.car, details)} /> };
       case "booking":
         return { title: "Booking details", body: <BookingDetails booking={dialog.booking} /> };
-      case "messages":
-        return { title: "Messages", body: <Messages messages={messages} online={pwa.online} onSave={saveDraft} /> };
       case "appearance":
         return { title: "Appearance", body: <div className="panel-stack">
           <button className="choice" type="button" aria-pressed={theme === "light"} onClick={() => changeTheme("light")}><Icon name="sun" />Light</button>
@@ -192,22 +191,22 @@ export default function SakyanApp({ screen }: { screen: Screen }) {
   }
 
   const panel = renderPanel();
-  const notificationPage = screen === "notifications";
+  const secondaryPage = screen === "notifications" || screen === "messages";
 
   return <>
     <a className="skip-link" href="#content">Skip to content</a>
-    <div className={notificationPage ? "app-shell notification-shell" : "app-shell"}>
-      {!notificationPage && <Navigation screen={screen} />}
+    <div className={secondaryPage ? "app-shell secondary-page-shell" : "app-shell"}>
+      {!secondaryPage && <Navigation screen={screen} />}
       <main id="content" tabIndex={-1}>
         <PullToRefresh onRefresh={refreshApp}>
-          <div className={notificationPage ? "screen pwa-screen notification-screen" : "screen pwa-screen"}>
-            {!pwa.online && <p className="offline-notice" role="status"><strong>You’re offline.</strong>{" "}
-              {notificationPage ? "Saved booking updates are available on this device." :
+          <div className={secondaryPage ? "screen pwa-screen secondary-page" : "screen pwa-screen"}>
+            {!pwa.online && screen !== "messages" && <p className="offline-notice" role="status"><strong>You’re offline.</strong>{" "}
+              {screen === "notifications" ? "Saved booking updates are available on this device." :
                 "Demo cars and bookings are available on this device. Live updates need a connection."}
             </p>}
-            {notificationPage && <Notifications bookings={bookings} ready={ready} />}
-            {screen === "home" && <Home {...catalogActions} area={area} onLocation={() => setDialog({ kind: "location" })}
-              onMessages={() => setDialog({ kind: "messages" })} />}
+            {screen === "notifications" && <Notifications bookings={bookings} ready={ready} />}
+            {screen === "messages" && <Messages messages={messages} online={pwa.online} ready={ready} onSave={saveDraft} />}
+            {screen === "home" && <Home {...catalogActions} area={area} onLocation={() => setDialog({ kind: "location" })} />}
             {screen === "cars" && <Cars {...catalogActions} filters={filters} view={view} onChange={changeFilters}
               onFilters={() => setDialog({ kind: "filters" })} onSort={() => setDialog({ kind: "sort" })}
               onLayout={() => setView((current) => current === "grid" ? "list" : "grid")} />}
@@ -215,7 +214,6 @@ export default function SakyanApp({ screen }: { screen: Screen }) {
               onDetails={(booking) => setDialog({ kind: "booking", booking })} />}
             {screen === "profile" && <Profile theme={theme} installed={pwa.installed}
               onAppearance={() => setDialog({ kind: "appearance" })}
-              onMessages={() => setDialog({ kind: "messages" })}
               onPartner={() => setDialog({ kind: "partner" })} onInstall={() => { setInstallFeedback(""); setDialog({ kind: "install" }); }} />}
           </div>
         </PullToRefresh>

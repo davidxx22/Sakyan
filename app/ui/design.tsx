@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useEffect, useState, type MouseEvent, type ReactNode } from "react";
 import { Icon, type IconName } from "./icons";
 import { city, money, type Vehicle } from "./data";
 
@@ -8,6 +8,27 @@ export function IconButton({ name, label, onClick, className = "" }: {
   return <button className={`icon-button ${className}`} type="button" aria-label={label} title={label} onClick={onClick}>
     <Icon name={name} />
   </button>;
+}
+
+export function SecondaryPageHeader({ title }: { title: string }) {
+  const [backHref, setBackHref] = useState("/");
+
+  useEffect(() => {
+    if (new URLSearchParams(location.search).get("from") === "profile") setBackHref("/profile/");
+  }, []);
+
+  function goBack(event: MouseEvent<HTMLAnchorElement>) {
+    if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+    if (history.length > 1 && document.referrer === event.currentTarget.href) {
+      event.preventDefault();
+      history.back();
+    }
+  }
+
+  return <header className="secondary-page-header">
+    <a className="icon-button secondary-page-back" href={backHref} onClick={goBack} aria-label="Back"><Icon name="left" /></a>
+    <h1>{title}</h1>
+  </header>;
 }
 
 export function LocationButton({ area, onClick }: { area: string; onClick: () => void }) {

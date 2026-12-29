@@ -95,8 +95,8 @@ function ProfileGroup({ title, children }: { title: string; children: ReactNode 
   return <section className="profile-set"><h2 className="section-title">{title}</h2><div className="profile-rows">{children}</div></section>;
 }
 
-export function Profile({ theme, installed, onAppearance, onMessages, onPartner, onInstall }: {
-  theme: Theme; installed: boolean; onAppearance: () => void; onMessages: () => void;
+export function Profile({ theme, installed, onAppearance, onPartner, onInstall }: {
+  theme: Theme; installed: boolean; onAppearance: () => void;
   onPartner: () => void; onInstall: () => void;
 }) {
   return <>
@@ -126,7 +126,7 @@ export function Profile({ theme, installed, onAppearance, onMessages, onPartner,
           <ProfileGroup title="Settings">
             <ProfileRow label="Appearance" icon={theme === "dark" ? "moon" : "sun"} value={theme === "dark" ? "Dark" : "Light"} onClick={onAppearance} />
             <ProfileRow label="Notifications" icon="bell" href="/notifications/?from=profile" />
-            <ProfileRow label="Messages" icon="chat" onClick={onMessages} />
+            <ProfileRow label="Messages" icon="chat" href="/messages/?from=profile" />
             <ProfileRow label="Install Sakyan" icon="download" value={installed ? "Installed" : undefined} onClick={onInstall} />
           </ProfileGroup>
         </div>
