@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { categories, catalogHref, filterCars, partners, vehicles, emptyFilters, type Filters, type Vehicle, type View } from "./data";
 import { Icon } from "./icons";
 import { Chip, Empty, Hero, IconButton, LocationButton, SectionHead, VehicleCard } from "./design";
@@ -22,6 +22,49 @@ type CatalogActions = {
   onVehicle: (car: Vehicle) => void; onFilters: () => void; onArea: () => void;
 };
 
+const featuredSlides = [1, 2, 3];
+
+function FeaturedPartnerCarousel() {
+  const track = useRef<HTMLDivElement>(null);
+  const [activeSlide, setActiveSlide] = useState(0);
+  const partner = partners[0];
+  const href = catalogHref({ ...emptyFilters, partner });
+
+  function showSlide(index: number) {
+    const container = track.current;
+    const slide = container?.children[index];
+    if (!container || !(slide instanceof HTMLElement)) return;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    container.scrollTo({ left: slide.offsetLeft, behavior: reducedMotion ? "instant" : "smooth" });
+  }
+
+  return <section className="partner-carousel" aria-label="Featured rental partner" aria-roledescription="carousel">
+    <div className="partner-carousel-track" ref={track} onScroll={(event) => {
+      const container = event.currentTarget;
+      const second = container.children[1];
+      if (!(second instanceof HTMLElement) || !second.offsetLeft) return;
+      const nearest = Math.round(container.scrollLeft / second.offsetLeft);
+      setActiveSlide(Math.max(0, Math.min(featuredSlides.length - 1, nearest)));
+    }}>
+      {featuredSlides.map((number, index) => <div key={number} className="partner-card" role="group"
+        aria-roledescription="slide" aria-label={`${number} of ${featuredSlides.length}`} aria-hidden={activeSlide !== index}>
+        <div className="partner-copy">
+          <p>Featured rental partner</p><h2>{partner}</h2>
+          <a className="partner-action" href={href} tabIndex={activeSlide === index ? undefined : -1}>
+            Browse partner cars <Icon name="arrow" />
+          </a>
+        </div>
+        <img className="partner-vehicle" src="/assets/vios-partner-cutout.webp" width={840} height={482} alt="" />
+      </div>)}
+    </div>
+    <div className="partner-carousel-controls" role="group" aria-label="Choose a featured card">
+      {featuredSlides.map((number, index) => <button type="button" key={number}
+        aria-label={`Show card ${number} of ${featuredSlides.length}`}
+        aria-current={activeSlide === index ? "true" : undefined} onClick={() => showSlide(index)} />)}
+    </div>
+  </section>;
+}
+
 export function Home({ area, onLocation, onMessages, onNotifications, onVehicle, onFilters, onArea }: CatalogActions & {
   area: string; onLocation: () => void; onMessages: () => void; onNotifications: () => void;
 }) {
@@ -35,15 +78,7 @@ export function Home({ area, onLocation, onMessages, onNotifications, onVehicle,
     <div className="sheet">
       <SearchBar query={query} onQuery={setQuery}
         onSubmit={() => { location.assign(catalogHref({ ...emptyFilters, query, area })); }} onFilters={onFilters} />
-      <section className="partner-card" aria-label="Featured rental partner">
-        <div className="partner-copy">
-          <p>Featured rental partner</p><h2>{partners[0]}</h2>
-          <a className="partner-action" href={catalogHref({ ...emptyFilters, partner: partners[0] })}>
-            Browse partner cars <Icon name="arrow" />
-          </a>
-        </div>
-        <img className="partner-vehicle" src="/assets/vios-partner-cutout.webp" width={840} height={482} alt="" />
-      </section>
+      <FeaturedPartnerCarousel />
       <div className="discovery">
         <section aria-label="Browse by category">
           <SectionHead title="Browse by category" />
