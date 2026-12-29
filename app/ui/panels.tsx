@@ -180,14 +180,3 @@ export function Messages({ messages, online, onSave }: {
     </section>
   </>;
 }
-
-export function Notifications({ bookings, online }: { bookings: Booking[]; online: boolean }) {
-  const updates = bookings.filter((booking) => booking.id.startsWith("SKY-DEMO-"));
-  return <>
-    <p className="panel-copy">{online ? "Booking updates from this demo appear here." : "You’re offline. Saved demo updates are available. Live updates need a connection."}</p>
-    {updates.length ? <ul className="panel-list">{updates.map((booking) => <li key={booking.id} className="state-copy">
-      <strong>Demo booking saved</strong><br />
-      {findBookingVehicle(booking.car)?.name} · {dateLabel(booking.pickup)}
-    </li>)}</ul> : <Empty title="You’re all caught up">New demo bookings will appear here.</Empty>}
-  </>;
-}

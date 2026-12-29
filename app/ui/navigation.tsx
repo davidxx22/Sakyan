@@ -15,7 +15,7 @@ function tabPosition(bar: HTMLElement, x: number) {
   return Math.max(0, Math.min(tabs.length - 1, position));
 }
 
-export function Navigation({ screen }: { screen: Screen }) {
+export function Navigation({ screen }: { screen: Exclude<Screen, "notifications"> }) {
   const activeIndex = tabs.findIndex(([id]) => id === screen);
   const [preview, setPreview] = useState<number | null>(null);
   const [dragging, setDragging] = useState(false);

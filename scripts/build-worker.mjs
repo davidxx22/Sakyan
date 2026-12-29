@@ -3,7 +3,13 @@ import { readdir, readFile, writeFile } from "node:fs/promises";
 import { posix } from "node:path";
 
 const output = new URL("../out/", import.meta.url);
-const routes = { "/": "index.html", "/cars/": "cars/index.html", "/bookings/": "bookings/index.html", "/profile/": "profile/index.html" };
+const routes = {
+  "/": "index.html",
+  "/cars/": "cars/index.html",
+  "/bookings/": "bookings/index.html",
+  "/profile/": "profile/index.html",
+  "/notifications/": "notifications/index.html",
+};
 const files = new Map(Object.entries(routes));
 files.set("/offline.html", "offline.html");
 files.set("/manifest.webmanifest", "manifest.webmanifest");

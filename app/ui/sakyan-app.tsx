@@ -9,12 +9,13 @@ import {
 } from "./data";
 import { Icon } from "./icons";
 import { Navigation } from "./navigation";
-import { AreaChoices, BookingDetails, BookingForm, FiltersForm, Messages, Notifications, Panel, VehicleDetails } from "./panels";
+import { Notifications } from "./notifications";
+import { AreaChoices, BookingDetails, BookingForm, FiltersForm, Messages, Panel, VehicleDetails } from "./panels";
 import { PullToRefresh } from "./pull-to-refresh";
 import { usePwa } from "./use-pwa";
 
 type Dialog =
-  | { kind: "location" | "areas" | "messages" | "notifications" | "sort" | "filters" | "appearance" | "partner" | "install" }
+  | { kind: "location" | "areas" | "messages" | "sort" | "filters" | "appearance" | "partner" | "install" }
   | { kind: "vehicle" | "dates"; car: Vehicle }
   | { kind: "booking"; booking: Booking };
 
@@ -167,8 +168,6 @@ export default function SakyanApp({ screen }: { screen: Screen }) {
         return { title: "Booking details", body: <BookingDetails booking={dialog.booking} /> };
       case "messages":
         return { title: "Messages", body: <Messages messages={messages} online={pwa.online} onSave={saveDraft} /> };
-      case "notifications":
-        return { title: "Notifications", body: <Notifications bookings={bookings} online={pwa.online} /> };
       case "appearance":
         return { title: "Appearance", body: <div className="panel-stack">
           <button className="choice" type="button" aria-pressed={theme === "light"} onClick={() => changeTheme("light")}><Icon name="sun" />Light</button>
@@ -193,24 +192,29 @@ export default function SakyanApp({ screen }: { screen: Screen }) {
   }
 
   const panel = renderPanel();
+  const notificationPage = screen === "notifications";
 
   return <>
     <a className="skip-link" href="#content">Skip to content</a>
-    <div className="app-shell">
-      <Navigation screen={screen} />
+    <div className={notificationPage ? "app-shell notification-shell" : "app-shell"}>
+      {!notificationPage && <Navigation screen={screen} />}
       <main id="content" tabIndex={-1}>
         <PullToRefresh onRefresh={refreshApp}>
-          <div className="screen pwa-screen">
-            {!pwa.online && <p className="offline-notice" role="status"><strong>You’re offline.</strong> Demo cars and bookings are available on this device. Live updates need a connection.</p>}
+          <div className={notificationPage ? "screen pwa-screen notification-screen" : "screen pwa-screen"}>
+            {!pwa.online && <p className="offline-notice" role="status"><strong>You’re offline.</strong>{" "}
+              {notificationPage ? "Saved booking updates are available on this device." :
+                "Demo cars and bookings are available on this device. Live updates need a connection."}
+            </p>}
+            {notificationPage && <Notifications bookings={bookings} ready={ready} />}
             {screen === "home" && <Home {...catalogActions} area={area} onLocation={() => setDialog({ kind: "location" })}
-              onMessages={() => setDialog({ kind: "messages" })} onNotifications={() => setDialog({ kind: "notifications" })} />}
+              onMessages={() => setDialog({ kind: "messages" })} />}
             {screen === "cars" && <Cars {...catalogActions} filters={filters} view={view} onChange={changeFilters}
               onFilters={() => setDialog({ kind: "filters" })} onSort={() => setDialog({ kind: "sort" })}
               onLayout={() => setView((current) => current === "grid" ? "list" : "grid")} />}
             {screen === "bookings" && <Bookings bookings={bookings} tab={tab} ready={ready} onTab={changeTab} onRefresh={refreshBookings}
               onDetails={(booking) => setDialog({ kind: "booking", booking })} />}
             {screen === "profile" && <Profile theme={theme} installed={pwa.installed}
-              onAppearance={() => setDialog({ kind: "appearance" })} onNotifications={() => setDialog({ kind: "notifications" })}
+              onAppearance={() => setDialog({ kind: "appearance" })}
               onMessages={() => setDialog({ kind: "messages" })}
               onPartner={() => setDialog({ kind: "partner" })} onInstall={() => { setInstallFeedback(""); setDialog({ kind: "install" }); }} />}
           </div>

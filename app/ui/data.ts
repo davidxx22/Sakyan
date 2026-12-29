@@ -7,7 +7,7 @@ export const routes = {
   profile: { label: "Profile", icon: "profile", href: "/profile/" },
 } as const;
 
-export type Screen = keyof typeof routes;
+export type Screen = keyof typeof routes | "notifications";
 export type Theme = "light" | "dark";
 export const categories = [
   { value: "", label: "All cars", icon: "car" },
@@ -140,6 +140,7 @@ export function localToday() {
 
 export const storageKeys = {
   bookings: "sakyan-demo-bookings",
+  clearedNotifications: "sakyan-cleared-notifications",
   messages: "sakyan-demo-messages",
   theme: "sakyan-demo-theme",
   area: "sakyan-demo-area",
@@ -173,6 +174,10 @@ function readList<T>(key: string, guard: (value: unknown) => value is T, fallbac
 
 export function readBookings(fallback: Booking[] = sampleBookings) {
   return readList(storageKeys.bookings, isBooking, fallback);
+}
+
+export function readClearedNotifications(fallback: string[] = []) {
+  return readList(storageKeys.clearedNotifications, (id): id is string => typeof id === "string", fallback);
 }
 
 export function readMessages(fallback: Message[] = []) {

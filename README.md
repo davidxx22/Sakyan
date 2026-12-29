@@ -22,7 +22,7 @@ npm start
 
 Open [the production preview](http://127.0.0.1:4173). The build exports the app and its service worker to `out/`. For deployment, serve that folder at the root of an HTTPS site with directory index support. Serve `/sw.js` with revalidation so browsers can find new releases.
 
-Visit the production app online once. The service worker downloads the four screens and their assets. Open **Profile → Install Sakyan** to check offline readiness and install when the browser offers the prompt. On iPhone or iPad, open the app in Safari and choose **Share → Add to Home Screen**.
+Visit the production app online once. The service worker downloads the app screens and their assets. Open **Profile → Install Sakyan** to check offline readiness and install when the browser offers the prompt. On iPhone or iPad, open the app in Safari and choose **Share → Add to Home Screen**.
 
 The service worker runs in production. On a touch screen, pull down from the top of any Sakyan page and release to check for updates. Sakyan activates a new version when available, then reloads the current page. Saved demo bookings stay in the browser.
 
@@ -38,9 +38,9 @@ After deploying, open the HTTPS deployment URL on your phone. Use **Profile → 
 - Use transparent vehicle cutouts for featured partner ads so the banner artwork shows around each car.
 - Vehicle cards use fixed sample star ratings, and partner initials serve as temporary logos.
 - Search matches vehicle names, partner names and pickup areas. Pickup areas are selected from the catalog. The demo uses whole rental days, a ₱100 service fee and a Pending status for newly saved bookings.
-- Bookings, messages saved as drafts, pickup-area preferences and appearance are stored in the current browser. New demo bookings appear in the local Notifications panel. Partner registration remains a coming-soon screen.
+- Bookings, messages saved as drafts, pickup-area preferences and appearance are stored in the current browser. New demo bookings appear on the Notifications page. **Clear all** dismisses existing notices on this device while keeping the bookings. Partner registration remains a coming-soon screen.
 - The surviving files contained no backend configuration. Live inventory, authentication and account editing, payments, booking approval, partner delivery of messages and push notifications require integrations. Demo bookings and message drafts stay on the device.
-- Offline, the four screens, local search, saved booking details, demo booking creation and drafts remain usable. A banner and the messaging and notifications panels explain when live updates need a connection. Uncached pages show a fallback with a link back to Sakyan.
+- Offline, the app screens, local search, saved booking details, demo booking creation, notifications and drafts remain usable. An offline banner and the messaging panel explain connection limits. Uncached pages show a fallback with a link back to Sakyan.
 
 ## Verification
 

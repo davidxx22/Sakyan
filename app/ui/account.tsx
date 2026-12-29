@@ -78,15 +78,16 @@ export function Bookings({ bookings, tab, ready, onTab, onDetails, onRefresh }: 
   </>;
 }
 
-function ProfileRow({ label, icon, value, onClick, description, tone, status }: {
-  label: string; icon: IconName; value?: string; onClick?: () => void; description?: string; tone?: string; status?: ReactNode;
+function ProfileRow({ label, icon, value, href, onClick, description, tone, status }: {
+  label: string; icon: IconName; value?: string; href?: string; onClick?: () => void; description?: string; tone?: string; status?: ReactNode;
 }) {
   const row = <>
     <span className={`row-icon ${tone ?? ""}`}><Icon name={icon} /></span>
     <span className="row-copy"><span className="label">{label}</span>{description && <small>{description}</small>}</span>
     {status ?? (value && <span className="row-value">{value}</span>)}
-    {onClick && <Icon name="right" />}
+    {(href || onClick) && <Icon name="right" />}
   </>;
+  if (href) return <a className="profile-row" href={href}>{row}</a>;
   return onClick ? <button type="button" className="profile-row" onClick={onClick}>{row}</button> : <div className="profile-row">{row}</div>;
 }
 
@@ -94,8 +95,8 @@ function ProfileGroup({ title, children }: { title: string; children: ReactNode 
   return <section className="profile-set"><h2 className="section-title">{title}</h2><div className="profile-rows">{children}</div></section>;
 }
 
-export function Profile({ theme, installed, onAppearance, onNotifications, onMessages, onPartner, onInstall }: {
-  theme: Theme; installed: boolean; onAppearance: () => void; onNotifications: () => void; onMessages: () => void;
+export function Profile({ theme, installed, onAppearance, onMessages, onPartner, onInstall }: {
+  theme: Theme; installed: boolean; onAppearance: () => void; onMessages: () => void;
   onPartner: () => void; onInstall: () => void;
 }) {
   return <>
@@ -124,7 +125,7 @@ export function Profile({ theme, installed, onAppearance, onNotifications, onMes
           </ProfileGroup>
           <ProfileGroup title="Settings">
             <ProfileRow label="Appearance" icon={theme === "dark" ? "moon" : "sun"} value={theme === "dark" ? "Dark" : "Light"} onClick={onAppearance} />
-            <ProfileRow label="Notifications" icon="bell" onClick={onNotifications} />
+            <ProfileRow label="Notifications" icon="bell" href="/notifications/?from=profile" />
             <ProfileRow label="Messages" icon="chat" onClick={onMessages} />
             <ProfileRow label="Install Sakyan" icon="download" value={installed ? "Installed" : undefined} onClick={onInstall} />
           </ProfileGroup>

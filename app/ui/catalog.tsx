@@ -184,8 +184,8 @@ function PartnerLabel({ name }: { name: string }) {
   return <><span className="partner-initial" aria-hidden="true">{name.charAt(0)}</span>{name}</>;
 }
 
-export function Home({ area, onLocation, onMessages, onNotifications, onVehicle, onArea }: CatalogActions & {
-  area: string; onLocation: () => void; onMessages: () => void; onNotifications: () => void;
+export function Home({ area, onLocation, onMessages, onVehicle, onArea }: CatalogActions & {
+  area: string; onLocation: () => void; onMessages: () => void;
 }) {
   const [query, setQuery] = useState("");
   const [greeting, setGreeting] = useState("Hello");
@@ -211,7 +211,7 @@ export function Home({ area, onLocation, onMessages, onNotifications, onVehicle,
         location={<LocationButton area={area} onClick={onLocation} />}
         action={<div className="hero-action-pill" role="group" aria-label="Home actions">
           <IconButton name="chat" label="Messages" onClick={onMessages} />
-          <IconButton name="bell" label="Notifications" onClick={onNotifications} />
+          <a className="icon-button" href="/notifications/" aria-label="Notifications" title="Notifications"><Icon name="bell" /></a>
         </div>} />
     </div>
     <div className="sheet home-sheet">

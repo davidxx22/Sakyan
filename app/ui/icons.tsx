@@ -10,6 +10,7 @@ const paths = {
   star: <path d="m12 2 3.1 6.3 7 .9-5.1 5 1.2 7-6.2-3.3-6.2 3.3 1.2-7-5.1-5 7-.9z" />,
   down: <><path d="m6 9 6 6 6-6"/></>,
   right: <><path d="m9 6 6 6-6 6"/></>,
+  left: <path d="m15 6-6 6 6 6" />,
   arrow: <><path d="M4 12h15m-6-6 6 6-6 6"/></>,
   search: <><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></>,
   filters: <><path d="M4 7h8m4 0h4M4 12h3m4 0h9M4 17h11m4 0h1M12 5v4m-5 1v4m8 1v4"/></>,
