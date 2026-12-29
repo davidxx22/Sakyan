@@ -240,7 +240,7 @@ button, a, input, select { -webkit-tap-highlight-color: transparent; }
   filter: drop-shadow(0 6px 8px #26165680);
   pointer-events: none;
 }
-.partner-action { display: inline-flex; min-height: 36px; align-items: center; gap: 4px; margin-top: 4px; padding: 0 10px; border: 0; border-radius: 8px; background: var(--lime); color: #302248; font-size: 12px; font-weight: 650; }
+.partner-action { position: relative; inset-block-start: 6px; display: inline-flex; min-height: 36px; align-items: center; gap: 4px; margin-top: 4px; padding: 0 10px; border: 0; border-radius: 8px; background: var(--lime); color: #302248; font-size: 12px; font-weight: 650; }
 .partner-action .icon { width: 15px; height: 15px; }
 .partner-section .section-head { margin-bottom: 8px; }
 .results-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
