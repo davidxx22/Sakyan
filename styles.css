@@ -353,13 +353,15 @@ dialog::backdrop { background: #20182c9c; }
     border: 1px solid var(--line);
     border-radius: 32px;
     background: var(--paper);
-    background: color-mix(in srgb, var(--paper) 92%, transparent);
+    background: color-mix(in srgb, var(--paper) 78%, transparent);
     box-shadow: 0 8px 24px #29233b24;
-    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(14px) saturate(115%);
+    backdrop-filter: blur(14px) saturate(115%);
   }
   .navigation > .brand, .sidebar-help, .utility > .location-button { display: none; }
   .nav-list { grid-template-columns: repeat(4, minmax(0,1fr)); }
-  .nav-link { display: grid; justify-items: center; align-content: center; gap: 4px; min-height: 52px; padding: 4px; border-radius: 26px; font-size: 11px; line-height: 14px; text-align: center; }
+  .nav-link { display: grid; justify-items: center; align-content: center; gap: 4px; min-height: 52px; padding: 4px; border-radius: 26px; color: var(--secondary); font-size: 11px; line-height: 14px; text-align: center; }
+  .nav-link[aria-current="page"] { background: color-mix(in srgb, var(--violet-soft) 74%, transparent); }
   .nav-link .icon { width: 21px; height: 21px; }
   .utility { position: relative; z-index: 1; min-height: 64px; padding: 8px 16px; color: #fff; background: var(--hero); }
   .utility > .brand { display: inline-flex; font-size: 23px; }
