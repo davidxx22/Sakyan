@@ -21,6 +21,8 @@ const paths = {
   grid: <><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></>,
   list: <><path d="M9 6h11M9 12h11M9 18h11m-16-12h1m-1 6h1m-1 6h1"/></>,
   refresh: <><path d="M20 5v5h-5m5 0a8 8 0 1 0 .1 5"/></>,
+  pause: <path d="M9 5v14m6-14v14" />,
+  play: <path d="m8 5 12 7-12 7z" />,
   close: <><path d="m6 6 12 12M18 6 6 18"/></>,
   clock: <><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></>,
   cancel: <><circle cx="12" cy="12" r="8"/><path d="m6.5 17.5 11-11"/></>,

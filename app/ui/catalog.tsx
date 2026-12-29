@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { categories, catalogHref, filterCars, partners, vehicles, emptyFilters, type Filters, type Vehicle, type View } from "./data";
 import { Icon } from "./icons";
 import { Chip, Empty, Hero, IconButton, LocationButton, SectionHead, VehicleCard } from "./design";
@@ -23,22 +23,61 @@ type CatalogActions = {
 };
 
 const featuredSlides = [1, 2, 3];
+const featuredSlideInterval = 3000;
 
 function FeaturedPartnerCarousel() {
   const track = useRef<HTMLDivElement>(null);
   const [activeSlide, setActiveSlide] = useState(0);
+  const [playing, setPlaying] = useState(true);
+  const [touching, setTouching] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const [visible, setVisible] = useState(true);
   const partner = partners[0];
   const href = catalogHref({ ...emptyFilters, partner });
 
-  function showSlide(index: number) {
+  const showSlide = useCallback((index: number) => {
     const container = track.current;
     const slide = container?.children[index];
     if (!container || !(slide instanceof HTMLElement)) return;
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     container.scrollTo({ left: slide.offsetLeft, behavior: reducedMotion ? "instant" : "smooth" });
-  }
+  }, []);
 
-  return <section className="partner-carousel" aria-label="Featured rental partner" aria-roledescription="carousel">
+  useEffect(() => {
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    function updateMotion() {
+      if (motion.matches) setPlaying(false);
+    }
+    function updateVisibility() {
+      setVisible(!document.hidden);
+    }
+    updateMotion();
+    updateVisibility();
+    motion.addEventListener("change", updateMotion);
+    document.addEventListener("visibilitychange", updateVisibility);
+    return () => {
+      motion.removeEventListener("change", updateMotion);
+      document.removeEventListener("visibilitychange", updateVisibility);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!playing || touching || hovered || !visible) return;
+    const timer = window.setTimeout(() => showSlide((activeSlide + 1) % featuredSlides.length), featuredSlideInterval);
+    return () => window.clearTimeout(timer);
+  }, [activeSlide, hovered, playing, showSlide, touching, visible]);
+
+  return <section className="partner-carousel" aria-label="Featured rental partner" aria-roledescription="carousel"
+    onPointerEnter={(event) => { if (event.pointerType === "mouse") setHovered(true); }}
+    onPointerLeave={(event) => { if (event.pointerType === "mouse") setHovered(false); }}
+    onTouchStart={() => setTouching(true)}
+    onTouchEnd={(event) => { if (event.touches.length === 0) setTouching(false); }}
+    onTouchCancel={() => setTouching(false)}
+    onFocus={(event) => {
+      if (event.target.matches(":focus-visible") && !event.target.closest(".partner-carousel-rotation")) setPlaying(false);
+    }}>
+    <IconButton className="partner-carousel-rotation" name={playing ? "pause" : "play"}
+      label={playing ? "Pause carousel" : "Play carousel"} onClick={() => setPlaying((current) => !current)} />
     <div className="partner-carousel-track" ref={track} onScroll={(event) => {
       const container = event.currentTarget;
       const second = container.children[1];
