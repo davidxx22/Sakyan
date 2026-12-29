@@ -197,10 +197,12 @@ button, a, input, select { -webkit-tap-highlight-color: transparent; }
   border-radius: 16px;
 }
 .partner-carousel-track > .partner-card { scroll-snap-align: start; scroll-snap-stop: always; }
-.partner-carousel-controls { display: flex; justify-content: center; }
+.partner-carousel-controls { position: relative; display: flex; width: fit-content; margin-inline: auto; }
 .partner-carousel-controls button { display: grid; width: 24px; height: 24px; align-items: center; justify-items: center; border: 0; border-radius: 8px; padding: 0; background: transparent; }
 .partner-carousel-controls button::before { content: ""; width: 7px; height: 7px; border-radius: 7px; background: var(--partner-purple); opacity: .45; }
-.partner-carousel-controls button[aria-current="true"]::before { width: 20px; opacity: 1; }
+.partner-carousel-indicator { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.partner-carousel-indicator-track { position: absolute; inset: 0; }
+.partner-carousel-indicator-track span { position: absolute; top: 50%; width: 20px; height: 7px; border-radius: 7px; background: var(--partner-purple); transform: translate(-50%, -50%) scaleX(var(--partner-indicator-stretch, 1)); }
 .partner-card {
   position: relative;
   isolation: isolate;
@@ -417,6 +419,7 @@ dialog::backdrop { background: #20182c9c; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
   .pull-refresh[data-refreshing] .pull-refresh-indicator .icon { animation: none; transform: none; }
+  .partner-carousel-indicator-track span { --partner-indicator-stretch: 1; }
 }
 
 .offline-notice { margin-bottom: 8px; padding: 8px 12px; border-radius: 10px; background: var(--amber-soft); color: var(--amber); font-size: 13px; line-height: 1.45; }

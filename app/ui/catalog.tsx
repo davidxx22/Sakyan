@@ -43,6 +43,7 @@ function resetLoopEdge(track: HTMLDivElement) {
 
 function FeaturedPartnerCarousel() {
   const track = useRef<HTMLDivElement>(null);
+  const indicatorTrack = useRef<HTMLDivElement>(null);
   const edgeTimer = useRef<number | undefined>(undefined);
   const [activeSlide, setActiveSlide] = useState(0);
   const [reducedMotion, setReducedMotion] = useState(false);
@@ -127,7 +128,14 @@ function FeaturedPartnerCarousel() {
       const container = event.currentTarget;
       const step = slideOffset(container, 1);
       if (!step) return;
-      const nearest = Math.max(0, Math.min(slideCount + 1, Math.round(container.scrollLeft / step)));
+      const position = Math.max(0, Math.min(slideCount + 1, container.scrollLeft / step));
+      const indicator = indicatorTrack.current;
+      if (indicator) {
+        indicator.style.transform = `translateX(${(position - 1) / slideCount * 100}%)`;
+        const stretch = 1 + .3 * Math.sin((position % 1) * Math.PI);
+        indicator.style.setProperty("--partner-indicator-stretch", String(stretch));
+      }
+      const nearest = Math.round(position);
       setActiveSlide((nearest + slideCount - 1) % slideCount);
       if (!touching && (nearest === 0 || nearest === slideCount + 1)) resetAfterScroll();
     }}>
@@ -150,6 +158,11 @@ function FeaturedPartnerCarousel() {
       {featuredSlides.map((number, index) => <button type="button" key={number}
         aria-label={`Show card ${number} of ${slideCount}`}
         aria-current={activeSlide === index ? "true" : undefined} onClick={() => showSlide(index)} />)}
+      <div className="partner-carousel-indicator" aria-hidden="true">
+        <div className="partner-carousel-indicator-track" ref={indicatorTrack}>
+          {[-1, 0, 1].map((copy) => <span key={copy} style={{ left: `${(copy + .5 / slideCount) * 100}%` }} />)}
+        </div>
+      </div>
     </div>
   </section>;
 }
