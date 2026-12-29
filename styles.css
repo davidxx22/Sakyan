@@ -125,6 +125,9 @@ button, a, input, select { -webkit-tap-highlight-color: transparent; }
 
 .sheet { position: relative; z-index: 1; display: grid; gap: 24px; margin: -24px 12px 0; padding: 28px; border: 1px solid var(--line); border-radius: 24px; background: var(--paper); }
 .sheet > * { min-width: 0; }
+.home-header { position: sticky; inset-block-start: 0; z-index: 2; background: var(--canvas); }
+.sheet.home-search { padding-block-end: 12px; border-block-end: 0; border-end-start-radius: 0; border-end-end-radius: 0; }
+.sheet.home-sheet { margin-block-start: 0; padding-block-start: 12px; border-block-start: 0; border-start-start-radius: 0; border-start-end-radius: 0; }
 .search-bar { display: flex; align-items: center; gap: 8px; }
 .search-form { display: flex; align-items: center; gap: 8px; min-width: 0; min-height: 48px; flex: 1; padding: 0 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--soft); color: var(--muted); }
 .search-form:focus-within { border-color: #9675ea; }
@@ -426,6 +429,8 @@ dialog[open] { animation: panel-enter 180ms ease-out both; }
   .hero p { margin-top: 6px; font-size: 13px; }
   .route-art { width: 82%; right: -15%; opacity: .42; }
   .sheet { --sheet-inline-padding: 16px; gap: 18px; margin: -20px 0 0; padding: 16px var(--sheet-inline-padding) 8px; border: 0; border-radius: 24px 24px 0 0; }
+  .home-header { background: var(--hero); }
+  .sheet.home-sheet { padding-block-start: 6px; }
   .section-head { margin-bottom: 8px; }
   .section-head h2, .section-title { font-size: 18px; }
   .pickup-card { min-height: 76px; padding: 8px; padding-inline-end: 14px; }
