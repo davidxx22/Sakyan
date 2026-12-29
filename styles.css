@@ -203,10 +203,18 @@ button, a, input, select { -webkit-tap-highlight-color: transparent; }
   mask-image: linear-gradient(105deg, transparent 18%, #000 58%);
   pointer-events: none;
 }
-.partner-copy { display: grid; align-content: center; justify-items: start; gap: 6px; padding: 16px 24px; }
+.partner-copy { position: relative; z-index: 1; display: grid; align-content: center; justify-items: start; gap: 6px; padding: 16px 24px; }
 .partner-copy p { color: #e6dcff; font-size: 13px; }
 .partner-copy h2 { font-size: 26px; font-weight: 650; line-height: 1.15; letter-spacing: -.035em; }
-.partner-card .vehicle-media { align-self: center; width: calc(100% - 12px); aspect-ratio: 1.44; border-radius: 12px; }
+.partner-vehicle {
+  position: absolute;
+  inset-inline-end: -12px;
+  bottom: 4px;
+  width: min(calc(100% - 164px), 304px);
+  height: auto;
+  filter: drop-shadow(0 6px 8px #26165680);
+  pointer-events: none;
+}
 .partner-action { display: inline-flex; min-height: 40px; align-items: center; gap: 6px; margin-top: 4px; padding: 4px 12px; border: 0; border-radius: 20px; background: var(--lime); color: #302248; font-size: 12px; font-weight: 650; }
 .partner-action .icon { width: 15px; height: 15px; }
 .partner-section .section-head { margin-bottom: 8px; }
@@ -375,7 +383,6 @@ dialog::backdrop { background: #20182c9c; }
   .partner-card { min-height: 156px; }
   .partner-copy { padding-inline: 16px 8px; }
   .partner-copy h2 { font-size: 22px; }
-  .partner-card .vehicle-media { aspect-ratio: 1.22; }
   .toast { bottom: calc(80px + env(safe-area-inset-bottom)); }
   dialog { inset: auto 0 0; width: min(100%, 480px); max-width: none; margin: 0 auto; padding-block-end: max(20px, env(safe-area-inset-bottom)); border-radius: 20px 20px 0 0; }
 }

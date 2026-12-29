@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { categories, catalogHref, filterCars, partners, vehicles, emptyFilters, type Filters, type Vehicle, type View } from "./data";
 import { Icon } from "./icons";
-import { Chip, Empty, Hero, IconButton, LocationButton, SectionHead, VehicleCard, VehicleMedia } from "./design";
+import { Chip, Empty, Hero, IconButton, LocationButton, SectionHead, VehicleCard } from "./design";
 
 function SearchBar({ query, onQuery, onSubmit, onFilters, filtered }: {
   query: string; onQuery: (value: string) => void; onSubmit: () => void;
@@ -42,7 +42,7 @@ export function Home({ area, onLocation, onMessages, onNotifications, onVehicle,
             Browse partner cars <Icon name="arrow" />
           </a>
         </div>
-        <VehicleMedia car={vehicles[0]} />
+        <img className="partner-vehicle" src="/assets/vios-partner-cutout.webp" width={840} height={482} alt="" />
       </section>
       <div className="discovery">
         <section aria-label="Browse by category">

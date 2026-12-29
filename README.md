@@ -44,7 +44,7 @@ After deploying, open the HTTPS deployment URL on your phone. Use **Profile → 
 
 | Check | Result |
 | --- | --- |
-| TypeScript and production build | Passed. Next.js exported all four routes and the manifest. The service worker precaches 28 files. |
+| TypeScript and production build | Passed. Next.js exported all four routes and the manifest. The service worker precaches the app shell and its assets. |
 | Responsive layouts | All four routes fit 320px and 390px mobile viewports. All four desktop routes were checked at 1440px. |
 | Core flows | Chromium checks passed for search, filters, sorting, list view, booking date validation, storage error recovery, booking creation and details, notifications, message drafts and persisted appearance. |
 | Offline | Passed with the preview server stopped and Chromium offline. All four routes, a search deep link, reload, local records, new demo booking creation and the fallback page worked. |
