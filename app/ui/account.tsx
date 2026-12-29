@@ -102,7 +102,7 @@ export function Profile({ theme, installed, onAppearance, onNotifications, onMes
     <Hero title="Profile" subtitle="Manage your account and preferences" />
     <div className="sheet">
       <section className="profile-summary" aria-label="Account overview">
-        <span className="avatar" aria-hidden="true">S</span>
+        <span className="avatar" aria-hidden="true">{profile.name.charAt(0)}</span>
         <div className="identity"><h2 className="profile-name">{profile.name}</h2><p>{profile.email}</p></div>
         <Status label={profile.role} />
       </section>

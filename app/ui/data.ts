@@ -64,7 +64,7 @@ export const sampleBookings: Booking[] = [
   { id: "SKY-20260521-EDE5", car: "innova", pickup: "2026-06-01", dropoff: "2026-06-02", total: 3100, status: "Cancelled" },
 ];
 
-export const profile = { name: "Sub Two", email: "sub.two@example.com", role: "Customer" };
+export const profile = { name: "David", email: "sub.two@example.com", role: "Customer" };
 export type Message = { id: string; partner: string; text: string; created: string };
 export type Filters = { query: string; category: Category; partner: string; area: string; available: boolean; sort: Sort };
 export const emptyFilters: Filters = { query: "", category: "", partner: "", area: "", available: false, sort: "" };
