@@ -236,7 +236,7 @@ button, a, input, select { -webkit-tap-highlight-color: transparent; }
 .partner-copy h2 { font-size: 26px; font-weight: 650; line-height: 1.15; letter-spacing: -.035em; }
 .partner-vehicle {
   position: absolute;
-  inset-inline-end: -10px;
+  inset-inline-end: 8px;
   bottom: 4px;
   width: min(calc(100% - 164px), 304px);
   height: auto;
