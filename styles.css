@@ -199,8 +199,8 @@ button, a, input, select { -webkit-tap-highlight-color: transparent; }
 .partner-carousel-track > .partner-card { scroll-snap-align: start; scroll-snap-stop: always; }
 .partner-carousel-controls { display: flex; justify-content: center; }
 .partner-carousel-controls button { display: grid; width: 24px; height: 24px; align-items: center; justify-items: center; border: 0; border-radius: 8px; padding: 0; background: transparent; }
-.partner-carousel-controls button::before { content: ""; width: 5px; height: 5px; border-radius: 5px; background: var(--partner-purple); opacity: .45; }
-.partner-carousel-controls button[aria-current="true"]::before { width: 16px; opacity: 1; }
+.partner-carousel-controls button::before { content: ""; width: 7px; height: 7px; border-radius: 7px; background: var(--partner-purple); opacity: .45; }
+.partner-carousel-controls button[aria-current="true"]::before { width: 20px; opacity: 1; }
 .partner-card {
   position: relative;
   isolation: isolate;

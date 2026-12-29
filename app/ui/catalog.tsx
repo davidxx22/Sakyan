@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { categories, catalogHref, filterCars, partners, vehicles, emptyFilters, type Filters, type Vehicle, type View } from "./data";
 import { Icon } from "./icons";
 import { Chip, Empty, Hero, IconButton, LocationButton, SectionHead, VehicleCard } from "./design";
@@ -23,10 +23,27 @@ type CatalogActions = {
 };
 
 const featuredSlides = [1, 2, 3];
+const slideCount = featuredSlides.length;
+const loopSlides = [featuredSlides[slideCount - 1], ...featuredSlides, featuredSlides[0]];
 const featuredSlideInterval = 5000;
+
+function slideOffset(track: HTMLDivElement, index: number) {
+  const slide = track.children[index];
+  return slide instanceof HTMLElement ? slide.offsetLeft : 0;
+}
+
+function resetLoopEdge(track: HTMLDivElement) {
+  // The copies at each end look identical to the real slides they jump to.
+  if (track.scrollLeft <= 1) {
+    track.scrollTo({ left: slideOffset(track, slideCount), behavior: "instant" });
+  } else if (track.scrollLeft >= slideOffset(track, slideCount + 1) - 1) {
+    track.scrollTo({ left: slideOffset(track, 1), behavior: "instant" });
+  }
+}
 
 function FeaturedPartnerCarousel() {
   const track = useRef<HTMLDivElement>(null);
+  const edgeTimer = useRef<number | undefined>(undefined);
   const [activeSlide, setActiveSlide] = useState(0);
   const [reducedMotion, setReducedMotion] = useState(false);
   const [keyboardFocus, setKeyboardFocus] = useState(false);
@@ -36,13 +53,38 @@ function FeaturedPartnerCarousel() {
   const partner = partners[0];
   const href = catalogHref({ ...emptyFilters, partner });
 
+  useLayoutEffect(() => {
+    const container = track.current;
+    if (container) container.scrollTo({ left: slideOffset(container, 1), behavior: "instant" });
+    return () => window.clearTimeout(edgeTimer.current);
+  }, []);
+
   const showSlide = useCallback((index: number) => {
     const container = track.current;
-    const slide = container?.children[index];
-    if (!container || !(slide instanceof HTMLElement)) return;
+    if (!container) return;
+    const step = slideOffset(container, 1);
+    if (!step) return;
+    resetLoopEdge(container);
+    const current = Math.round(container.scrollLeft / step);
+    let target = index + 1;
+    if (current === slideCount && index === 0) target = slideCount + 1;
+    if (current === 1 && index === slideCount - 1) target = 0;
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    container.scrollTo({ left: slide.offsetLeft, behavior: reducedMotion ? "instant" : "smooth" });
+    container.scrollTo({ left: slideOffset(container, target), behavior: reducedMotion ? "instant" : "smooth" });
   }, []);
+
+  function resetAfterScroll() {
+    window.clearTimeout(edgeTimer.current);
+    // Wait until native swipe momentum and snapping have finished.
+    edgeTimer.current = window.setTimeout(() => {
+      if (track.current) resetLoopEdge(track.current);
+    }, 140);
+  }
+
+  function finishTouch() {
+    setTouching(false);
+    resetAfterScroll();
+  }
 
   useEffect(() => {
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -64,41 +106,49 @@ function FeaturedPartnerCarousel() {
 
   useEffect(() => {
     if (reducedMotion || keyboardFocus || touching || hovered || !visible) return;
-    const timer = window.setTimeout(() => showSlide((activeSlide + 1) % featuredSlides.length), featuredSlideInterval);
+    const timer = window.setTimeout(() => showSlide((activeSlide + 1) % slideCount), featuredSlideInterval);
     return () => window.clearTimeout(timer);
   }, [activeSlide, hovered, keyboardFocus, reducedMotion, showSlide, touching, visible]);
 
   return <section className="partner-carousel" aria-label="Featured rental partner" aria-roledescription="carousel"
     onPointerEnter={(event) => { if (event.pointerType === "mouse") setHovered(true); }}
     onPointerLeave={(event) => { if (event.pointerType === "mouse") setHovered(false); }}
-    onTouchStart={() => setTouching(true)}
-    onTouchEnd={(event) => { if (event.touches.length === 0) setTouching(false); }}
-    onTouchCancel={() => setTouching(false)}
+    onTouchStart={() => {
+      window.clearTimeout(edgeTimer.current);
+      setTouching(true);
+    }}
+    onTouchEnd={(event) => { if (event.touches.length === 0) finishTouch(); }}
+    onTouchCancel={finishTouch}
     onFocus={(event) => setKeyboardFocus(event.target.matches(":focus-visible"))}
     onBlur={(event) => {
       if (!event.currentTarget.contains(event.relatedTarget)) setKeyboardFocus(false);
     }}>
     <div className="partner-carousel-track" ref={track} onScroll={(event) => {
       const container = event.currentTarget;
-      const second = container.children[1];
-      if (!(second instanceof HTMLElement) || !second.offsetLeft) return;
-      const nearest = Math.round(container.scrollLeft / second.offsetLeft);
-      setActiveSlide(Math.max(0, Math.min(featuredSlides.length - 1, nearest)));
+      const step = slideOffset(container, 1);
+      if (!step) return;
+      const nearest = Math.max(0, Math.min(slideCount + 1, Math.round(container.scrollLeft / step)));
+      setActiveSlide((nearest + slideCount - 1) % slideCount);
+      if (!touching && (nearest === 0 || nearest === slideCount + 1)) resetAfterScroll();
     }}>
-      {featuredSlides.map((number, index) => <div key={number} className="partner-card" role="group"
-        aria-roledescription="slide" aria-label={`${number} of ${featuredSlides.length}`} aria-hidden={activeSlide !== index}>
-        <div className="partner-copy">
-          <p>Featured rental partner</p><h2>{partner}</h2>
-          <a className="partner-action" href={href} tabIndex={activeSlide === index ? undefined : -1}>
-            Browse partner cars <Icon name="arrow" />
-          </a>
-        </div>
-        <img className="partner-vehicle" src="/assets/vios-partner-cutout.webp" width={840} height={482} alt="" />
-      </div>)}
+      {loopSlides.map((number, index) => {
+        const clone = index === 0 || index === slideCount + 1;
+        const current = !clone && activeSlide === index - 1;
+        return <div key={index} className="partner-card" role="group" data-loop-clone={clone || undefined}
+          aria-roledescription="slide" aria-label={`${number} of ${slideCount}`} aria-hidden={!current}>
+          <div className="partner-copy">
+            <p>Featured rental partner</p><h2>{partner}</h2>
+            <a className="partner-action" href={href} tabIndex={current ? undefined : -1}>
+              Browse partner cars <Icon name="arrow" />
+            </a>
+          </div>
+          <img className="partner-vehicle" src="/assets/vios-partner-cutout.webp" width={840} height={482} alt="" />
+        </div>;
+      })}
     </div>
     <div className="partner-carousel-controls" role="group" aria-label="Choose a featured card">
       {featuredSlides.map((number, index) => <button type="button" key={number}
-        aria-label={`Show card ${number} of ${featuredSlides.length}`}
+        aria-label={`Show card ${number} of ${slideCount}`}
         aria-current={activeSlide === index ? "true" : undefined} onClick={() => showSlide(index)} />)}
     </div>
   </section>;
