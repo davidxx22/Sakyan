@@ -212,6 +212,13 @@ export function Home({ area, onLocation, onMessages, onNotifications, onVehicle,
       <SearchBar query={query} onQuery={setQuery}
         onSubmit={() => { location.assign(catalogHref({ ...emptyFilters, query, area })); }} />
       <FeaturedPartnerCarousel />
+      <section className="partner-section" aria-label="Our Partners">
+        <SectionHead title="Our Partners" />
+        <div className="chip-list">
+          {partners.map((partner) =>
+            <a key={partner} className="chip" href={catalogHref({ ...emptyFilters, partner })}>{partner}</a>)}
+        </div>
+      </section>
       <button type="button" className="pickup-card" onClick={onArea}>
         <span className="mini-map" aria-hidden="true"><Icon name="pin" /></span>
         <span><strong>Find cars near you</strong><small>Browse by pickup area</small></span>
