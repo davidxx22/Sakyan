@@ -104,9 +104,10 @@ button, a, input, select { -webkit-tap-highlight-color: transparent; }
 .hero-tools .location-button, .hero-tools .location-text, .hero-tools .location-text strong { min-width: 0; }
 .hero-tools .location-text strong > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .hero-tools .icon-button, .hero-tools .location-mark { flex: none; width: var(--hero-control-size); height: var(--hero-control-size); border-radius: var(--hero-control-radius); background: transparent; color: #fff; }
-.hero-tools .location-mark, .hero-action-pill { border: 1px solid #ffffff5c; }
+.hero-tools .location-mark, .hero-action-pill { border: 1px solid #ffffff5c; background: #ffffff1a; }
+.hero-tools .location-mark { border-radius: 50%; }
 .hero-tools .location-text small { color: var(--hero-sub); }
-.hero-action-pill { display: flex; flex: none; align-items: center; gap: 2px; padding: 2px 4px; border-radius: 28px; background: #ffffff1a; }
+.hero-action-pill { display: flex; flex: none; align-items: center; gap: 2px; padding: 2px 4px; border-radius: 28px; }
 .hero-action-pill .icon-button { padding: 0; border: 0; }
 .hero h1 { max-width: 620px; font-size: clamp(36px, 4.2vw, 60px); font-weight: 650; line-height: .99; letter-spacing: -.055em; text-wrap: balance; }
 .hero:not(.home) h1 { font-size: clamp(32px, 3.3vw, 48px); }
