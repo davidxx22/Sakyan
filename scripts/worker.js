@@ -16,6 +16,10 @@ self.addEventListener("install", (event) => {
   })());
 });
 
+self.addEventListener("message", (event) => {
+  if (event.data?.type === "sakyan:activate-update") event.waitUntil(self.skipWaiting());
+});
+
 self.addEventListener("activate", (event) => {
   event.waitUntil((async () => {
     const versions = await caches.keys();

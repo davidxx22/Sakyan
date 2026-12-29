@@ -24,7 +24,7 @@ Open [the production preview](http://127.0.0.1:4173). The build exports the app 
 
 Visit the production app online once. The service worker downloads the four screens and their assets. Open **Profile → Install Sakyan** to check offline readiness and install when the browser offers the prompt. On iPhone or iPad, open the app in Safari and choose **Share → Add to Home Screen**.
 
-The service worker runs in production. A newly downloaded release activates after the tabs using the previous release close.
+The service worker runs in production. On a touch screen, pull down from the top of any Sakyan page and release to check for updates. Sakyan activates a new version when available, then reloads the current page. Saved demo bookings stay in the browser.
 
 ## Deploy to Vercel
 

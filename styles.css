@@ -72,6 +72,17 @@ button, a, input, select { -webkit-tap-highlight-color: transparent; }
 #content:focus { outline: none; }
 .screen { width: min(100%, 1320px); margin-inline: auto; padding: 0 36px 36px; }
 .pwa-screen { padding-block-start: 24px; }
+.pull-refresh { position: relative; }
+.pull-refresh-page { position: relative; transform: translateY(var(--pull-distance)); transition: transform 220ms ease-out; }
+.pull-refresh-indicator { position: absolute; top: 0; left: 50%; display: grid; width: 40px; height: 40px; place-items: center; color: var(--violet-ink); opacity: var(--pull-opacity); transform: translate(-50%, calc((var(--pull-distance) - 40px) / 2)); transition: transform 220ms ease-out, opacity 180ms ease-out; pointer-events: none; }
+.pull-refresh-indicator .icon { width: 24px; height: 24px; transition: transform 180ms ease-out; }
+.pull-refresh[data-ready] .pull-refresh-indicator .icon { transform: rotate(180deg); }
+.pull-refresh[data-dragging] .pull-refresh-page, .pull-refresh[data-dragging] .pull-refresh-indicator { transition: none; }
+.pull-refresh[data-refreshing] .pull-refresh-indicator .icon { animation: pull-refresh-spin 800ms linear infinite; }
+@keyframes pull-refresh-spin {
+  from { transform: rotate(0turn); }
+  to { transform: rotate(1turn); }
+}
 .utility { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .utility > .brand, .mobile-location { display: none; }
 .location-button { display: inline-flex; align-items: center; gap: 12px; padding: 0; min-height: 44px; color: inherit; background: transparent; border: 0; text-align: left; }
@@ -280,6 +291,8 @@ dialog::backdrop { background: #20182c9c; }
   .app-shell { display: block; }
   .screen { padding: 0 0 calc(92px + env(safe-area-inset-bottom)); }
   .pwa-screen { background: var(--paper); }
+  .pull-refresh { background: var(--hero); }
+  .pull-refresh-indicator { color: #fff; }
   .navigation {
     position: fixed;
     z-index: 4;
@@ -356,6 +369,7 @@ dialog::backdrop { background: #20182c9c; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
+  .pull-refresh[data-refreshing] .pull-refresh-indicator .icon { animation: none; transform: none; }
 }
 
 .offline-notice { margin-bottom: 8px; padding: 8px 12px; border-radius: 10px; background: var(--amber-soft); color: var(--amber); font-size: 13px; line-height: 1.45; }

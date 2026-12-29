@@ -10,6 +10,7 @@ import {
 import { Navigation } from "./design";
 import { Icon } from "./icons";
 import { AreaChoices, BookingDetails, BookingForm, FiltersForm, Messages, Notifications, Panel, VehicleDetails } from "./panels";
+import { PullToRefresh } from "./pull-to-refresh";
 import { usePwa } from "./use-pwa";
 
 type Dialog =
@@ -104,6 +105,18 @@ export default function SakyanApp({ screen }: { screen: Screen }) {
     flash(saved ? "Location updated" : "Location changed for this session");
   }
 
+  async function refreshApp() {
+    const [result] = await Promise.all([
+      pwa.checkForUpdate(),
+      new Promise<void>((resolve) => window.setTimeout(resolve, 360)),
+    ]);
+    if (result === "reload") {
+      window.location.reload();
+      return;
+    }
+    flash(result === "offline" ? "You’re offline. Reconnect to check for updates." : "Couldn’t check for updates. Pull down to try again.");
+  }
+
   function refreshBookings() {
     setBookings(readBookings(bookings));
     flash(pwa.online ? "Demo bookings refreshed" : "Saved bookings refreshed on this device");
@@ -187,19 +200,21 @@ export default function SakyanApp({ screen }: { screen: Screen }) {
     <div className="app-shell">
       <Navigation screen={screen} />
       <main id="content" tabIndex={-1}>
-        <div className="screen pwa-screen">
-          {!pwa.online && <p className="offline-notice" role="status"><strong>You’re offline.</strong> Demo cars and bookings are available on this device. Live updates need a connection.</p>}
-          {screen === "home" && <Home {...catalogActions} area={area} onLocation={() => setDialog({ kind: "location" })}
-            onMessages={() => setDialog({ kind: "messages" })} onNotifications={() => setDialog({ kind: "notifications" })} />}
-          {screen === "cars" && <Cars {...catalogActions} filters={filters} view={view} onChange={changeFilters}
-            onSort={() => setDialog({ kind: "sort" })} onLayout={() => setView((current) => current === "grid" ? "list" : "grid")} />}
-          {screen === "bookings" && <Bookings bookings={bookings} tab={tab} ready={ready} onTab={changeTab} onRefresh={refreshBookings}
-            onDetails={(booking) => setDialog({ kind: "booking", booking })} />}
-          {screen === "profile" && <Profile theme={theme} installed={pwa.installed}
-            onAppearance={() => setDialog({ kind: "appearance" })} onNotifications={() => setDialog({ kind: "notifications" })}
-            onMessages={() => setDialog({ kind: "messages" })}
-            onPartner={() => setDialog({ kind: "partner" })} onInstall={() => { setInstallFeedback(""); setDialog({ kind: "install" }); }} />}
-        </div>
+        <PullToRefresh onRefresh={refreshApp}>
+          <div className="screen pwa-screen">
+            {!pwa.online && <p className="offline-notice" role="status"><strong>You’re offline.</strong> Demo cars and bookings are available on this device. Live updates need a connection.</p>}
+            {screen === "home" && <Home {...catalogActions} area={area} onLocation={() => setDialog({ kind: "location" })}
+              onMessages={() => setDialog({ kind: "messages" })} onNotifications={() => setDialog({ kind: "notifications" })} />}
+            {screen === "cars" && <Cars {...catalogActions} filters={filters} view={view} onChange={changeFilters}
+              onSort={() => setDialog({ kind: "sort" })} onLayout={() => setView((current) => current === "grid" ? "list" : "grid")} />}
+            {screen === "bookings" && <Bookings bookings={bookings} tab={tab} ready={ready} onTab={changeTab} onRefresh={refreshBookings}
+              onDetails={(booking) => setDialog({ kind: "booking", booking })} />}
+            {screen === "profile" && <Profile theme={theme} installed={pwa.installed}
+              onAppearance={() => setDialog({ kind: "appearance" })} onNotifications={() => setDialog({ kind: "notifications" })}
+              onMessages={() => setDialog({ kind: "messages" })}
+              onPartner={() => setDialog({ kind: "partner" })} onInstall={() => { setInstallFeedback(""); setDialog({ kind: "install" }); }} />}
+          </div>
+        </PullToRefresh>
       </main>
     </div>
     {panel && <Panel title={panel.title} close={() => setDialog(null)}>{panel.body}</Panel>}
