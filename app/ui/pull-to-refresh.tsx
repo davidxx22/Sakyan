@@ -16,8 +16,13 @@ export function PullToRefresh({ children, onRefresh }: { children: ReactNode; on
   useEffect(() => {
     const element = surface.current;
     if (!element) return;
+    const content = element.closest("main");
     let gesture: { x: number; y: number; distance: number; dragging: boolean } | null = null;
     let inProgress = false;
+
+    function hasScrolled() {
+      return window.scrollY > 0 || (content?.scrollTop ?? 0) > 0;
+    }
 
     function cancel() {
       gesture = null;
@@ -26,7 +31,7 @@ export function PullToRefresh({ children, onRefresh }: { children: ReactNode; on
     }
 
     function start(event: TouchEvent) {
-      if (inProgress || event.touches.length !== 1 || window.scrollY > 0 ||
+      if (inProgress || event.touches.length !== 1 || hasScrolled() ||
           (event.target instanceof Element && event.target.closest("input, textarea, select, [contenteditable]"))) {
         cancel();
         return;
@@ -42,7 +47,7 @@ export function PullToRefresh({ children, onRefresh }: { children: ReactNode; on
       const across = Math.abs(point.clientX - gesture.x);
       if (!gesture.dragging) {
         if (Math.max(Math.abs(down), across) < 8) return;
-        if (down <= across || window.scrollY > 0 || !event.cancelable) {
+        if (down <= across || hasScrolled() || !event.cancelable) {
           cancel();
           return;
         }

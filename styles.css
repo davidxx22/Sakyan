@@ -354,13 +354,16 @@ dialog[open] { animation: panel-enter 180ms ease-out both; }
   :root { background: var(--hero); overscroll-behavior-y: none; }
   body { background: var(--paper); overscroll-behavior-y: none; }
   body:has(.pwa-screen) { background: var(--hero); }
-  .app-shell { display: block; }
+  :is(html, body):has(.app-shell) { overflow: hidden; }
+  .app-shell { position: relative; display: block; height: 100dvh; min-height: 0; }
+  #content { height: 100%; overflow-y: auto; overscroll-behavior-y: none; }
+  body:has(dialog[open]) #content { overflow-y: hidden; }
   .screen { padding: 0 0 calc(92px + env(safe-area-inset-bottom)); }
   .pwa-screen { background: var(--paper); }
   .pull-refresh { background: var(--hero); }
   .pull-refresh-indicator { color: #fff; }
   .navigation {
-    position: fixed;
+    position: absolute;
     z-index: 4;
     inset: auto max(20px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
     display: block;
