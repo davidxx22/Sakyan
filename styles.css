@@ -353,7 +353,8 @@ dialog::backdrop { background: #20182c9c; }
     padding: 4px;
     border: 1px solid var(--line);
     border-radius: 32px;
-    background: var(--glass-fill);
+    background: var(--soft);
+    background: color-mix(in srgb, var(--soft) 70%, transparent);
     box-shadow: 0 8px 24px #29233b24;
     -webkit-backdrop-filter: blur(14px) saturate(115%);
     backdrop-filter: blur(14px) saturate(115%);
