@@ -213,12 +213,10 @@ export function Home({ area, onLocation, onMessages, onNotifications, onVehicle,
           <IconButton name="chat" label="Messages" onClick={onMessages} />
           <IconButton name="bell" label="Notifications" onClick={onNotifications} />
         </div>} />
-      <div className="sheet home-search">
-        <SearchBar query={query} onQuery={setQuery}
-          onSubmit={() => { location.assign(catalogHref({ ...emptyFilters, query, area })); }} />
-      </div>
     </div>
     <div className="sheet home-sheet">
+      <SearchBar query={query} onQuery={setQuery}
+        onSubmit={() => { location.assign(catalogHref({ ...emptyFilters, query, area })); }} />
       <FeaturedPartnerCarousel />
       <section className="partner-section" aria-label="Our Partners">
         <SectionHead title="Our Partners" />
