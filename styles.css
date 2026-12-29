@@ -139,17 +139,20 @@ button, a, input, select { -webkit-tap-highlight-color: transparent; }
 .text-link { display: inline-flex; flex: none; align-items: center; gap: 4px; min-height: 28px; padding: 0; border: 0; background: transparent; color: var(--violet-ink); font-size: 13px; font-weight: 600; }
 .text-link:hover { text-decoration: underline; text-underline-offset: 3px; }
 .text-link .icon { width: 16px; height: 16px; }
-.pickup-card { display: grid; width: 100%; min-height: 88px; grid-template-columns: 84px minmax(0, 1fr) 28px; align-items: center; gap: 12px; padding: 12px; border: 0; border-radius: 16px; background: var(--indigo); color: #fff; text-align: left; }
+.pickup-card { display: grid; width: 100%; min-height: 88px; grid-template-columns: 96px minmax(0, 1fr) 28px; align-items: center; gap: 12px; padding: 12px; padding-inline-end: 18px; border: 0; border-radius: 16px; background: var(--indigo); color: #fff; text-align: left; }
 .pickup-card strong { display: block; font-size: 15px; line-height: 1.25; font-weight: 650; }
 .pickup-card small { display: block; margin-top: 4px; color: #dcd2ec; font-size: 12px; line-height: 1.2; }
 .pickup-card .arrow { display: grid; width: 28px; height: 28px; place-items: center; border-radius: 50%; background: var(--lime); color: #302248; transition: transform var(--easing); }
 .pickup-card:hover .arrow { transform: translateX(2px); }
 .pickup-card .arrow .icon { width: 16px; height: 16px; }
-.mini-map { position: relative; display: grid; height: 60px; place-items: center; overflow: hidden; border-radius: 8px; background: #e8e4f0; color: #482ca6; }
+.mini-map { position: relative; display: grid; height: 66px; place-items: center; overflow: hidden; border-radius: 8px; background: #e8e4f0; color: #482ca6; }
 .mini-map::before { content: ""; position: absolute; inset: -18px; transform: rotate(-22deg); background: repeating-linear-gradient(90deg, transparent 0 15px, #fff 15px 17px, transparent 17px 29px), repeating-linear-gradient(0deg, transparent 0 11px, #fff 11px 13px, transparent 13px 25px), linear-gradient(90deg, transparent 55%, #c1b2f0 55% 63%, transparent 63%); }
 .mini-map .icon { position: relative; width: 23px; height: 23px; fill: #f5f0ff; }
 
 .vehicle-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.home-vehicles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.home-vehicles .vehicle-card { grid-template-rows: auto 1fr; }
+.home-vehicles .vehicle-body { align-content: start; }
 .vehicle-card { display: grid; width: 100%; min-width: 0; overflow: hidden; padding: 0; border: 1px solid var(--line); border-radius: 16px; background: var(--paper); color: var(--ink); text-align: left; transition: border-color var(--easing); }
 .vehicle-card:hover { border-color: #a88df1; }
 .vehicle-media { display: block; position: relative; width: 100%; aspect-ratio: 1.52; overflow: hidden; background: #e9e5ec url("assets/vios.jpg") center / cover no-repeat; }
@@ -329,9 +332,6 @@ dialog[open] { animation: panel-enter 180ms ease-out both; }
 .clip-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 @media (min-width: 1000px) {
-  .home-vehicles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .home-vehicles .vehicle-card { grid-template-columns: minmax(0, 1.4fr) minmax(128px, 1fr); }
-  .home-vehicles .vehicle-media { height: 100%; min-height: 156px; aspect-ratio: 1.35; }
   .booking-list { grid-template-columns: repeat(2, minmax(0,1fr)); align-items: start; }
   .booking-card.is-active { grid-column: 1 / -1; }
 }
@@ -422,8 +422,8 @@ dialog[open] { animation: panel-enter 180ms ease-out both; }
   .sheet { gap: 18px; margin: -20px 0 0; padding: 16px 16px 8px; border: 0; border-radius: 24px 24px 0 0; }
   .section-head { margin-bottom: 8px; }
   .section-head h2, .section-title { font-size: 18px; }
-  .pickup-card { min-height: 72px; padding: 8px; }
-  .mini-map { height: 54px; }
+  .pickup-card { min-height: 76px; padding: 8px; padding-inline-end: 14px; }
+  .mini-map { height: 60px; }
   .vehicle-grid { gap: 8px; }
   .vehicle-media { border-radius: 0; }
   .vehicle-body { padding: 8px 8px 12px; gap: 4px; }
@@ -431,6 +431,12 @@ dialog[open] { animation: panel-enter 180ms ease-out both; }
   .vehicle-price { font-size: 16px; }
   .vehicle-spec { font-size: 11px; }
   .vehicle-location { font-size: 11px; }
+  .home-vehicles .vehicle-body { padding-inline: 6px; }
+  .home-vehicles .vehicle-name, .home-vehicles .vehicle-price { font-size: 13px; }
+  .home-vehicles .vehicle-price small { font-size: 10px; }
+  .home-vehicles .vehicle-spec { display: block; }
+  .home-vehicles .vehicle-status { top: 5px; left: 5px; }
+  .home-vehicles .status { padding: 3px 5px; font-size: 9px; }
   .vehicle-card, .booking-card { border-radius: 12px; }
   .stats div { padding-inline: 8px; }
   .stats dt { font-size: 11px; }

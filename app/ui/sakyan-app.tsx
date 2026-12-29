@@ -138,7 +138,6 @@ export default function SakyanApp({ screen }: { screen: Screen }) {
 
   const catalogActions = {
     onVehicle: (car: Vehicle) => setDialog({ kind: "vehicle", car }),
-    onFilters: () => setDialog({ kind: "filters" }),
     onArea: () => setDialog({ kind: "areas" }),
   };
 
@@ -206,7 +205,8 @@ export default function SakyanApp({ screen }: { screen: Screen }) {
             {screen === "home" && <Home {...catalogActions} area={area} onLocation={() => setDialog({ kind: "location" })}
               onMessages={() => setDialog({ kind: "messages" })} onNotifications={() => setDialog({ kind: "notifications" })} />}
             {screen === "cars" && <Cars {...catalogActions} filters={filters} view={view} onChange={changeFilters}
-              onSort={() => setDialog({ kind: "sort" })} onLayout={() => setView((current) => current === "grid" ? "list" : "grid")} />}
+              onFilters={() => setDialog({ kind: "filters" })} onSort={() => setDialog({ kind: "sort" })}
+              onLayout={() => setView((current) => current === "grid" ? "list" : "grid")} />}
             {screen === "bookings" && <Bookings bookings={bookings} tab={tab} ready={ready} onTab={changeTab} onRefresh={refreshBookings}
               onDetails={(booking) => setDialog({ kind: "booking", booking })} />}
             {screen === "profile" && <Profile theme={theme} installed={pwa.installed}

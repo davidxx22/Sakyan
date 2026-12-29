@@ -5,7 +5,7 @@ import { Chip, Empty, Hero, IconButton, LocationButton, SectionHead, VehicleCard
 
 function SearchBar({ query, onQuery, onSubmit, onFilters, filtered }: {
   query: string; onQuery: (value: string) => void; onSubmit: () => void;
-  onFilters: () => void; filtered?: boolean;
+  onFilters?: () => void; filtered?: boolean;
 }) {
   return <div className="search-bar">
     <form className="search-form" role="search" onSubmit={(event) => { event.preventDefault(); onSubmit(); }}>
@@ -14,12 +14,12 @@ function SearchBar({ query, onQuery, onSubmit, onFilters, filtered }: {
       <input id="vehicle-search" name="q" type="search" placeholder="Search cars, companies, or location" value={query}
         onChange={(event) => onQuery(event.target.value)} enterKeyHint="search" autoComplete="off" maxLength={120} />
     </form>
-    <IconButton name="filters" label="Filter cars" className={filtered ? "is-filtered" : ""} onClick={onFilters} />
+    {onFilters && <IconButton name="filters" label="Filter cars" className={filtered ? "is-filtered" : ""} onClick={onFilters} />}
   </div>;
 }
 
 type CatalogActions = {
-  onVehicle: (car: Vehicle) => void; onFilters: () => void; onArea: () => void;
+  onVehicle: (car: Vehicle) => void; onArea: () => void;
 };
 
 const featuredSlides = [1, 2, 3];
@@ -167,7 +167,20 @@ function FeaturedPartnerCarousel() {
   </section>;
 }
 
-export function Home({ area, onLocation, onMessages, onNotifications, onVehicle, onFilters, onArea }: CatalogActions & {
+function HomeCarRow({ title, cars, href, linkLabel, onVehicle }: {
+  title: string; cars: readonly Vehicle[]; href: string; linkLabel: string; onVehicle: (car: Vehicle) => void;
+}) {
+  return <section aria-label={title}>
+    <SectionHead title={title}><a className="text-link" href={href} aria-label={linkLabel}>See all</a></SectionHead>
+    <div className="vehicle-grid home-vehicles">
+      {cars.slice(0, 3).map((car) => <VehicleCard key={car.id} car={car} onOpen={onVehicle} />)}
+    </div>
+  </section>;
+}
+
+const nearbyFilters: Filters = { ...emptyFilters, area: "Buhangin" };
+
+export function Home({ area, onLocation, onMessages, onNotifications, onVehicle, onArea }: CatalogActions & {
   area: string; onLocation: () => void; onMessages: () => void; onNotifications: () => void;
 }) {
   const [query, setQuery] = useState("");
@@ -197,17 +210,17 @@ export function Home({ area, onLocation, onMessages, onNotifications, onVehicle,
       </div>} />
     <div className="sheet">
       <SearchBar query={query} onQuery={setQuery}
-        onSubmit={() => { location.assign(catalogHref({ ...emptyFilters, query, area })); }} onFilters={onFilters} />
+        onSubmit={() => { location.assign(catalogHref({ ...emptyFilters, query, area })); }} />
       <FeaturedPartnerCarousel />
       <button type="button" className="pickup-card" onClick={onArea}>
         <span className="mini-map" aria-hidden="true"><Icon name="pin" /></span>
         <span><strong>Find cars near you</strong><small>Browse by pickup area</small></span>
         <span className="arrow"><Icon name="right" /></span>
       </button>
-      <section aria-label="Featured cars">
-        <SectionHead title="Featured cars"><a className="text-link" href="/cars/">See all <Icon name="arrow" /></a></SectionHead>
-        <div className="vehicle-grid home-vehicles">{vehicles.map((car) => <VehicleCard key={car.id} car={car} onOpen={onVehicle} />)}</div>
-      </section>
+      <HomeCarRow title="Cars near you" cars={filterCars(nearbyFilters)} href={catalogHref(nearbyFilters)}
+        linkLabel="See all cars near you" onVehicle={onVehicle} />
+      <HomeCarRow title="Featured cars" cars={vehicles} href="/cars/"
+        linkLabel="See all cars" onVehicle={onVehicle} />
       <dl className="stats" aria-label="Sample figures from the proposed design">
         <div><dt>Cars</dt><dd>11+</dd></div><div><dt>Partners</dt><dd>4</dd></div>
         <div><dt>Bookings</dt><dd>5+</dd></div><div><dt>Customers</dt><dd>14+</dd></div>
@@ -217,7 +230,7 @@ export function Home({ area, onLocation, onMessages, onNotifications, onVehicle,
 }
 
 export function Cars({ filters, view, onChange, onSort, onLayout, onVehicle, onFilters, onArea }: CatalogActions & {
-  filters: Filters; view: View; onChange: (filters: Filters) => void; onSort: () => void; onLayout: () => void;
+  filters: Filters; view: View; onChange: (filters: Filters) => void; onFilters: () => void; onSort: () => void; onLayout: () => void;
 }) {
   const { query, category, partner, area, available, sort } = filters;
   const filtered = Boolean(category || partner || area || available || sort);
