@@ -371,7 +371,13 @@ dialog[open] { animation: panel-enter 180ms ease-out both; }
     backdrop-filter: blur(14px) saturate(115%);
   }
   .navigation > .brand, .sidebar-help, .utility > .location-button { display: none; }
-  .nav-list { position: relative; grid-template-columns: repeat(4, minmax(0,1fr)); touch-action: pan-y pinch-zoom; user-select: none; }
+  .nav-list {
+    position: relative;
+    grid-template-columns: repeat(4, minmax(0,1fr));
+    touch-action: pan-y pinch-zoom;
+    -webkit-touch-callout: none;
+    user-select: none;
+  }
   .nav-highlight {
     --nav-stretch: 1;
     --nav-lift: 1;
