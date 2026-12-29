@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { categories, catalogHref, filterCars, partners, vehicles, emptyFilters, type Filters, type Vehicle, type View } from "./data";
+import { categories, catalogHref, filterCars, partners, profile, vehicles, emptyFilters, type Filters, type Vehicle, type View } from "./data";
 import { Icon } from "./icons";
 import { Chip, Empty, Hero, IconButton, LocationButton, SectionHead, VehicleCard } from "./design";
 
@@ -171,8 +171,25 @@ export function Home({ area, onLocation, onMessages, onNotifications, onVehicle,
   area: string; onLocation: () => void; onMessages: () => void; onNotifications: () => void;
 }) {
   const [query, setQuery] = useState("");
+  const [greeting, setGreeting] = useState("Hello");
+
+  useEffect(() => {
+    function updateGreeting() {
+      const hour = new Date().getHours();
+      setGreeting(hour < 12 ? "Good Morning" : hour < 18 ? "Good Afternoon" : "Good Evening");
+    }
+
+    updateGreeting();
+    const timer = window.setInterval(updateGreeting, 60_000);
+    document.addEventListener("visibilitychange", updateGreeting);
+    return () => {
+      window.clearInterval(timer);
+      document.removeEventListener("visibilitychange", updateGreeting);
+    };
+  }, []);
+
   return <>
-    <Hero title="Find your ride" location={<LocationButton area={area} onClick={onLocation} />}
+    <Hero title={`${greeting}, ${profile.name}`} location={<LocationButton area={area} onClick={onLocation} />}
       action={<div className="hero-action-pill" role="group" aria-label="Home actions">
         <IconButton name="chat" label="Messages" onClick={onMessages} />
         <IconButton name="bell" label="Notifications" onClick={onNotifications} />
