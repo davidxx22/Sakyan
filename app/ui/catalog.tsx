@@ -35,6 +35,15 @@ export function Home({ area, onLocation, onMessages, onNotifications, onVehicle,
     <div className="sheet">
       <SearchBar query={query} onQuery={setQuery}
         onSubmit={() => { location.assign(catalogHref({ ...emptyFilters, query, area })); }} onFilters={onFilters} />
+      <section className="partner-card" aria-label="Featured rental partner">
+        <div className="partner-copy">
+          <p>Featured rental partner</p><h2>{partners[0]}</h2>
+          <a className="partner-action" href={catalogHref({ ...emptyFilters, partner: partners[0] })}>
+            Browse partner cars <Icon name="arrow" />
+          </a>
+        </div>
+        <VehicleMedia car={vehicles[0]} />
+      </section>
       <div className="discovery">
         <section aria-label="Browse by category">
           <SectionHead title="Browse by category" />
@@ -80,16 +89,6 @@ export function Cars({ filters, view, onChange, onSort, onLayout, onVehicle, onF
           {area && <Chip label={area} icon="pin" pressed onClick={onArea} />}
         </div>
       </div>
-      <section className="partner-card" aria-label="Featured rental partner">
-        <div className="partner-copy">
-          <p>Featured rental partner</p><h2>{partners[0]}</h2>
-          <button type="button" className="partner-action" onClick={() => {
-            onChange({ ...emptyFilters, partner: partners[0] });
-            document.getElementById("results-title")?.focus();
-          }}>Browse partner cars <Icon name="arrow" /></button>
-        </div>
-        <VehicleMedia car={vehicles[0]} />
-      </section>
       <section className="partner-section" aria-label="Our partners">
         <SectionHead title="Our partners" />
         <div className="chip-list">
