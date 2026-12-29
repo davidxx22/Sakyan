@@ -12,8 +12,10 @@ export function IconButton({ name, label, onClick, className = "" }: {
 
 export function LocationButton({ area, onClick }: { area: string; onClick: () => void }) {
   return <button type="button" className="location-button" onClick={onClick}>
-    <span className="location-mark"><Icon name="pin" /></span>
-    <span className="location-text"><small>Your location</small><strong><span>{area || city}</span><Icon name="down" /></strong></span>
+    <span className="location-text">
+      <small>Your location</small>
+      <strong><Icon name="pin" /><span>{area || city}</span><Icon name="down" /></strong>
+    </span>
   </button>;
 }
 

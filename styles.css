@@ -67,7 +67,7 @@ button, a, input, select { -webkit-tap-highlight-color: transparent; }
 .nav-list { display: grid; gap: 4px; }
 .nav-highlight { display: none; }
 .nav-link, .sidebar-help { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 48px; padding: 0 12px; border: 0; border-radius: 12px; background: transparent; color: var(--muted); font-size: 14px; font-weight: 550; text-align: left; transition: background var(--easing), color var(--easing); }
-.nav-link .icon, .hero-tools .icon-button .icon, .hero-tools .location-mark .icon { transition: transform 180ms ease-out; }
+.nav-link .icon, .hero-tools .icon-button .icon, .location-text strong > .icon:first-child { transition: transform 180ms ease-out; }
 .nav-link:hover, .sidebar-help:hover { color: var(--ink); background: var(--soft); }
 .nav-link[aria-current="page"] { color: var(--violet-ink); background: var(--violet-soft); }
 .sidebar-help { margin-top: auto; }
@@ -89,12 +89,12 @@ button, a, input, select { -webkit-tap-highlight-color: transparent; }
 }
 .utility { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .utility > .brand, .mobile-location { display: none; }
-.location-button { display: inline-flex; align-items: center; gap: 12px; padding: 0; min-height: 44px; color: inherit; background: transparent; border: 0; text-align: left; }
-.location-mark { display: grid; width: 40px; height: 40px; place-items: center; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); color: var(--violet-ink); }
-.location-text { display: grid; gap: 1px; }
+.location-button { display: inline-flex; align-items: center; padding: 0; min-height: 44px; color: inherit; background: transparent; border: 0; text-align: left; }
+.location-text { display: grid; gap: 3px; }
 .location-text small { font-size: 11px; color: var(--muted); }
 .location-text strong { display: flex; align-items: center; gap: 4px; font-size: 14px; font-weight: 650; }
-.location-text .icon { width: 14px; height: 14px; }
+.location-text .icon { flex: none; width: 14px; height: 14px; }
+.location-text strong > .icon:first-child { width: 18px; height: 18px; }
 .utility-actions { display: flex; align-items: center; gap: 8px; }
 .icon-button { display: inline-grid; width: 44px; height: 44px; flex: none; place-items: center; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); color: var(--ink); transition: background var(--easing), color var(--easing); }
 .icon-button:hover { background: var(--soft); color: var(--violet-ink); }
@@ -107,16 +107,14 @@ button, a, input, select { -webkit-tap-highlight-color: transparent; }
 .hero-tools { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; --hero-control-size: 44px; --hero-control-radius: 12px; }
 .hero-tools .location-button, .hero-tools .location-text, .hero-tools .location-text strong { min-width: 0; }
 .hero-tools .location-text strong > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.hero-tools .icon-button, .hero-tools .location-mark { flex: none; width: var(--hero-control-size); height: var(--hero-control-size); border-radius: var(--hero-control-radius); background: transparent; color: var(--indigo); }
-.hero-tools .location-mark, .hero-action-pill { border: 1px solid #ffffff5c; background: var(--glass-fill); }
-.hero-tools .location-mark { border-radius: 50%; }
+.hero-tools .icon-button { width: var(--hero-control-size); height: var(--hero-control-size); border-radius: var(--hero-control-radius); background: transparent; color: var(--indigo); }
 .hero-tools .location-text small { color: var(--hero-sub); }
-.hero-action-pill { display: flex; flex: none; height: var(--hero-control-size); align-items: center; gap: 2px; padding: 0 4px; border-radius: 28px; }
+.hero-action-pill { display: flex; flex: none; height: var(--hero-control-size); align-items: center; gap: 2px; padding: 0 4px; border: 1px solid #ffffff5c; border-radius: 28px; background: var(--glass-fill); }
 .hero-action-pill .icon-button { height: 100%; padding: 0; border: 0; }
 @media (hover: hover) and (pointer: fine) {
-  .nav-link:hover .icon, .hero-tools .icon-button:hover .icon, .hero-tools .location-button:hover .location-mark .icon { transform: translateY(-1px) scale(1.08); }
+  .nav-link:hover .icon, .hero-tools .icon-button:hover .icon, .location-button:hover .location-text strong > .icon:first-child { transform: translateY(-1px) scale(1.08); }
 }
-.hero-tools .icon-button:active .icon, .hero-tools .location-button:active .location-mark .icon { transform: scale(.88); }
+.hero-tools .icon-button:active .icon, .location-button:active .location-text strong > .icon:first-child { transform: scale(.88); }
 .hero h1 { max-width: 620px; font-size: clamp(32px, 3.3vw, 48px); font-weight: 650; line-height: .99; letter-spacing: -.055em; text-wrap: balance; }
 .home-greeting { display: block; font-weight: 400; }
 .home-greeting strong { display: block; margin-top: 4px; font-weight: 800; }
@@ -415,8 +413,6 @@ dialog[open] { animation: panel-enter 180ms ease-out both; }
   .utility .icon-button .icon { width: 18px; height: 18px; }
   .utility .avatar { width: 40px; height: 40px; }
   .mobile-location { display: block; }
-  .mobile-location .location-mark { width: 32px; height: 32px; border-radius: 10px; color: #fff; border-color: #ffffff5c; background: transparent; }
-  .mobile-location .location-mark .icon { width: 17px; height: 17px; }
   .mobile-location .location-text small { color: var(--hero-sub); }
   .hero, .hero.home { min-height: 116px; justify-content: flex-start; padding: 8px 20px 40px; border-radius: 0; }
   .hero.home { min-height: 168px; }
@@ -467,7 +463,7 @@ dialog[open] { animation: panel-enter 180ms ease-out both; }
   *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
   dialog[open] { animation: none; }
   .nav-list[data-dragging] .nav-highlight { --nav-stretch: 1; --nav-lift: 1; box-shadow: none; }
-  .nav-link .icon, .hero-tools .icon-button .icon, .hero-tools .location-mark .icon { transform: none !important; }
+  .nav-link .icon, .hero-tools .icon-button .icon, .location-text strong > .icon:first-child { transform: none !important; }
   .pull-refresh[data-refreshing] .pull-refresh-indicator .icon { animation: none; transform: none; }
   .partner-carousel-indicator-track span { --partner-indicator-stretch: 1; }
 }
