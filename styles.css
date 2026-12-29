@@ -517,11 +517,33 @@ dialog[open] { animation: panel-enter 180ms ease-out both; }
 .form-error { color: #a23146; font-size: 14px; line-height: 1.4; }
 :root[data-theme="dark"] .form-error { color: #ffb5bf; }
 .panel-form textarea { width: 100%; padding: 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--soft); color: var(--ink); font: inherit; resize: vertical; }
-.message-composer, .message-list li { padding: 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--paper); }
-.message-drafts { margin-top: 20px; }
-.message-drafts .section-title { margin-bottom: 10px; }
-.message-drafts .empty { background: var(--paper); }
-.message-list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.messages-main .pull-refresh, .messages-main .screen.secondary-page { background: var(--paper); }
+.messages-main .screen.secondary-page { display: flex; flex-direction: column; padding-bottom: max(16px, env(safe-area-inset-bottom)); }
+.message-search-toggle { border-radius: 50%; color: var(--violet-ink); }
+.message-contacts { display: flex; gap: 12px; margin-bottom: 22px; }
+.message-contact { display: grid; gap: 8px; width: 92px; justify-items: center; padding: 4px 0; border: 0; border-radius: 12px; background: transparent; color: var(--secondary); font-size: 12px; font-weight: 600; text-align: center; }
+.message-contact:hover .partner-initial { background: var(--violet); color: #fff; }
+.message-contact .partner-initial { width: 56px; height: 56px; font-size: 22px; }
+.message-search { position: relative; display: flex; gap: 8px; align-items: center; min-height: 44px; padding: 0 10px; margin-bottom: 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--soft); color: var(--muted); }
+.message-search .icon { width: 17px; height: 17px; }
+.message-search input { width: 100%; min-width: 0; min-height: 42px; border: 0; background: transparent; color: var(--ink); }
+.message-search input:focus-visible { outline-offset: -3px; }
+.message-inbox .section-title { margin-bottom: 4px; }
+.message-note { color: var(--muted); font-size: 13px; line-height: 1.45; margin-bottom: 12px; }
+.message-threads, .message-list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.message-thread { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 12px; align-items: center; width: 100%; min-height: 70px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--paper); text-align: start; }
+.message-thread:hover { background: var(--soft); }
+.message-thread .partner-initial { width: 44px; height: 44px; font-size: 17px; }
+.message-thread-copy, .message-thread-meta { display: grid; gap: 4px; min-width: 0; }
+.message-thread-copy strong { font-size: 15px; font-weight: 650; }
+.message-thread-copy > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); font-size: 13px; }
+.message-thread-meta { position: relative; justify-items: end; color: var(--muted); font-size: 11px; white-space: nowrap; }
+.message-thread > .icon { width: 16px; height: 16px; color: var(--muted); }
+.message-draft-count { min-width: 20px; padding: 3px 5px; border-radius: 10px; background: var(--violet-soft); color: var(--violet-ink); font-weight: 650; text-align: center; }
+.message-actions { position: sticky; bottom: 0; display: flex; justify-content: center; margin-top: auto; padding: 16px 0 4px; background: linear-gradient(transparent, var(--paper) 36%); }
+.message-actions .primary-action { padding-inline: 24px; border-radius: 24px; }
+.message-actions .icon { width: 16px; height: 16px; }
+.message-list li { padding: 12px; border-radius: 12px; background: var(--soft); }
 .message-content { white-space: pre-wrap; overflow-wrap: anywhere; }
 @media (max-width: 720px) {
   .utility-actions { margin-left: auto; }

@@ -10,7 +10,7 @@ export function IconButton({ name, label, onClick, className = "" }: {
   </button>;
 }
 
-export function SecondaryPageHeader({ title }: { title: string }) {
+export function SecondaryPageHeader({ title, action }: { title: string; action?: ReactNode }) {
   const [backHref, setBackHref] = useState("/");
 
   useEffect(() => {
@@ -28,7 +28,12 @@ export function SecondaryPageHeader({ title }: { title: string }) {
   return <header className="secondary-page-header">
     <a className="icon-button secondary-page-back" href={backHref} onClick={goBack} aria-label="Back"><Icon name="left" /></a>
     <h1>{title}</h1>
+    {action}
   </header>;
+}
+
+export function PartnerInitial({ name }: { name: string }) {
+  return <span className="partner-initial" aria-hidden="true">{name.charAt(0)}</span>;
 }
 
 export function LocationButton({ area, onClick }: { area: string; onClick: () => void }) {

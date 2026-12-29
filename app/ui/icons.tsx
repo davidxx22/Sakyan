@@ -13,6 +13,7 @@ const paths = {
   left: <path d="m14 6-6 6 6 6" />,
   arrow: <><path d="M4 12h15m-6-6 6 6-6 6"/></>,
   search: <><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></>,
+  plus: <path d="M12 5v14M5 12h14" />,
   filters: <><path d="M4 7h8m4 0h4M4 12h3m4 0h9M4 17h11m4 0h1M12 5v4m-5 1v4m8 1v4"/></>,
   manual: <><path d="M6 6v12m6-12v12m6-12v6H6"/><circle cx="6" cy="5" r="1"/><circle cx="12" cy="5" r="1"/><circle cx="18" cy="5" r="1"/><circle cx="6" cy="19" r="1"/><circle cx="12" cy="19" r="1"/></>,
   automatic: <><path d="M4 9a8 8 0 0 1 14-3l2 2m0-5v5h-5m5 7a8 8 0 0 1-14 3l-2-2m0 5v-5h5"/></>,

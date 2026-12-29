@@ -32,7 +32,7 @@ export function PullToRefresh({ children, onRefresh }: { children: ReactNode; on
 
     function start(event: TouchEvent) {
       if (inProgress || event.touches.length !== 1 || hasScrolled() ||
-          (event.target instanceof Element && event.target.closest("input, textarea, select, [contenteditable]"))) {
+          (event.target instanceof Element && event.target.closest("dialog, input, textarea, select, [contenteditable]"))) {
         cancel();
         return;
       }

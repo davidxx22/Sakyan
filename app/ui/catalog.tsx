@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { catalogHref, filterCars, partners, profile, vehicles, emptyFilters, type Filters, type Vehicle, type View } from "./data";
 import { Icon } from "./icons";
-import { Chip, Empty, Hero, IconButton, LocationButton, SectionHead, VehicleCard } from "./design";
+import { Chip, Empty, Hero, IconButton, LocationButton, PartnerInitial, SectionHead, VehicleCard } from "./design";
 
 function SearchBar({ query, onQuery, onSubmit, onFilters, filtered }: {
   query: string; onQuery: (value: string) => void; onSubmit: () => void;
@@ -181,7 +181,7 @@ function HomeCarRow({ title, cars, href, linkLabel, onVehicle }: {
 const nearbyFilters: Filters = { ...emptyFilters, area: "Buhangin" };
 
 function PartnerLabel({ name }: { name: string }) {
-  return <><span className="partner-initial" aria-hidden="true">{name.charAt(0)}</span>{name}</>;
+  return <><PartnerInitial name={name} />{name}</>;
 }
 
 export function Home({ area, onLocation, onVehicle, onArea }: CatalogActions & {
