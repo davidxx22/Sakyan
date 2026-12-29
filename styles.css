@@ -315,6 +315,7 @@ dialog[open] { animation: panel-enter 180ms ease-out both; }
 .panel-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
 .panel-head h2 { font-size: 24px; font-weight: 650; line-height: 1.15; letter-spacing: -.04em; }
 .panel-head h2:focus { outline: none; }
+.panel-head .icon-button { border-radius: 50%; }
 .panel-head .icon-button:hover { background: var(--paper); color: var(--ink); }
 .panel-copy { margin-bottom: 12px; color: var(--secondary); font-size: 14px; line-height: 1.5; }
 .panel-image { border-radius: 12px; }
