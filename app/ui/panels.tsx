@@ -9,6 +9,7 @@ import { Icon } from "./icons";
 
 export function Panel({ title, children, close }: { title: string; children: ReactNode; close: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null);
+  const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
     const element = dialog.current;
     const trigger = document.activeElement;
@@ -18,13 +19,18 @@ export function Panel({ title, children, close }: { title: string; children: Rea
       if (trigger instanceof HTMLElement && trigger.isConnected) trigger.focus({ preventScroll: true });
     };
   }, []);
+  useEffect(() => { heading.current?.focus({ preventScroll: true }); }, [title]);
+
   return <dialog ref={dialog} aria-labelledby="panel-title" onCancel={(event) => { event.preventDefault(); close(); }}
     onClick={(event) => {
       if (event.target !== event.currentTarget) return;
       const { left, right, top, bottom } = event.currentTarget.getBoundingClientRect();
       if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) close();
     }}>
-    <div className="panel-head"><h2 id="panel-title">{title}</h2><IconButton name="close" label="Close" onClick={close} /></div>
+    <div className="panel-head">
+      <h2 ref={heading} id="panel-title" tabIndex={-1}>{title}</h2>
+      <IconButton name="close" label="Close" onClick={close} />
+    </div>
     {children}
   </dialog>;
 }

@@ -108,7 +108,6 @@ button, a, input, select { -webkit-tap-highlight-color: transparent; }
 .hero-tools .location-text small { color: var(--hero-sub); }
 .hero-action-pill { display: flex; flex: none; align-items: center; gap: 2px; padding: 2px 4px; border-radius: 28px; background: #ffffff1a; }
 .hero-action-pill .icon-button { padding: 0; border: 0; }
-.hero-action-pill .icon-button:hover { background: #ffffff29; }
 .hero h1 { max-width: 620px; font-size: clamp(36px, 4.2vw, 60px); font-weight: 650; line-height: .99; letter-spacing: -.055em; text-wrap: balance; }
 .hero:not(.home) h1 { font-size: clamp(32px, 3.3vw, 48px); }
 .hero p { margin-top: 12px; color: var(--hero-sub); font-size: 15px; line-height: 1.45; }
@@ -253,6 +252,8 @@ dialog { position: fixed; inset: 0; width: min(440px, calc(100% - 24px)); max-he
 dialog::backdrop { background: #20182c9c; }
 .panel-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
 .panel-head h2 { font-size: 24px; font-weight: 650; line-height: 1.15; letter-spacing: -.04em; }
+.panel-head h2:focus { outline: none; }
+.panel-head .icon-button:hover { background: var(--paper); color: var(--ink); }
 .panel-copy { margin-bottom: 12px; color: var(--secondary); font-size: 14px; line-height: 1.5; }
 .panel-image { border-radius: 12px; }
 .panel-stack, .panel-form { display: grid; gap: 12px; }
