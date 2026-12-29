@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { categories, catalogHref, filterCars, partners, profile, vehicles, emptyFilters, type Filters, type Vehicle, type View } from "./data";
+import { catalogHref, filterCars, partners, profile, vehicles, emptyFilters, type Filters, type Vehicle, type View } from "./data";
 import { Icon } from "./icons";
 import { Chip, Empty, Hero, IconButton, LocationButton, SectionHead, VehicleCard } from "./design";
 
@@ -199,18 +199,11 @@ export function Home({ area, onLocation, onMessages, onNotifications, onVehicle,
       <SearchBar query={query} onQuery={setQuery}
         onSubmit={() => { location.assign(catalogHref({ ...emptyFilters, query, area })); }} onFilters={onFilters} />
       <FeaturedPartnerCarousel />
-      <div className="discovery">
-        <section aria-label="Browse by category">
-          <SectionHead title="Browse by category" />
-          <div className="category-list">{categories.map(({ value, label, icon }) =>
-            <a key={label} className="category" href={catalogHref({ ...emptyFilters, category: value, area })}><Icon name={icon} />{label}</a>)}</div>
-        </section>
-        <button type="button" className="pickup-card" onClick={onArea}>
-          <span className="mini-map" aria-hidden="true"><Icon name="pin" /></span>
-          <span><strong>Find cars near you</strong><small>Browse by pickup area</small></span>
-          <span className="arrow"><Icon name="right" /></span>
-        </button>
-      </div>
+      <button type="button" className="pickup-card" onClick={onArea}>
+        <span className="mini-map" aria-hidden="true"><Icon name="pin" /></span>
+        <span><strong>Find cars near you</strong><small>Browse by pickup area</small></span>
+        <span className="arrow"><Icon name="right" /></span>
+      </button>
       <section aria-label="Featured cars">
         <SectionHead title="Featured cars"><a className="text-link" href="/cars/">See all <Icon name="arrow" /></a></SectionHead>
         <div className="vehicle-grid home-vehicles">{vehicles.map((car) => <VehicleCard key={car.id} car={car} onOpen={onVehicle} />)}</div>
