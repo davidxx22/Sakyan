@@ -180,6 +180,10 @@ function HomeCarRow({ title, cars, href, linkLabel, onVehicle }: {
 
 const nearbyFilters: Filters = { ...emptyFilters, area: "Buhangin" };
 
+function PartnerLabel({ name }: { name: string }) {
+  return <><span className="partner-initial" aria-hidden="true">{name.charAt(0)}</span>{name}</>;
+}
+
 export function Home({ area, onLocation, onMessages, onNotifications, onVehicle, onArea }: CatalogActions & {
   area: string; onLocation: () => void; onMessages: () => void; onNotifications: () => void;
 }) {
@@ -216,7 +220,9 @@ export function Home({ area, onLocation, onMessages, onNotifications, onVehicle,
         <SectionHead title="Our Partners" />
         <div className="chip-list">
           {partners.map((partner) =>
-            <a key={partner} className="chip" href={catalogHref({ ...emptyFilters, partner })}>{partner}</a>)}
+            <a key={partner} className="chip" href={catalogHref({ ...emptyFilters, partner })}>
+              <PartnerLabel name={partner} />
+            </a>)}
         </div>
       </section>
       <button type="button" className="pickup-card" onClick={onArea}>
@@ -257,7 +263,8 @@ export function Cars({ filters, view, onChange, onSort, onLayout, onVehicle, onF
         <SectionHead title="Our partners" />
         <div className="chip-list">
           <Chip label="All partners" pressed={!partner} onClick={() => onChange({ ...filters, partner: "" })} />
-          {partners.map((name) => <Chip key={name} label={name} pressed={partner === name} onClick={() => onChange({ ...filters, partner: name })} />)}
+          {partners.map((name) => <Chip key={name} label={<PartnerLabel name={name} />} pressed={partner === name}
+            onClick={() => onChange({ ...filters, partner: name })} />)}
         </div>
       </section>
       <section aria-label="Car results">

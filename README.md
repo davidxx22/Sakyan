@@ -36,6 +36,7 @@ After deploying, open the HTTPS deployment URL on your phone. Use **Profile → 
 
 - The demo catalog includes the Innova from the surviving prototype and five vehicles added with supplied photos. The added vehicles use sample rates and specs, with each partner’s existing pickup area. The white Toyota Vios is archived and its details are available in existing bookings. The Cars screen reports the actual count of matching demo listings.
 - Use transparent vehicle cutouts for featured partner ads so the banner artwork shows around each car.
+- Vehicle cards use fixed sample star ratings, and partner initials serve as temporary logos.
 - Search matches vehicle names, partner names and pickup areas. Pickup areas are selected from the catalog. The demo uses whole rental days, a ₱100 service fee and a Pending status for newly saved bookings.
 - Bookings, messages saved as drafts, pickup-area preferences and appearance are stored in the current browser. New demo bookings appear in the local Notifications panel. Partner registration remains a coming-soon screen.
 - The surviving files contained no backend configuration. Live inventory, authentication and account editing, payments, booking approval, partner delivery of messages and push notifications require integrations. Demo bookings and message drafts stay on the device.

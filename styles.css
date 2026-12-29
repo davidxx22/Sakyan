@@ -23,6 +23,7 @@
   --green-soft: #eaf4ed;
   --amber: #765419;
   --amber-soft: #f8efd9;
+  --rating-star: #b87a0b;
   --easing: 160ms ease-out;
 }
 
@@ -42,6 +43,7 @@
   --green-soft: #24382e;
   --amber: #edce89;
   --amber-soft: #443821;
+  --rating-star: #ffca58;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -159,7 +161,10 @@ button, a, input, select { -webkit-tap-highlight-color: transparent; }
 .vehicle-card > .vehicle-media { aspect-ratio: 1.45; border-radius: 10px; }
 .vehicle-media.innova { background-image: url("assets/innova.jpg"); }
 .vehicle-body { display: flex; flex-direction: column; gap: 6px; min-width: 0; padding: 12px 2px 4px; }
+.vehicle-title { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; }
 .vehicle-name { font-size: 20px; font-weight: 650; line-height: 1.15; letter-spacing: -.025em; overflow-wrap: anywhere; }
+.vehicle-rating { position: relative; display: inline-flex; flex: none; align-items: center; gap: 3px; color: var(--secondary); font-size: 12px; font-weight: 650; line-height: 1; white-space: nowrap; }
+.vehicle-rating .icon { width: 13px; height: 13px; color: var(--rating-star); fill: currentColor; stroke: none; }
 .vehicle-location, .vehicle-spec { display: flex; align-items: center; gap: 4px; color: var(--muted); font-size: 12px; line-height: 1.35; }
 .vehicle-location .icon, .vehicle-spec .icon { width: 14px; height: 14px; }
 .vehicle-location span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -247,6 +252,7 @@ button, a, input, select { -webkit-tap-highlight-color: transparent; }
 .partner-action { position: relative; inset-block-start: 6px; display: inline-flex; min-height: 36px; align-items: center; gap: 4px; margin-top: 4px; padding: 0 10px; border: 0; border-radius: 8px; background: var(--lime); color: #302248; font-size: 12px; font-weight: 650; }
 .partner-action .icon { width: 15px; height: 15px; }
 .partner-section .section-head { margin-bottom: 8px; }
+.partner-initial { display: inline-grid; flex: none; width: 24px; height: 24px; place-items: center; border-radius: 50%; background: var(--violet-soft); color: var(--violet-ink); font-size: 12px; font-weight: 750; }
 .results-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
 .results-actions { display: flex; flex: none; align-items: center; gap: 8px; }
 .results-head .icon-button, .booking-controls .icon-button { width: 40px; height: 40px; }

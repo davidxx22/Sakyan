@@ -44,7 +44,7 @@ export function SectionHead({ title, children }: { title: string; children?: Rea
 }
 
 export function Chip({ label, pressed, icon, count, onClick }: {
-  label: string; pressed?: boolean; icon?: IconName; count?: number; onClick: () => void;
+  label: ReactNode; pressed?: boolean; icon?: IconName; count?: number; onClick: () => void;
 }) {
   return <button type="button" className="chip" aria-pressed={pressed} onClick={onClick}>
     {icon && <Icon name={icon} />}{label}{Boolean(count) && <span className="count">({count})</span>}
@@ -69,7 +69,13 @@ export function VehicleCard({ car, onOpen }: { car: Vehicle; onOpen: (car: Vehic
   return <button type="button" className="vehicle-card" onClick={() => onOpen(car)}>
     <VehicleMedia car={car} status />
     <span className="vehicle-body">
-      <span className="vehicle-name">{car.name}</span>
+      <span className="vehicle-title">
+        <span className="vehicle-name">{car.name}</span>
+        <span className="vehicle-rating" title="Sample rating">
+          <Icon name="star" /><span className="clip-label">Sample rating </span>{car.demoRating.toFixed(1)}
+          <span className="clip-label"> out of 5</span>
+        </span>
+      </span>
       <span className="vehicle-location"><Icon name="pin" /><span>{car.area}</span></span>
       <span className="vehicle-footer">
         <span className="vehicle-spec"><Icon name={car.transmission === "Manual" ? "manual" : "automatic"} />{car.transmission}</span>
