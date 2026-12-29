@@ -147,7 +147,7 @@ function FeaturedPartnerCarousel() {
           <div className="partner-copy">
             <p>Featured rental partner</p><h2>{partner}</h2>
             <a className="partner-action" href={href} tabIndex={current ? undefined : -1}>
-              Browse cars <Icon name="arrow" />
+              Browse partner cars <Icon name="arrow" />
             </a>
           </div>
           <img className="partner-vehicle" src="/assets/tucson-partner-cutout.webp" width={840} height={505} alt="Hyundai Tucson" />
@@ -170,7 +170,7 @@ function FeaturedPartnerCarousel() {
 function HomeCarRow({ title, cars, href, linkLabel, onVehicle }: {
   title: string; cars: readonly Vehicle[]; href: string; linkLabel: string; onVehicle: (car: Vehicle) => void;
 }) {
-  return <section aria-label={title}>
+  return <section className="home-car-section" aria-label={title}>
     <SectionHead title={title}><a className="text-link" href={href} aria-label={linkLabel}>See all</a></SectionHead>
     <div className="vehicle-grid home-vehicles">
       {cars.slice(0, 3).map((car) => <VehicleCard key={car.id} car={car} onOpen={onVehicle} />)}
@@ -221,10 +221,6 @@ export function Home({ area, onLocation, onMessages, onNotifications, onVehicle,
         linkLabel="See all cars near you" onVehicle={onVehicle} />
       <HomeCarRow title="Featured cars" cars={vehicles} href="/cars/"
         linkLabel="See all cars" onVehicle={onVehicle} />
-      <dl className="stats" aria-label="Sample figures from the proposed design">
-        <div><dt>Cars</dt><dd>11+</dd></div><div><dt>Partners</dt><dd>4</dd></div>
-        <div><dt>Bookings</dt><dd>5+</dd></div><div><dt>Customers</dt><dd>14+</dd></div>
-      </dl>
     </div>
   </>;
 }
