@@ -7,8 +7,8 @@ import {
   bookingStatuses, catalogHref, emptyFilters, pickupAreas, readBookings, readFilters, readMessages, readPreference,
   saveLocal, sorts, storageKeys, type Booking, type BookingTab, type Filters, type Message, type Screen, type Theme, type Vehicle, type View,
 } from "./data";
-import { Navigation } from "./design";
 import { Icon } from "./icons";
+import { Navigation } from "./navigation";
 import { AreaChoices, BookingDetails, BookingForm, FiltersForm, Messages, Notifications, Panel, VehicleDetails } from "./panels";
 import { PullToRefresh } from "./pull-to-refresh";
 import { usePwa } from "./use-pwa";

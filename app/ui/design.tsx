@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { Icon, type IconName } from "./icons";
-import { city, money, routes, type Screen, type Vehicle } from "./data";
+import { city, money, type Vehicle } from "./data";
 
 export function IconButton({ name, label, onClick, className = "" }: {
   name: IconName; label: string; onClick: () => void; className?: string;
@@ -8,17 +8,6 @@ export function IconButton({ name, label, onClick, className = "" }: {
   return <button className={`icon-button ${className}`} type="button" aria-label={label} title={label} onClick={onClick}>
     <Icon name={name} />
   </button>;
-}
-
-export function Navigation({ screen }: { screen: Screen }) {
-  return <aside className="navigation" aria-label="Sakyan">
-    <nav className="nav-list" aria-label="Main navigation">
-      {Object.entries(routes).map(([id, { label, icon, href }]) =>
-        <a className="nav-link" key={id} href={href} aria-current={screen === id ? "page" : undefined}>
-          <Icon name={icon} /><span>{label}</span>
-        </a>)}
-    </nav>
-  </aside>;
 }
 
 export function LocationButton({ area, onClick }: { area: string; onClick: () => void }) {
