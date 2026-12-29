@@ -208,14 +208,14 @@ button, a, input, select { -webkit-tap-highlight-color: transparent; }
 .partner-copy h2 { font-size: 26px; font-weight: 650; line-height: 1.15; letter-spacing: -.035em; }
 .partner-vehicle {
   position: absolute;
-  inset-inline-end: -12px;
+  inset-inline-end: -22px;
   bottom: 4px;
   width: min(calc(100% - 164px), 304px);
   height: auto;
   filter: drop-shadow(0 6px 8px #26165680);
   pointer-events: none;
 }
-.partner-action { display: inline-flex; min-height: 40px; align-items: center; gap: 6px; margin-top: 4px; padding: 4px 12px; border: 0; border-radius: 20px; background: var(--lime); color: #302248; font-size: 12px; font-weight: 650; }
+.partner-action { display: inline-flex; min-height: 36px; align-items: center; gap: 4px; margin-top: 4px; padding: 0 10px; border: 0; border-radius: 8px; background: var(--lime); color: #302248; font-size: 12px; font-weight: 650; }
 .partner-action .icon { width: 15px; height: 15px; }
 .partner-section .section-head { margin-bottom: 8px; }
 .results-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
