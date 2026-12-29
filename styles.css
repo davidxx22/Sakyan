@@ -15,7 +15,8 @@
   --violet-soft: #eee9fc;
   --hero: #4830ad;
   --hero-sub: #e6dcff;
-  --glass-fill: #ffffff1a;
+  --glass-opacity: 70%;
+  --glass-fill: rgb(255 255 255 / var(--glass-opacity));
   --indigo: #2c2051;
   --lime: #e7f17e;
   --green: #206247;
@@ -104,7 +105,7 @@ button, a, input, select { -webkit-tap-highlight-color: transparent; }
 .hero-tools { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; --hero-control-size: 44px; --hero-control-radius: 12px; }
 .hero-tools .location-button, .hero-tools .location-text, .hero-tools .location-text strong { min-width: 0; }
 .hero-tools .location-text strong > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.hero-tools .icon-button, .hero-tools .location-mark { flex: none; width: var(--hero-control-size); height: var(--hero-control-size); border-radius: var(--hero-control-radius); background: transparent; color: #fff; }
+.hero-tools .icon-button, .hero-tools .location-mark { flex: none; width: var(--hero-control-size); height: var(--hero-control-size); border-radius: var(--hero-control-radius); background: transparent; color: var(--indigo); }
 .hero-tools .location-mark, .hero-action-pill { border: 1px solid #ffffff5c; background: var(--glass-fill); }
 .hero-tools .location-mark { border-radius: 50%; }
 .hero-tools .location-text small { color: var(--hero-sub); }
@@ -354,7 +355,7 @@ dialog::backdrop { background: #20182c9c; }
     border: 1px solid var(--line);
     border-radius: 32px;
     background: var(--soft);
-    background: color-mix(in srgb, var(--soft) 70%, transparent);
+    background: color-mix(in srgb, var(--soft) var(--glass-opacity), transparent);
     box-shadow: 0 8px 24px #29233b24;
     -webkit-backdrop-filter: blur(14px) saturate(115%);
     backdrop-filter: blur(14px) saturate(115%);
