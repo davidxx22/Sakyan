@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import {
-  categories, city, dateLabel, fee, localToday, money, partners, pickupAreas, rentalDays, sorts, vehicles,
+  categories, city, dateLabel, fee, findBookingVehicle, localToday, money, partners, pickupAreas, rentalDays, sorts,
   type Booking, type Category, type Filters, type Message, type Sort, type Vehicle,
 } from "./data";
 import { BookingState, RouteDates, Timeline } from "./account";
@@ -128,7 +128,7 @@ export function BookingForm({ car, onSave }: { car: Vehicle; onSave: (details: P
 }
 
 export function BookingDetails({ booking }: { booking: Booking }) {
-  const car = vehicles.find(({ id }) => id === booking.car);
+  const car = findBookingVehicle(booking.car);
   if (!car) return <Empty title="Booking unavailable">The vehicle details could not be loaded.</Empty>;
   return <div className="panel-stack">
     <div className="booking-top">
@@ -187,7 +187,7 @@ export function Notifications({ bookings, online }: { bookings: Booking[]; onlin
     <p className="panel-copy">{online ? "Booking updates from this demo appear here." : "You’re offline. Saved demo updates are available. Live updates need a connection."}</p>
     {updates.length ? <ul className="panel-list">{updates.map((booking) => <li key={booking.id} className="state-copy">
       <strong>Demo booking saved</strong><br />
-      {vehicles.find(({ id }) => id === booking.car)?.name} · {dateLabel(booking.pickup)}
+      {findBookingVehicle(booking.car)?.name} · {dateLabel(booking.pickup)}
     </li>)}</ul> : <Empty title="You’re all caught up">New demo bookings will appear here.</Empty>}
   </>;
 }

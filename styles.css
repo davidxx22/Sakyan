@@ -155,7 +155,7 @@ button, a, input, select { -webkit-tap-highlight-color: transparent; }
 .home-vehicles .vehicle-body { align-content: start; }
 .vehicle-card { display: grid; width: 100%; min-width: 0; overflow: hidden; padding: 0; border: 1px solid var(--line); border-radius: 16px; background: var(--paper); color: var(--ink); text-align: left; transition: border-color var(--easing); }
 .vehicle-card:hover { border-color: #a88df1; }
-.vehicle-media { display: block; position: relative; width: 100%; aspect-ratio: 1.52; overflow: hidden; background: #e9e5ec url("assets/vios.jpg") center / cover no-repeat; }
+.vehicle-media { display: block; position: relative; width: 100%; aspect-ratio: 1.52; overflow: hidden; background: #e9e5ec center / cover no-repeat; }
 .vehicle-media.innova { background-image: url("assets/innova.jpg"); }
 .vehicle-body { display: grid; align-content: center; gap: 6px; min-width: 0; padding: 12px 16px 16px; }
 .vehicle-name { font-size: 18px; font-weight: 650; line-height: 1.15; letter-spacing: -.025em; }

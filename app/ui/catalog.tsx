@@ -51,7 +51,7 @@ function FeaturedPartnerCarousel() {
   const [touching, setTouching] = useState(false);
   const [hovered, setHovered] = useState(false);
   const [visible, setVisible] = useState(true);
-  const partner = partners[0];
+  const partner = "Z Car Rental";
   const href = catalogHref({ ...emptyFilters, partner });
 
   useLayoutEffect(() => {
@@ -150,7 +150,7 @@ function FeaturedPartnerCarousel() {
               Browse partner cars <Icon name="arrow" />
             </a>
           </div>
-          <img className="partner-vehicle" src="/assets/vios-partner-cutout.webp" width={840} height={482} alt="" />
+          <img className="partner-vehicle" src="/assets/tucson-partner-cutout.webp" width={840} height={505} alt="Hyundai Tucson" />
         </div>;
       })}
     </div>

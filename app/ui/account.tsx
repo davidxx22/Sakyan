@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { bookingStatuses, dateLabel, fee, money, profile, vehicles, type Booking, type BookingStatus, type BookingTab, type Theme } from "./data";
+import { bookingStatuses, dateLabel, fee, findBookingVehicle, money, profile, type Booking, type BookingStatus, type BookingTab, type Theme } from "./data";
 import { Chip, Empty, Hero, IconButton, Status } from "./design";
 import { Icon, type IconName } from "./icons";
 
@@ -34,7 +34,7 @@ export function Timeline({ status }: { status: BookingStatus }) {
 }
 
 function BookingCard({ booking, onDetails }: { booking: Booking; onDetails: () => void }) {
-  const car = vehicles.find(({ id }) => id === booking.car);
+  const car = findBookingVehicle(booking.car);
   if (!car) return null;
   return <article className={booking.status === "Active" ? "booking-card is-active" : "booking-card"}>
     <div className="booking-top">

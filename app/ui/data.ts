@@ -34,14 +34,19 @@ export type Vehicle = {
 };
 
 export const vehicles: readonly Vehicle[] = [
-  { id: "vios", name: "Toyota Vios", area: "Alejandra Navarro", partner: "Z Car Rental", transmission: "Automatic", fuel: "Gasoline", seats: 5, rate: 2000, available: true, photo: "/assets/vios.jpg" },
-  { id: "innova", name: "Innova Silver", area: "Buhangin", partner: "David’s Car", transmission: "Automatic", fuel: "Diesel", seats: 7, rate: 3000, available: true, photo: "/assets/innova.jpg" },
   { id: "tucson", name: "Hyundai Tucson", area: "Alejandra Navarro", partner: "Z Car Rental", transmission: "Automatic", fuel: "Gasoline", seats: 5, rate: 3200, available: true, photo: "/assets/hyundai-tucson.webp" },
+  { id: "innova", name: "Innova Silver", area: "Buhangin", partner: "David’s Car", transmission: "Automatic", fuel: "Diesel", seats: 7, rate: 3000, available: true, photo: "/assets/innova.jpg" },
   { id: "hiace", name: "Toyota Hiace", area: "Alejandra Navarro", partner: "Z Car Rental", transmission: "Manual", fuel: "Diesel", seats: 12, rate: 4500, available: true, photo: "/assets/toyota-hiace.webp" },
   { id: "ranger", name: "Ford Ranger", area: "Alejandra Navarro", partner: "Z Car Rental", transmission: "Automatic", fuel: "Diesel", seats: 5, rate: 3500, available: true, photo: "/assets/ford-ranger.webp" },
   { id: "vios-gr-s", name: "Toyota Vios GR-S", area: "Buhangin", partner: "David’s Car", transmission: "Automatic", fuel: "Gasoline", seats: 5, rate: 2200, available: true, photo: "/assets/toyota-vios-gr-s.webp" },
   { id: "space-star", name: "Mitsubishi Space Star", area: "Buhangin", partner: "David’s Car", transmission: "Automatic", fuel: "Gasoline", seats: 5, rate: 1700, available: true, photo: "/assets/mitsubishi-space-star.webp" },
 ];
+
+const archivedVios = { id: "vios", name: "Toyota Vios", area: "Alejandra Navarro" };
+
+export function findBookingVehicle(id: string) {
+  return id === archivedVios.id ? archivedVios : vehicles.find((car) => car.id === id);
+}
 
 export const city = "Davao City";
 export const pickupAreas = [...new Set(vehicles.map(({ area }) => area))];
@@ -143,7 +148,7 @@ function isBooking(value: unknown): value is Booking {
   if (!value || typeof value !== "object") return false;
   const record = value as Record<string, unknown>;
   return typeof record.id === "string" && typeof record.total === "number" && Number.isFinite(record.total) &&
-    vehicles.some(({ id }) => id === record.car) && isDate(record.pickup) && isDate(record.dropoff) &&
+    typeof record.car === "string" && Boolean(findBookingVehicle(record.car)) && isDate(record.pickup) && isDate(record.dropoff) &&
     bookingStatuses.some((status) => status !== "All" && status === record.status);
 }
 
