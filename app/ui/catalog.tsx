@@ -189,7 +189,8 @@ export function Home({ area, onLocation, onMessages, onNotifications, onVehicle,
   }, []);
 
   return <>
-    <Hero title={`${greeting}, ${profile.name}`} location={<LocationButton area={area} onClick={onLocation} />}
+    <Hero title={<span className="home-greeting">{greeting},{" "}<strong>{profile.name}</strong></span>}
+      location={<LocationButton area={area} onClick={onLocation} />}
       action={<div className="hero-action-pill" role="group" aria-label="Home actions">
         <IconButton name="chat" label="Messages" onClick={onMessages} />
         <IconButton name="bell" label="Notifications" onClick={onNotifications} />
