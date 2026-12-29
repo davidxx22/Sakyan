@@ -251,8 +251,7 @@ button, a, input, select { -webkit-tap-highlight-color: transparent; }
 .partner-action { position: relative; inset-block-start: 6px; display: inline-flex; min-height: 36px; align-items: center; gap: 4px; margin-top: 4px; padding: 0 10px; border: 0; border-radius: 8px; background: var(--lime); color: #302248; font-size: 12px; font-weight: 650; }
 .partner-action .icon { width: 15px; height: 15px; }
 .partner-section .section-head { margin-bottom: 8px; }
-.partner-section .chip { gap: 8px; min-height: 56px; border-radius: 12px; font-size: 14px; }
-.partner-initial { display: inline-grid; flex: none; width: 36px; height: 36px; place-items: center; border-radius: 50%; background: var(--violet-soft); color: var(--violet-ink); font-size: 16px; font-weight: 750; }
+.partner-initial { display: inline-grid; flex: none; width: 24px; height: 24px; place-items: center; border-radius: 50%; background: var(--violet-soft); color: var(--violet-ink); font-size: 12px; font-weight: 750; }
 .results-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
 .results-actions { display: flex; flex: none; align-items: center; gap: 8px; }
 .results-head .icon-button, .booking-controls .icon-button { width: 40px; height: 40px; }
