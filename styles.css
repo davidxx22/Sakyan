@@ -15,6 +15,7 @@
   --violet-soft: #eee9fc;
   --hero: #4830ad;
   --hero-sub: #e6dcff;
+  --glass-fill: #ffffff1a;
   --indigo: #2c2051;
   --lime: #e7f17e;
   --green: #206247;
@@ -104,7 +105,7 @@ button, a, input, select { -webkit-tap-highlight-color: transparent; }
 .hero-tools .location-button, .hero-tools .location-text, .hero-tools .location-text strong { min-width: 0; }
 .hero-tools .location-text strong > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .hero-tools .icon-button, .hero-tools .location-mark { flex: none; width: var(--hero-control-size); height: var(--hero-control-size); border-radius: var(--hero-control-radius); background: transparent; color: #fff; }
-.hero-tools .location-mark, .hero-action-pill { border: 1px solid #ffffff5c; background: #ffffff1a; }
+.hero-tools .location-mark, .hero-action-pill { border: 1px solid #ffffff5c; background: var(--glass-fill); }
 .hero-tools .location-mark { border-radius: 50%; }
 .hero-tools .location-text small { color: var(--hero-sub); }
 .hero-action-pill { display: flex; flex: none; height: var(--hero-control-size); align-items: center; gap: 2px; padding: 0 4px; border-radius: 28px; }
@@ -352,8 +353,7 @@ dialog::backdrop { background: #20182c9c; }
     padding: 4px;
     border: 1px solid var(--line);
     border-radius: 32px;
-    background: var(--soft);
-    background: color-mix(in srgb, var(--soft) 70%, transparent);
+    background: var(--glass-fill);
     box-shadow: 0 8px 24px #29233b24;
     -webkit-backdrop-filter: blur(14px) saturate(115%);
     backdrop-filter: blur(14px) saturate(115%);
