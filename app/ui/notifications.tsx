@@ -1,9 +1,19 @@
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
 import { dateLabel, findBookingVehicle, readClearedNotifications, saveLocal, storageKeys, type Booking } from "./data";
 import { Empty, SecondaryPageHeader } from "./design";
-import { Icon, type IconName } from "./icons";
+import { Icon } from "./icons";
 
-type Notice = { id: string; title: string; detail: string; icon: IconName };
+const notificationGlyphs = {
+  calendar: "M7 2a1 1 0 0 1 1 1v1h8V3a1 1 0 1 1 2 0v1h1a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3h1V3a1 1 0 0 1 1-1ZM4 10v2h16v-2H4Zm3 5v2h4v-2H7Z",
+  check: "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm4.7 7.7-5.5 5.5a1 1 0 0 1-1.4 0l-2.5-2.5 1.4-1.4 1.8 1.8 4.8-4.8 1.4 1.4Z",
+  clock: "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm1 5v4.5l3 2-1.1 1.7-3.9-2.6V7h2Z",
+  pin: "M12 2a8 8 0 0 0-8 8c0 4.7 6.5 10.5 7.4 11.3a1 1 0 0 0 1.2 0c.9-.8 7.4-6.6 7.4-11.3a8 8 0 0 0-8-8Zm0 5a3 3 0 1 1 0 6 3 3 0 0 1 0-6Z",
+  car: "M8 4h8a3 3 0 0 1 2.8 2l1.4 3.7A4 4 0 0 1 22 13v5a1 1 0 0 1-1 1h-1v1a1 1 0 0 1-2 0v-1H6v1a1 1 0 0 1-2 0v-1H3a1 1 0 0 1-1-1v-5a4 4 0 0 1 1.8-3.3L5.2 6A3 3 0 0 1 8 4Zm0 2a1 1 0 0 0-.9.7L6 10h12l-1.1-3.3A1 1 0 0 0 16 6H8Zm-1.5 7a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Zm11 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Z",
+  cancel: "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm4.2 4.4 1.4 1.4-9.8 9.8-1.4-1.4 9.8-9.8Z",
+  star: "m12 1.7 3.1 6.6 7.2.9-5.3 5.1 1.4 7.2-6.4-3.4-6.4 3.4L7 14.3 1.7 9.2l7.2-.9L12 1.7Z",
+};
+
+type Notice = { id: string; title: string; detail: string; icon: keyof typeof notificationGlyphs };
 
 const sampleNotices: readonly Notice[] = [
   { id: "sample-booking-request", title: "Booking request received", detail: "Z Car Rental received your Hyundai Tucson request.", icon: "calendar" },
@@ -75,7 +85,11 @@ function NotificationRow({ notice, onClear }: { notice: Notice; onClear: (id: st
     </button>
     <article className="notification-item" onPointerDown={start} onPointerMove={move} onPointerUp={end}
       onPointerCancel={end} onLostPointerCapture={end}>
-      <span className="row-icon"><Icon name={icon} /></span>
+      <span className="row-icon notification-icon" data-icon={icon} aria-hidden="true">
+        <svg className="icon" viewBox="0 0 24 24" fill="currentColor" focusable="false">
+          <path d={notificationGlyphs[icon]} fillRule="evenodd" />
+        </svg>
+      </span>
       <div>
         <h2>{title}</h2>
         <p>{id.startsWith("sample-") && "Sample · "}{detail}</p>
