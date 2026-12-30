@@ -45,10 +45,10 @@ export function LocationButton({ area, onClick }: { area: string; onClick: () =>
   </button>;
 }
 
-export function Hero({ title, subtitle, location, action }: {
-  title: ReactNode; subtitle?: string; location?: ReactNode; action?: ReactNode;
+export function Hero({ title, subtitle, home }: {
+  title: ReactNode; subtitle?: string; home?: boolean;
 }) {
-  return <section className={location ? "hero home" : "hero"} aria-labelledby="page-title">
+  return <section className={home ? "hero home" : "hero"} aria-labelledby="page-title">
     <svg className="route-art" viewBox="0 0 580 248" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
       <path d="M689-54 454 99c-55 36-55 93-143 118-70 20-148-11-193 46M613-67 399 79c-59 41-53 85-133 101-63 13-113-7-167 33M660 289c-109-38-103-113-200-156-66-29-102-7-143-63l-50-72M592 330c-63-38-66-116-154-153-83-35-115-19-155-78L211-7" stroke="currentColor" strokeWidth="17" opacity=".36" />
       <path d="M120 259c32-63 81-51 143-55 61-3 78-39 108-72 21-23 56-35 88-36" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeDasharray="2 8" />
@@ -56,10 +56,6 @@ export function Hero({ title, subtitle, location, action }: {
       <circle cx="459" cy="96" r="39" stroke="currentColor" opacity=".45" />
       <circle className="route-pin" cx="459" cy="96" r="7" fill="currentColor" />
     </svg>
-    {location && <div className="hero-tools">
-      {location}
-      {action}
-    </div>}
     <h1 id="page-title">{title}</h1>
     {subtitle && <p>{subtitle}</p>}
   </section>;

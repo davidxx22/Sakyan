@@ -103,9 +103,9 @@ button, a, input, select { -webkit-tap-highlight-color: transparent; }
 
 .hero { position: relative; isolation: isolate; display: flex; min-height: 180px; flex-direction: column; align-items: flex-start; justify-content: center; overflow: hidden; padding: 32px 32px 44px; border-radius: 24px; background: var(--hero); color: #fff; }
 .hero.home { min-height: 244px; padding: 32px 40px 56px; }
-.pwa-screen .hero.home { min-height: 0; padding: 24px 32px 28px; }
+.pwa-screen .hero.home { min-height: 0; padding: 0 32px 52px; border-start-start-radius: 0; border-start-end-radius: 0; }
 .pwa-screen .hero.home h1 { margin-block: 8px; }
-.hero-tools { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; --hero-control-size: 44px; --hero-control-radius: 12px; }
+.hero-tools { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 12px; --hero-control-size: 44px; --hero-control-radius: 12px; }
 .hero-tools .location-button, .hero-tools .location-text, .hero-tools .location-text strong { min-width: 0; }
 .hero-tools .location-text strong > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .hero-tools .icon-button { width: var(--hero-control-size); height: var(--hero-control-size); border-radius: var(--hero-control-radius); background: transparent; color: var(--indigo); }
@@ -125,8 +125,9 @@ button, a, input, select { -webkit-tap-highlight-color: transparent; }
 
 .sheet { position: relative; z-index: 1; display: grid; gap: 24px; margin: -24px 12px 0; padding: 28px; border: 1px solid var(--line); border-radius: 24px; background: var(--paper); }
 .sheet > * { min-width: 0; }
-.home-header { position: sticky; inset-block-start: 0; z-index: 2; background: var(--canvas); }
-.sheet.home-sheet { margin-block-start: 0; }
+.pwa-screen:has(.home-tools) { --home-tools-height: 80px; }
+.home-tools { position: sticky; inset-block-start: 0; z-index: 2; min-height: var(--home-tools-height); padding: 24px 32px 12px; border-radius: 24px 24px 0 0; background: var(--hero); color: #fff; }
+.home-header { position: sticky; inset-block-start: var(--home-tools-height); }
 .search-bar { display: flex; align-items: center; gap: 8px; }
 .search-form { display: flex; align-items: center; gap: 8px; min-width: 0; min-height: 48px; flex: 1; padding: 0 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--soft); color: var(--muted); }
 .search-form:focus-within { border-color: #9675ea; }
@@ -142,7 +143,7 @@ button, a, input, select { -webkit-tap-highlight-color: transparent; }
 .text-link { display: inline-flex; flex: none; align-items: center; gap: 4px; min-height: 28px; padding: 0; border: 0; background: transparent; color: var(--violet-ink); font-size: 13px; font-weight: 600; }
 .text-link:hover { text-decoration: underline; text-underline-offset: 3px; }
 .text-link .icon { width: 16px; height: 16px; }
-.pickup-card { display: grid; width: 100%; aspect-ratio: 275 / 77; min-height: 76px; max-height: 120px; grid-template-columns: 96px minmax(0, 1fr) 28px; align-items: center; gap: 12px; padding: 12px; padding-inline-end: 18px; border: 0; border-radius: 16px; background: var(--indigo); color: #fff; text-align: left; }
+.pickup-card { display: grid; width: 100%; min-height: 88px; grid-template-columns: 96px minmax(0, 1fr) 28px; align-items: center; gap: 12px; padding: 12px; padding-inline-end: 18px; border: 0; border-radius: 16px; background: var(--indigo); color: #fff; text-align: left; }
 .pickup-card strong { display: block; font-size: 15px; line-height: 1.25; font-weight: 650; }
 .pickup-card small { display: block; margin-top: 4px; color: #dcd2ec; font-size: 12px; line-height: 1.2; }
 .pickup-card .arrow { display: grid; width: 28px; height: 28px; place-items: center; border-radius: 50%; background: var(--lime); color: #302248; transition: transform var(--easing); }
@@ -240,20 +241,20 @@ button, a, input, select { -webkit-tap-highlight-color: transparent; }
   pointer-events: none;
 }
 .partner-copy { position: relative; z-index: 1; display: grid; align-content: center; justify-items: start; gap: 6px; padding: 16px 24px; }
-.partner-copy p { color: #e6dcff; font-size: 12px; }
-.partner-copy h2 { font-size: 25px; font-weight: 750; line-height: 1.15; letter-spacing: -.035em; }
+.partner-copy p { color: #e6dcff; font-size: 13px; }
+.partner-copy h2 { font-size: 28px; font-weight: 750; line-height: 1.1; letter-spacing: -.035em; }
 .partner-vehicle {
   position: absolute;
   inset-inline-end: 8px;
   bottom: 4px;
   width: min(calc(100% - 164px), 304px);
   height: auto;
-  transform: scale(1.12);
+  transform: scale(1.18);
   transform-origin: left bottom;
   filter: drop-shadow(0 6px 8px #26165680);
   pointer-events: none;
 }
-.partner-action { position: relative; inset-block-start: 6px; display: inline-flex; min-height: 36px; align-items: center; margin-top: 4px; padding: 0 12px; border: 0; border-radius: 8px; background: var(--lime); color: #302248; font-size: 12px; font-weight: 650; }
+.partner-action { position: relative; inset-block-start: 6px; display: inline-flex; min-height: 38px; align-items: center; margin-top: 4px; padding: 0 16px; border: 0; border-radius: 20px; background: var(--lime); color: #302248; font-size: 12px; font-weight: 700; }
 .partner-section .section-head { margin-bottom: 8px; }
 .partner-initial { display: inline-grid; flex: none; width: 24px; height: 24px; place-items: center; border-radius: 50%; background: var(--violet-soft); color: var(--violet-ink); font-size: 12px; font-weight: 750; }
 .results-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
@@ -424,7 +425,7 @@ dialog[open] { animation: panel-enter 180ms ease-out both; }
   .hero, .hero.home { min-height: 116px; justify-content: flex-start; padding: 8px 20px 40px; border-radius: 0; }
   .hero.home { min-height: 168px; }
   .pwa-screen .hero { padding-top: 24px; }
-  .pwa-screen .hero.home { padding: 12px 20px 40px; }
+  .pwa-screen .hero.home { padding: 0 20px 40px; }
   .pwa-screen .search-form { padding-inline: 12px 8px; }
   .pwa-screen .search-form input { padding-inline: 0; font-size: 16px; }
   .pwa-screen .search-form input::placeholder { font-size: clamp(13px, 3.6vw, 14px); }
@@ -433,12 +434,20 @@ dialog[open] { animation: panel-enter 180ms ease-out both; }
   .hero p { margin-top: 6px; font-size: 13px; }
   .route-art { width: 82%; right: -15%; opacity: .42; }
   .sheet { --sheet-inline-padding: 16px; gap: 18px; margin: -20px 0 0; padding: 16px var(--sheet-inline-padding) 8px; border: 0; border-radius: 24px 24px 0 0; }
-  .home-header { background: var(--hero); }
-  .home-header::after { content: ""; position: absolute; inset: auto 0 0; height: 20px; border-radius: 24px 24px 0 0; background: var(--paper); pointer-events: none; }
-  .sheet.home-sheet { padding-block-start: 0; border-radius: 0; }
+  .pwa-screen:has(.home-tools) { --home-tools-height: 68px; }
+  .home-tools { padding: 12px 20px; border-radius: 0; }
+  .home-tools::after {
+    content: "";
+    position: absolute;
+    inset: 100% 0 auto;
+    height: 24px;
+    background: radial-gradient(circle at bottom right, transparent 23px, var(--hero) 24px) left top / 24px 24px no-repeat,
+      radial-gradient(circle at bottom left, transparent 23px, var(--hero) 24px) right top / 24px 24px no-repeat;
+    pointer-events: none;
+  }
   .section-head { margin-bottom: 8px; }
   .section-head h2, .section-title { font-size: 18px; }
-  .pickup-card { padding: 8px; padding-inline-end: 14px; }
+  .pickup-card { min-height: 76px; padding: 8px; padding-inline-end: 14px; }
   .mini-map { height: 60px; }
   .vehicle-grid { gap: 12px; }
   .vehicle-media { border-radius: 0; }
@@ -474,7 +483,8 @@ dialog[open] { animation: panel-enter 180ms ease-out both; }
   .vehicle-card, .booking-card { border-radius: 12px; }
   .profile-groups { grid-template-columns: 1fr; }
   .partner-copy { padding-inline: 16px 8px; }
-  .partner-copy h2 { font-size: clamp(18px, 5.5vw, 23px); }
+  .partner-copy h2 { font-size: clamp(19px, 6vw, 26px); }
+  .partner-action { min-height: 34px; padding-inline: 14px; }
   .toast { bottom: calc(80px + env(safe-area-inset-bottom)); }
   dialog { inset: auto 0 0; width: min(100%, 480px); max-width: none; margin: 0 auto; padding-block-end: max(20px, env(safe-area-inset-bottom)); border-radius: 20px 20px 0 0; }
 }

@@ -206,13 +206,15 @@ export function Home({ area, onLocation, onVehicle, onArea }: CatalogActions & {
   }, []);
 
   return <>
+    <div className="hero-tools home-tools">
+      <LocationButton area={area} onClick={onLocation} />
+      <div className="hero-action-pill" role="group" aria-label="Home actions">
+        <a className="icon-button" href="/messages/" aria-label="Messages" title="Messages"><Icon name="chat" /></a>
+        <a className="icon-button" href="/notifications/" aria-label="Notifications" title="Notifications"><Icon name="bell" /></a>
+      </div>
+    </div>
     <div className="home-header">
-      <Hero title={<span className="home-greeting">{greeting},{" "}<strong>{profile.name}</strong></span>}
-        location={<LocationButton area={area} onClick={onLocation} />}
-        action={<div className="hero-action-pill" role="group" aria-label="Home actions">
-          <a className="icon-button" href="/messages/" aria-label="Messages" title="Messages"><Icon name="chat" /></a>
-          <a className="icon-button" href="/notifications/" aria-label="Notifications" title="Notifications"><Icon name="bell" /></a>
-        </div>} />
+      <Hero home title={<span className="home-greeting">{greeting},{" "}<strong>{profile.name}</strong></span>} />
     </div>
     <div className="sheet home-sheet">
       <SearchBar query={query} onQuery={setQuery}
