@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   appleWebApp: { capable: true, title: "Sakyan", statusBarStyle: "default" },
 };
 
-export const viewport: Viewport = { themeColor: "#4830ad", viewportFit: "cover" };
+export const viewport: Viewport = { themeColor: "#425acf", viewportFit: "cover" };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return <html lang="en" suppressHydrationWarning><body>{children}</body></html>;
