@@ -304,7 +304,7 @@ button, a, input, select { -webkit-tap-highlight-color: transparent; }
 .home-partners { --home-partner-gap: 14px; column-gap: var(--home-partner-gap); overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; scroll-snap-type: x mandatory; }
 .home-partner-link { min-width: 0; align-content: start; font-size: 13px; font-weight: 550; scroll-snap-align: start; }
 .home-partner-link:focus-visible { outline-offset: -2px; }
-.home-partner-name { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.home-partner-name { max-width: 100%; overflow-wrap: anywhere; }
 @media (hover: hover) {
   :is(.home-partner-link, .message-contact):hover .partner-badge { background: var(--partner-badge-hover); }
 }
