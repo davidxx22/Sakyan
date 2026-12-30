@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 290" fill="none">
+  <defs>
+    <linearGradient id="roads" x1="70" x2="580" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#bda7ff" stop-opacity="0"/>
+      <stop offset=".49" stop-color="#bda7ff" stop-opacity=".17"/>
+      <stop offset=".85" stop-color="#bda7ff" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#bda7ff" stop-opacity=".16"/>
+    </linearGradient>
+  </defs>
+  <g stroke="url(#roads)" stroke-width="20">
+    <path d="M625 10C581 43 531 65 488 105c-58 54-76 107-156 128-103 27-177-10-259 81"/>
+    <path d="M613-31C555 10 506 47 457 89c-55 47-70 96-143 111-91 19-153-8-230 60"/>
+    <path d="M632 253c-88-30-89-94-175-128-60-24-99-7-141-63-19-26-32-53-60-84"/>
+    <path d="M601 290c-82-27-85-96-170-129-69-27-103-15-145-70-25-33-38-67-72-105"/>
+  </g>
+  <path d="M136 291c40-52 92-61 163-68 76-7 108-40 142-75 19-21 46-36 82-42" stroke="#bda7ff" stroke-opacity=".33" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="2 8"/>
+  <g stroke="#bda7ff">
+    <circle cx="523" cy="106" r="27" opacity=".22"/>
+    <circle cx="523" cy="106" r="39" opacity=".12"/>
+  </g>
+  <circle cx="523" cy="106" r="6" fill="#e7f17e" opacity=".43"/>
+</svg>
