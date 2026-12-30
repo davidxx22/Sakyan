@@ -657,7 +657,7 @@ dialog[open] { animation: panel-enter 180ms ease-out both; }
 .message-thread-meta { align-self: start; justify-items: end; padding-block-start: 3px; color: var(--muted); font-size: 11px; white-space: nowrap; }
 .message-unread-count { display: grid; min-width: 20px; height: 20px; place-items: center; padding-inline: 4px; border-radius: 12px; background: var(--violet); color: #fff; font-weight: 650; }
 .hero-message-link { position: relative; }
-.hero-message-link .message-unread-count { position: absolute; inset-block-start: 3px; inset-inline-end: 2px; min-width: 13px; height: 13px; padding-inline: 2px; border: 1px solid #fff; font-size: 9px; line-height: 1; }
+.hero-message-link .message-unread-count { position: absolute; inset-block-start: calc(50% - 15px); inset-inline-start: calc(50% + 4px); min-width: 15px; height: 15px; padding-inline: 2px; border: 1px solid #fff; font-size: 10px; line-height: 1; }
 .message-list li { padding: 12px; border-radius: 12px; background: var(--soft); }
 .message-list small { display: block; margin-bottom: 4px; color: var(--muted); font-size: 12px; font-weight: 600; }
 .message-content { white-space: pre-wrap; overflow-wrap: anywhere; }
