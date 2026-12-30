@@ -276,12 +276,12 @@ button, a, input, select { -webkit-tap-highlight-color: transparent; }
 }
 /* Crop the supplied marks inside the badges and tint them with the badge foreground. */
 .partner-badge[data-logo="davids-car"]::before {
-  width: 62%;
+  width: 66%;
   aspect-ratio: 1;
   mask-image: url("/assets/davids-car-logo.png");
   mask-mode: luminance;
-  mask-size: 232% auto;
-  mask-position: center;
+  mask-size: 218% auto;
+  mask-position: 49% center;
 }
 .partner-badge[data-logo="z-car-rental"]::before {
   width: 76%;
