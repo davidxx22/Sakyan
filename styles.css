@@ -284,6 +284,19 @@ button, a, input, select { -webkit-tap-highlight-color: transparent; }
   mask-size: 100% 100%, 193% auto;
   mask-position: center, 40% 49%;
 }
+.partner-badge[data-logo="golden-car-rental"] { --partner-art: url("/assets/golden-car-rental-logo.png"); }
+.partner-badge[data-logo="lakbay-wheels"] { --partner-art: url("/assets/lakbay-wheels-logo.png"); --partner-art-size: 90% auto; }
+.partner-badge[data-logo="azels-cars"] { --partner-art: url("/assets/azels-cars-logo.png"); --partner-art-size: 200% auto; }
+.partner-badge[data-logo="davao-rentals"] { --partner-art: url("/assets/davao-rentals-logo.png"); --partner-art-size: 152% auto; }
+.partner-badge:is([data-logo="golden-car-rental"], [data-logo="lakbay-wheels"], [data-logo="azels-cars"], [data-logo="davao-rentals"]) { isolation: isolate; }
+.partner-badge:is([data-logo="golden-car-rental"], [data-logo="lakbay-wheels"], [data-logo="azels-cars"], [data-logo="davao-rentals"])::before {
+  content: "";
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--partner-art) center / var(--partner-art-size, 100% auto) no-repeat;
+}
+.partner-badge:is([data-logo="golden-car-rental"], [data-logo="lakbay-wheels"])::before { mix-blend-mode: multiply; }
 .home-sheet .partner-section .section-head { margin-bottom: 14px; }
 :is(.home-partners, .message-contacts) { display: flex; column-gap: 6px; }
 :is(.home-partner-link, .message-contact) { display: grid; flex: 0 0 78px; grid-template-columns: minmax(0, 1fr); gap: 8px; justify-items: center; border-radius: 12px; color: var(--secondary); text-align: center; }

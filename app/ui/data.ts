@@ -51,7 +51,10 @@ export function findBookingVehicle(id: string) {
 
 export const city = "Davao City";
 export const pickupAreas = [...new Set(vehicles.map(({ area }) => area))];
-export const partners = [...new Set(vehicles.map(({ partner }) => partner))];
+export const partners = [
+  ...new Set(vehicles.map(({ partner }) => partner)),
+  "Golden Car Rental", "Lakbay Wheels", "Azel's Cars", "Davao Rentals",
+];
 export const sorts: readonly { value: Sort; label: string }[] = [
   { value: "", label: "Featured" },
   { value: "low", label: "Price low to high" },

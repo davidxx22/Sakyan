@@ -35,6 +35,10 @@ export function SecondaryPageHeader({ title, action }: { title: string; action?:
 const partnerLogos = new Map([
   ["David’s Car", "davids-car"],
   ["Z Car Rental", "z-car-rental"],
+  ["Golden Car Rental", "golden-car-rental"],
+  ["Lakbay Wheels", "lakbay-wheels"],
+  ["Azel's Cars", "azels-cars"],
+  ["Davao Rentals", "davao-rentals"],
 ]);
 
 function DavidCarMark() {

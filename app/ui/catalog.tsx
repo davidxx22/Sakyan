@@ -249,6 +249,7 @@ export function Cars({ filters, view, onChange, onSort, onLayout, onVehicle, onF
   const { query, category, partner, area, available, sort } = filters;
   const filtered = Boolean(category || partner || area || available || sort);
   const cars = filterCars(filters);
+  const partnerHasNoListings = partner && !vehicles.some((car) => car.partner === partner);
   const updateCategory = (value: "Manual" | "Automatic") => onChange({ ...filters, category: category === value ? "" : value });
   return <>
     <Hero title="Browse cars" subtitle="Compare rentals from Davao partners" />
@@ -286,7 +287,8 @@ export function Cars({ filters, view, onChange, onSort, onLayout, onVehicle, onF
         </div>
         {cars.length ? <div className={view === "list" ? "vehicle-grid is-list" : "vehicle-grid"}>
           {cars.map((car) => <VehicleCard key={car.id} car={car} onOpen={onVehicle} />)}
-        </div> : <Empty title="No cars found">Try another name, pickup area or filter.</Empty>}
+        </div> : partnerHasNoListings ? <Empty title="No cars listed yet">No demo vehicles are listed for {partner}.</Empty> :
+          <Empty title="No cars found">Try another name, pickup area or filter.</Empty>}
       </section>
     </div>
   </>;
