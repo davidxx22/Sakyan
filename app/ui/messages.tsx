@@ -73,11 +73,13 @@ export function Messages({ messages, online, ready, onSave }: {
   }, []);
 
   const entries: ChatEntry[] = [...messages.map((draft): ChatEntry => ({ ...draft, kind: "draft" })), ...sampleReplies];
-  const timestamp = (entry?: ChatEntry) => Date.parse(entry?.created ?? "") || 0;
-  const threads = partners.map((partner) => {
+  const timestamp = (entry: ChatEntry) => Date.parse(entry.created) || 0;
+  const threads = partners.flatMap((partner) => {
     const chat = entries.filter((entry) => entry.partner === partner).sort((a, b) => timestamp(b) - timestamp(a));
+    const preview = chat[0];
+    if (!preview) return [];
     const unread = chat.filter((entry) => entry.unread && !seen.includes(entry.id));
-    return { partner, chat, preview: chat[0], unread };
+    return [{ partner, chat, preview, unread }];
   }).sort((a, b) => timestamp(b.preview) - timestamp(a.preview));
   const search = searchableText(query.trim());
   const matchingThreads = threads.filter(({ partner, chat }) => searchableText(partner).includes(search) ||
@@ -88,11 +90,7 @@ export function Messages({ messages, online, ready, onSave }: {
     setPanel({ type: "compose", partner });
   }
 
-  function openThread({ partner, chat, unread }: (typeof threads)[number]) {
-    if (chat.length === 0) {
-      compose(partner);
-      return;
-    }
+  function openThread({ partner, unread }: (typeof threads)[number]) {
     if (unread.length) {
       const next = [...new Set([...readSeenMessages(seen), ...unread.map(({ id }) => id)])];
       saveLocal(storageKeys.seenMessages, JSON.stringify(next));
@@ -113,13 +111,13 @@ export function Messages({ messages, online, ready, onSave }: {
       <input id="message-search" type="search" placeholder="Search conversations" value={query}
         onChange={(event) => setQuery(event.target.value)} autoComplete="off" />
     </form>
-    <div className="message-contacts" role="group" aria-label="Rental partner shortcuts">
-      {partners.map((partner) => <button type="button" key={partner} className="message-contact"
+    {ready && threads.length > 0 && <div className="message-contacts" role="group" aria-label="Rental partner shortcuts">
+      {threads.map(({ partner }) => <button type="button" key={partner} className="message-contact"
         aria-label={`New draft for ${partner}`} onClick={() => compose(partner)}>
         <PartnerBadge name={partner} />
         <span className="message-contact-name" title={partner}>{partner}</span>
       </button>)}
-    </div>
+    </div>}
     <section className="message-inbox" aria-labelledby="message-inbox-title">
       <h2 className="section-title" id="message-inbox-title">Chats</h2>
       {!online && <p className="message-note" role="status">You’re offline. You can still read chats and save drafts.</p>}
@@ -132,12 +130,12 @@ export function Messages({ messages, online, ready, onSave }: {
               <PartnerBadge name={partner} />
               <span className="message-thread-copy">
                 <strong>{partner}</strong>
-                <span>{preview && (preview.kind === "draft" ? "Draft: " : "Sample · ")}{preview?.text ?? "No messages yet"}</span>
+                <span>{preview.kind === "draft" ? "Draft: " : "Sample · "}{preview.text}</span>
               </span>
-              {preview && <span className="message-thread-meta">
+              <span className="message-thread-meta">
                 <span>{formatMessageDate(preview.created)}</span>
                 {unread.length > 0 && <span className="message-unread-count">{unread.length}<span className="clip-label"> unread {unread.length === 1 ? "message" : "messages"}</span></span>}
-              </span>}
+              </span>
             </button>
           </li>;
         })}</ul>}
