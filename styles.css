@@ -130,10 +130,12 @@ button, a, input, select { -webkit-tap-highlight-color: transparent; }
 .home-tools { position: sticky; inset-block-start: 0; z-index: 2; min-height: var(--home-tools-height); padding: 24px 32px 22px; border-radius: 24px 24px 0 0; background: var(--hero); color: #fff; }
 .home-header { position: sticky; inset-block-start: var(--home-tools-height); }
 .pwa-screen :is(.hero, .home-tools) {
+  --header-road-position: right -24px top var(--header-road-top);
+  --header-road-size: clamp(calc(420px + var(--safe-top)), 100%, 760px) auto;
   background-image: var(--header-road-art);
   background-repeat: no-repeat;
-  background-position: right -24px top var(--header-road-top);
-  background-size: clamp(calc(420px + var(--safe-top)), 100%, 760px) auto;
+  background-position: var(--header-road-position);
+  background-size: var(--header-road-size);
 }
 .pwa-screen .hero.home { background-position-y: calc(var(--header-road-top) - var(--home-tools-height)); }
 .search-bar { display: flex; align-items: center; gap: 8px; }
@@ -434,6 +436,12 @@ dialog[open] { animation: panel-enter 180ms ease-out both; }
   .hero.home { min-height: 168px; }
   .pwa-screen .hero { padding-top: calc(24px + var(--safe-top)); }
   .pwa-screen .hero.home { padding: 0 20px 40px; }
+  /* Blend into the status bar when it sits outside the web viewport. */
+  .pwa-screen :is(.hero:not(.home), .home-tools) {
+    background-image: linear-gradient(var(--hero), transparent), var(--header-road-art);
+    background-position: left top, var(--header-road-position);
+    background-size: 100% max(0px, calc(32px - var(--safe-top))), var(--header-road-size);
+  }
   .pwa-screen .search-form { padding-inline: 12px 8px; }
   .pwa-screen .search-form input { padding-inline: 0; font-size: 16px; }
   .pwa-screen .search-form input::placeholder { font-size: clamp(13px, 3.6vw, 14px); }
@@ -515,21 +523,11 @@ dialog[open] { animation: panel-enter 180ms ease-out both; }
 }
 
 .offline-notice { margin-bottom: 8px; padding: 8px 12px; border-radius: 10px; background: var(--amber-soft); color: var(--amber); font-size: 13px; line-height: 1.45; }
-.secondary-page-shell { display: block; background: var(--canvas); }
-.secondary-page-shell .pull-refresh, .screen.secondary-page { background: var(--canvas); }
+.secondary-page-shell { display: block; }
+:root:has(.secondary-page-shell), body:has(.secondary-page-shell), .secondary-page-shell,
+.secondary-page-shell :is(.pull-refresh, .screen) { background: var(--paper); }
 .secondary-page-shell .pull-refresh-indicator { color: var(--violet-ink); }
-.screen.secondary-page { position: relative; isolation: isolate; width: min(100%, 720px); min-height: 100dvh; padding: calc(16px + var(--safe-top)) clamp(16px, 4.5vw, 32px) max(32px, env(safe-area-inset-bottom, 0px)); }
-:root:has(.notifications-shell), body:has(.notifications-shell), .notifications-shell, .notifications-shell :is(.pull-refresh, .screen) { background: var(--paper); }
-.messages-shell .secondary-page::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 0 0 auto;
-  height: 132px;
-  background: var(--header-road-art) right top / clamp(330px, 80%, 500px) auto no-repeat;
-  mask-image: linear-gradient(#000 24%, transparent);
-  pointer-events: none;
-}
+.screen.secondary-page { width: min(100%, 720px); min-height: 100dvh; padding: calc(16px + var(--safe-top)) clamp(16px, 4.5vw, 32px) max(32px, env(safe-area-inset-bottom, 0px)); }
 .secondary-page-header { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; align-items: center; gap: 8px; margin-bottom: 20px; }
 .secondary-page-header h1 { font-size: clamp(20px, 4vw, 26px); font-weight: 700; text-align: center; letter-spacing: -.025em; }
 .secondary-page-back { padding: 0; border-radius: 50%; color: var(--violet-ink); }
@@ -547,7 +545,6 @@ dialog[open] { animation: panel-enter 180ms ease-out both; }
 .form-error { color: #a23146; font-size: 14px; line-height: 1.4; }
 :root[data-theme="dark"] .form-error { color: #ffb5bf; }
 .panel-form textarea { width: 100%; padding: 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--soft); color: var(--ink); font: inherit; resize: vertical; }
-.messages-main .pull-refresh, .messages-main .screen.secondary-page { background: var(--paper); }
 .messages-main .screen.secondary-page { display: flex; flex-direction: column; padding-bottom: max(16px, env(safe-area-inset-bottom)); }
 .message-search-toggle { border-radius: 50%; color: var(--violet-ink); }
 .message-contacts { display: flex; gap: 12px; margin-bottom: 22px; }
