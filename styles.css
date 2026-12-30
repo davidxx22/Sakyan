@@ -125,7 +125,6 @@ button, a, input, select { -webkit-tap-highlight-color: transparent; }
 
 .sheet { position: relative; z-index: 1; display: grid; gap: 24px; margin: -24px 12px 0; padding: 28px; border: 1px solid var(--line); border-radius: 24px; background: var(--paper); }
 .sheet > * { min-width: 0; }
-.home-sheet { box-shadow: 0 -5px 16px #211b3624; }
 .pwa-screen:has(.home-tools) { --home-tools-height: 90px; }
 .home-tools { position: sticky; inset-block-start: 0; z-index: 2; min-height: var(--home-tools-height); padding: 24px 32px 22px; border-radius: 24px 24px 0 0; background: var(--hero); color: #fff; }
 .home-header { position: sticky; inset-block-start: var(--home-tools-height); }
@@ -443,8 +442,7 @@ dialog[open] { animation: panel-enter 180ms ease-out both; }
     inset: 100% 0 auto;
     height: 24px;
     background: radial-gradient(circle at bottom right, transparent 23px, var(--hero) 24px) left top / 24px 24px no-repeat,
-      radial-gradient(circle at bottom left, transparent 23px, var(--hero) 24px) right top / 24px 24px no-repeat,
-      linear-gradient(#211b3618, transparent 10px);
+      radial-gradient(circle at bottom left, transparent 23px, var(--hero) 24px) right top / 24px 24px no-repeat;
     pointer-events: none;
   }
   .section-head { margin-bottom: 8px; }
