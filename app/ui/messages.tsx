@@ -21,6 +21,10 @@ function formatMessageDate(created: string) {
   return (date.toDateString() === new Date().toDateString() ? messageTime : messageDate).format(date);
 }
 
+function searchableText(text: string) {
+  return text.toLocaleLowerCase().replace(/[‘’]/g, "'");
+}
+
 function DraftForm({ initialPartner, ready, onSave, onClose }: {
   initialPartner: string; ready: boolean; onSave: (partner: string, text: string) => boolean; onClose: () => void;
 }) {
@@ -57,6 +61,7 @@ export function Messages({ messages, online, ready, onSave }: {
 }) {
   const [panel, setPanel] = useState<MessagePanel | null>(null);
   const [seen, setSeen] = useState<string[]>([]);
+  const [query, setQuery] = useState("");
 
   useEffect(() => {
     function syncSeen() {
@@ -74,6 +79,9 @@ export function Messages({ messages, online, ready, onSave }: {
     const unread = chat.filter((entry) => entry.unread && !seen.includes(entry.id));
     return { partner, chat, preview: chat[0], unread };
   }).sort((a, b) => timestamp(b.preview) - timestamp(a.preview));
+  const search = searchableText(query.trim());
+  const matchingThreads = threads.filter(({ partner, chat }) => searchableText(partner).includes(search) ||
+    chat.some(({ text }) => searchableText(text).includes(search)));
   const openChat = panel?.type === "chat" ? threads.find(({ partner }) => partner === panel.partner) : undefined;
 
   function compose(partner: string) {
@@ -99,6 +107,12 @@ export function Messages({ messages, online, ready, onSave }: {
 
   return <>
     <SecondaryPageHeader title="Messages" />
+    <form className="search-form message-search" role="search" onSubmit={(event) => event.preventDefault()}>
+      <Icon name="search" />
+      <label className="clip-label" htmlFor="message-search">Search conversations</label>
+      <input id="message-search" type="search" placeholder="Search conversations" value={query}
+        onChange={(event) => setQuery(event.target.value)} autoComplete="off" />
+    </form>
     <div className="message-contacts" role="group" aria-label="Rental partner shortcuts">
       {partners.map((partner) => <button type="button" key={partner} className="message-contact"
         aria-label={`New draft for ${partner}`} onClick={() => compose(partner)}>
@@ -109,8 +123,9 @@ export function Messages({ messages, online, ready, onSave }: {
     <section className="message-inbox" aria-labelledby="message-inbox-title">
       <h2 className="section-title" id="message-inbox-title">Chats</h2>
       {!online && <p className="message-note" role="status">You’re offline. You can still read chats and save drafts.</p>}
-      {!ready ? <p className="state-copy" role="status">Loading chats…</p> :
-        <ul className="message-threads">{threads.map((thread) => {
+      {!ready ? <p className="state-copy" role="status">Loading chats…</p> : matchingThreads.length === 0 ?
+        <p className="state-copy" role="status">No matching conversations.</p> :
+        <ul className="message-threads">{matchingThreads.map((thread) => {
           const { partner, preview, unread } = thread;
           return <li key={partner}>
             <button type="button" className="message-thread" data-unread={unread.length > 0 || undefined} onClick={() => openThread(thread)}>

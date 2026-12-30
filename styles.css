@@ -616,6 +616,7 @@ dialog[open] { animation: panel-enter 180ms ease-out both; }
 .form-error { color: #a23146; font-size: 14px; line-height: 1.4; }
 :root[data-theme="dark"] .form-error { color: #ffb5bf; }
 .panel-form textarea { width: 100%; padding: 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--soft); color: var(--ink); font: inherit; resize: vertical; }
+.message-search { margin-bottom: 12px; }
 .message-contacts { display: flex; gap: 6px; margin-bottom: 22px; padding: 4px 0; overflow-x: auto; scrollbar-width: none; }
 .message-contact { display: grid; flex: 0 0 78px; grid-template-columns: minmax(0, 1fr); gap: 8px; justify-items: center; padding: 4px 0; border: 0; border-radius: 12px; background: transparent; color: var(--secondary); font-size: 12px; font-weight: 600; text-align: center; }
 .message-contact:focus-visible { outline-offset: -2px; }
