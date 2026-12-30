@@ -299,7 +299,7 @@ button, a, input, select { -webkit-tap-highlight-color: transparent; }
 }
 .partner-badge:is([data-logo="golden-car-rental"], [data-logo="lakbay-wheels"])::before { mix-blend-mode: multiply; }
 .home-sheet .partner-section .section-head { margin-bottom: 14px; }
-:is(.home-partners, .message-contacts) { display: flex; column-gap: 6px; }
+:is(.home-partners, .message-contacts) { display: flex; }
 :is(.home-partner-link, .message-contact) { display: grid; flex: 0 0 78px; grid-template-columns: minmax(0, 1fr); gap: 8px; justify-items: center; border-radius: 12px; color: var(--secondary); text-align: center; }
 :is(.home-partner-link, .message-contact) .partner-badge { width: 64px; height: 64px; font-size: 24px; }
 .home-partners { --home-partner-gap: 14px; column-gap: var(--home-partner-gap); overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; scroll-snap-type: x mandatory; }
@@ -646,8 +646,9 @@ dialog[open] { animation: panel-enter 180ms ease-out both; }
 :root[data-theme="dark"] .form-error { color: #ffb5bf; }
 .panel-form textarea { width: 100%; padding: 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--soft); color: var(--ink); font: inherit; resize: vertical; }
 .message-search { margin-bottom: 12px; }
-.message-contacts { margin-bottom: 22px; padding: 4px 0; overflow-x: auto; scrollbar-width: none; }
-.message-contact { padding: 4px 0; border: 0; background: transparent; font-size: 12px; font-weight: 600; }
+.message-contacts { --message-contact-gap: 6px; column-gap: var(--message-contact-gap); margin-bottom: 22px; padding: 4px 0; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; scroll-snap-type: x proximity; }
+.message-contact { flex-basis: min(78px, calc((100% - 4 * var(--message-contact-gap)) / 5)); min-width: 0; padding: 4px 0; border: 0; background: transparent; font-size: 12px; font-weight: 600; scroll-snap-align: start; }
+.message-contact .partner-badge { width: min(64px, 100%); height: auto; aspect-ratio: 1; }
 .message-contact:focus-visible { outline-offset: -2px; }
 .message-contact-name { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .message-inbox .section-title { margin-bottom: 10px; }
