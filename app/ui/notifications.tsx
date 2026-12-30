@@ -19,6 +19,7 @@ const sampleNotices: readonly Notice[] = [
 ];
 
 const fullDate = new Intl.DateTimeFormat("en-US", { dateStyle: "long" });
+const weekday = new Intl.DateTimeFormat("en-US", { weekday: "long" });
 const calendarDate = new Intl.DateTimeFormat("sv-SE", { year: "numeric", month: "2-digit", day: "2-digit" });
 
 function dayAtOffset(date: Date, days: number) {
@@ -138,13 +139,14 @@ export function Notifications({ bookings, ready }: { bookings: Booking[]; ready:
       {!ready ? <p className="state-copy">Loading notifications…</p> :
         updates.length ? [...groups].sort(([a], [b]) => b - a).map(([day, notices]) => {
           const date = day === -1 ? null : fullDate.format(day);
-          const relative = day === today ? "Today" : day === yesterday ? "Yesterday" : null;
+          const label = day === today ? "Today" : day === yesterday ? "Yesterday" :
+            date ? weekday.format(day) : "Date unavailable";
           return <details className="notification-group" key={day} open>
             <summary>
               <Icon name="right" />
               <span className="notification-group-date">
-                {relative && <strong>{relative}</strong>}
-                {date ? <time dateTime={calendarDate.format(day)}>{date}</time> : <strong>Date unavailable</strong>}
+                <strong>{label}</strong>
+                {date && <time dateTime={calendarDate.format(day)}>{date}</time>}
               </span>
               <span className="notification-count" aria-label={`${notices.length} notifications`}>{notices.length}</span>
             </summary>
