@@ -53,6 +53,10 @@ export default function SakyanApp({ screen }: { screen: Screen }) {
       const preference = readPreference(storageKeys.theme) === "dark" ? "dark" : "light";
       setTheme(preference);
       document.documentElement.dataset.theme = preference;
+      if (screen === "notifications") {
+        const paper = getComputedStyle(document.documentElement).getPropertyValue("--paper").trim();
+        document.querySelector('meta[name="theme-color"]')?.setAttribute("content", paper);
+      }
       setArea(pickupAreas.find((value) => value === readPreference(storageKeys.area)) ?? "");
       setBookings(readBookings());
       setMessages(readMessages());
@@ -196,7 +200,7 @@ export default function SakyanApp({ screen }: { screen: Screen }) {
 
   return <>
     <a className="skip-link" href="#content">Skip to content</a>
-    <div className={secondaryPage ? "app-shell secondary-page-shell" : "app-shell"}>
+    <div className={secondaryPage ? `app-shell secondary-page-shell ${screen}-shell` : "app-shell"}>
       {!secondaryPage && <Navigation screen={screen} />}
       <main id="content" className={screen === "messages" ? "messages-main" : undefined} tabIndex={-1}>
         <PullToRefresh onRefresh={refreshApp}>
