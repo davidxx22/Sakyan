@@ -184,11 +184,12 @@ function PartnerLabel({ name }: { name: string }) {
   return <><PartnerBadge name={name} />{name}</>;
 }
 
-export function Home({ area, onLocation, onVehicle, onArea }: CatalogActions & {
-  area: string; onLocation: () => void;
+export function Home({ area, unreadCount, onLocation, onVehicle, onArea }: CatalogActions & {
+  area: string; unreadCount: number; onLocation: () => void;
 }) {
   const [query, setQuery] = useState("");
   const [greeting, setGreeting] = useState("Hello");
+  const messagesLabel = unreadCount > 0 ? `Messages, ${unreadCount} unread ${unreadCount === 1 ? "message" : "messages"}` : "Messages";
 
   useEffect(() => {
     function updateGreeting() {
@@ -209,7 +210,10 @@ export function Home({ area, onLocation, onVehicle, onArea }: CatalogActions & {
     <div className="hero-tools home-tools">
       <LocationButton area={area} onClick={onLocation} />
       <div className="hero-action-pill" role="group" aria-label="Home actions">
-        <a className="icon-button" href="/messages/" aria-label="Messages" title="Messages"><Icon name="chat" /></a>
+        <a className="icon-button hero-message-link" href="/messages/" aria-label={messagesLabel} title={messagesLabel}>
+          <Icon name="chat" />
+          {unreadCount > 0 && <span className="message-unread-count" aria-hidden="true">{unreadCount}</span>}
+        </a>
         <a className="icon-button" href="/notifications/" aria-label="Notifications" title="Notifications"><Icon name="bell" /></a>
       </div>
     </div>

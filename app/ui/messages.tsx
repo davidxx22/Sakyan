@@ -1,5 +1,5 @@
-import { useEffect, useState, type FormEvent } from "react";
-import { partners, readSeenMessages, saveLocal, storageKeys, type Message } from "./data";
+import { useState, type FormEvent } from "react";
+import { partners, type Message } from "./data";
 import { PartnerBadge, SecondaryPageHeader } from "./design";
 import { Icon } from "./icons";
 import { Panel } from "./panels";
@@ -11,6 +11,10 @@ const sampleReplies: readonly ChatEntry[] = [
   { id: "sample-reply-z-pickup", partner: "Z Car Rental", text: "Hi David! What time would you like to pick up the Tucson?", created: "2026-05-21T14:15:00+08:00", kind: "sample", unread: true },
   { id: "sample-reply-david-innova", partner: "David’s Car", text: "The Innova Silver is available for pickup in Buhangin.", created: "2026-05-21T10:30:00+08:00", kind: "sample" },
 ];
+
+export function getUnreadMessageIds(seen: readonly string[]) {
+  return sampleReplies.filter((reply) => reply.unread && !seen.includes(reply.id)).map(({ id }) => id);
+}
 
 const messageDate = new Intl.DateTimeFormat("en-PH", { month: "short", day: "numeric" });
 const messageTime = new Intl.DateTimeFormat("en-PH", { hour: "numeric", minute: "2-digit" });
@@ -56,21 +60,12 @@ function DraftForm({ initialPartner, ready, onSave, onClose }: {
   </form>;
 }
 
-export function Messages({ messages, online, ready, onSave }: {
-  messages: Message[]; online: boolean; ready: boolean; onSave: (partner: string, text: string) => boolean;
+export function Messages({ messages, online, ready, unreadIds, onRead, onSave }: {
+  messages: Message[]; online: boolean; ready: boolean; unreadIds: string[];
+  onRead: (ids: string[]) => void; onSave: (partner: string, text: string) => boolean;
 }) {
   const [panel, setPanel] = useState<MessagePanel | null>(null);
-  const [seen, setSeen] = useState<string[]>([]);
   const [query, setQuery] = useState("");
-
-  useEffect(() => {
-    function syncSeen() {
-      setSeen(readSeenMessages());
-    }
-    syncSeen();
-    window.addEventListener("storage", syncSeen);
-    return () => window.removeEventListener("storage", syncSeen);
-  }, []);
 
   const entries: ChatEntry[] = [...messages.map((draft): ChatEntry => ({ ...draft, kind: "draft" })), ...sampleReplies];
   const timestamp = (entry: ChatEntry) => Date.parse(entry.created) || 0;
@@ -78,7 +73,7 @@ export function Messages({ messages, online, ready, onSave }: {
     const chat = entries.filter((entry) => entry.partner === partner).sort((a, b) => timestamp(b) - timestamp(a));
     const preview = chat[0];
     if (!preview) return [];
-    const unread = chat.filter((entry) => entry.unread && !seen.includes(entry.id));
+    const unread = chat.filter((entry) => unreadIds.includes(entry.id));
     return [{ partner, chat, preview, unread }];
   }).sort((a, b) => timestamp(b.preview) - timestamp(a.preview));
   const search = searchableText(query.trim());
@@ -91,11 +86,7 @@ export function Messages({ messages, online, ready, onSave }: {
   }
 
   function openThread({ partner, unread }: (typeof threads)[number]) {
-    if (unread.length) {
-      const next = [...new Set([...readSeenMessages(seen), ...unread.map(({ id }) => id)])];
-      saveLocal(storageKeys.seenMessages, JSON.stringify(next));
-      setSeen(next);
-    }
+    if (unread.length) onRead(unread.map(({ id }) => id));
     setPanel({ type: "chat", partner });
   }
 

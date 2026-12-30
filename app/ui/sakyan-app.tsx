@@ -4,11 +4,11 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Bookings, Profile } from "./account";
 import { Cars, Home } from "./catalog";
 import {
-  bookingStatuses, catalogHref, emptyFilters, pickupAreas, readBookings, readFilters, readMessages, readPreference,
+  bookingStatuses, catalogHref, emptyFilters, pickupAreas, readBookings, readFilters, readMessages, readPreference, readSeenMessages,
   saveLocal, sorts, storageKeys, type Booking, type BookingTab, type Filters, type Message, type Screen, type Theme, type Vehicle, type View,
 } from "./data";
 import { Icon } from "./icons";
-import { Messages } from "./messages";
+import { getUnreadMessageIds, Messages } from "./messages";
 import { Navigation } from "./navigation";
 import { Notifications } from "./notifications";
 import { AreaChoices, BookingDetails, BookingForm, FiltersForm, Panel, VehicleDetails } from "./panels";
@@ -38,17 +38,22 @@ export default function SakyanApp({ screen }: { screen: Screen }) {
   const [area, setArea] = useState("");
   const [bookings, setBookings] = useState<Booking[]>([]);
   const [messages, setMessages] = useState<Message[]>([]);
+  const [seenMessages, setSeenMessages] = useState<string[]>([]);
   const [tab, setTab] = useState<BookingTab>("All");
   const [toast, setToast] = useState("");
   const [installFeedback, setInstallFeedback] = useState("");
   const toastTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const pwa = usePwa();
   const secondaryPage = screen === "notifications" || screen === "messages";
+  const unreadMessageIds = getUnreadMessageIds(seenMessages);
 
   useEffect(() => {
     function updateFromUrl() {
       if (screen === "cars") setFilters(readFilters(location.search));
       if (screen === "bookings") setTab(bookingTab(location.search));
+    }
+    function refreshSeenMessages() {
+      setSeenMessages(readSeenMessages());
     }
     function refreshLocal() {
       const preference = readPreference(storageKeys.theme) === "dark" ? "dark" : "light";
@@ -61,6 +66,7 @@ export default function SakyanApp({ screen }: { screen: Screen }) {
       setArea(pickupAreas.find((value) => value === readPreference(storageKeys.area)) ?? "");
       setBookings(readBookings());
       setMessages(readMessages());
+      refreshSeenMessages();
     }
     updateFromUrl();
     refreshLocal();
@@ -71,9 +77,11 @@ export default function SakyanApp({ screen }: { screen: Screen }) {
     }
     window.addEventListener("popstate", updateFromUrl);
     window.addEventListener("storage", refreshLocal);
+    window.addEventListener("pageshow", refreshSeenMessages);
     return () => {
       window.removeEventListener("popstate", updateFromUrl);
       window.removeEventListener("storage", refreshLocal);
+      window.removeEventListener("pageshow", refreshSeenMessages);
       clearTimeout(toastTimer.current);
     };
   }, [screen, secondaryPage]);
@@ -144,6 +152,12 @@ export default function SakyanApp({ screen }: { screen: Screen }) {
     return true;
   }
 
+  function markMessagesRead(ids: string[]) {
+    const next = [...new Set([...readSeenMessages(seenMessages), ...ids])];
+    saveLocal(storageKeys.seenMessages, JSON.stringify(next));
+    setSeenMessages(next);
+  }
+
   const catalogActions = {
     onVehicle: (car: Vehicle) => setDialog({ kind: "vehicle", car }),
     onArea: () => setDialog({ kind: "areas" }),
@@ -210,8 +224,10 @@ export default function SakyanApp({ screen }: { screen: Screen }) {
                 "Demo cars and bookings are available on this device. Live updates need a connection."}
             </p>}
             {screen === "notifications" && <Notifications bookings={bookings} ready={ready} />}
-            {screen === "messages" && <Messages messages={messages} online={pwa.online} ready={ready} onSave={saveDraft} />}
-            {screen === "home" && <Home {...catalogActions} area={area} onLocation={() => setDialog({ kind: "location" })} />}
+            {screen === "messages" && <Messages messages={messages} online={pwa.online} ready={ready}
+              unreadIds={unreadMessageIds} onRead={markMessagesRead} onSave={saveDraft} />}
+            {screen === "home" && <Home {...catalogActions} area={area} unreadCount={ready ? unreadMessageIds.length : 0}
+              onLocation={() => setDialog({ kind: "location" })} />}
             {screen === "cars" && <Cars {...catalogActions} filters={filters} view={view} onChange={changeFilters}
               onFilters={() => setDialog({ kind: "filters" })} onSort={() => setDialog({ kind: "sort" })}
               onLayout={() => setView((current) => current === "grid" ? "list" : "grid")} />}
