@@ -659,9 +659,9 @@ dialog[open] { animation: panel-enter 180ms ease-out both; }
 .message-inbox .section-title { margin-bottom: 10px; }
 .message-note { color: var(--muted); font-size: 13px; line-height: 1.45; margin-bottom: 12px; }
 .message-threads, .message-list { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
-.message-thread { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 10px; align-items: center; width: 100%; min-height: 64px; padding: 8px 4px; border: 0; border-radius: 12px; background: transparent; text-align: start; }
+.message-thread { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; align-items: center; width: 100%; min-height: 64px; padding: 7px 4px; border: 0; border-radius: 12px; background: transparent; text-align: start; }
 .message-thread:hover { background: var(--soft); }
-.message-thread .partner-badge { width: 44px; height: 44px; font-size: 17px; }
+.message-thread .partner-badge { width: 50px; height: 50px; font-size: 19px; }
 .message-thread-copy, .message-thread-meta { display: grid; gap: 4px; min-width: 0; }
 .message-thread-copy strong { font-size: 15px; font-weight: 650; }
 .message-thread-copy > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
