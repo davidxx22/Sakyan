@@ -68,6 +68,7 @@ export type Booking = {
   dropoff: string;
   total: number;
   status: BookingStatus;
+  created?: string;
 };
 export const sampleBookings: Booking[] = [
   { id: "SKY-20260521-DA16", car: "vios", pickup: "2026-05-21", dropoff: "2026-05-22", total: 2100, status: "Active" },

@@ -130,7 +130,7 @@ export default function SakyanApp({ screen }: { screen: Screen }) {
   }
 
   function saveBooking(car: Vehicle, details: Pick<Booking, "pickup" | "dropoff" | "total">) {
-    const next: Booking = { ...details, id: `SKY-DEMO-${newId()}`, car: car.id, status: "Pending" };
+    const next: Booking = { ...details, id: `SKY-DEMO-${newId()}`, car: car.id, status: "Pending", created: new Date().toISOString() };
     if (!saveLocal(storageKeys.bookings, JSON.stringify([next, ...readBookings(bookings)]))) return false;
     location.assign("/bookings/?status=Pending&saved=1");
     return true;

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
 import { dateLabel, findBookingVehicle, readClearedNotifications, saveLocal, storageKeys, type Booking } from "./data";
 import { Empty, SecondaryPageHeader } from "./design";
 import { Icon, type IconName } from "./icons";
@@ -18,6 +18,69 @@ const sampleNotices: readonly Notice[] = [
   { id: "sample-feedback", title: "How was your rental?", detail: "Share feedback about your recent trip with Z Car Rental.", icon: "star" },
 ];
 
+const fullDate = new Intl.DateTimeFormat("en-US", { dateStyle: "long" });
+const calendarDate = new Intl.DateTimeFormat("sv-SE", { year: "numeric", month: "2-digit", day: "2-digit" });
+
+function dayAtOffset(date: Date, days: number) {
+  return new Date(date.getFullYear(), date.getMonth(), date.getDate() - days).getTime();
+}
+
+function NotificationRow({ notice, onClear }: { notice: Notice; onClear: (id: string) => void }) {
+  const { id, icon, title, detail } = notice;
+  const clearButton = useRef<HTMLButtonElement>(null);
+  const drag = useRef<{ pointer: number; x: number; y: number; limit: number; distance: number; active: boolean } | null>(null);
+  const [distance, setDistance] = useState(0);
+  const [dragging, setDragging] = useState(false);
+
+  function start(event: PointerEvent<HTMLElement>) {
+    if (!event.isPrimary || event.button !== 0 || !clearButton.current) return;
+    drag.current = { pointer: event.pointerId, x: event.clientX, y: event.clientY, limit: clearButton.current.offsetWidth, distance: 0, active: false };
+    event.currentTarget.setPointerCapture(event.pointerId);
+  }
+
+  function move(event: PointerEvent<HTMLElement>) {
+    const gesture = drag.current;
+    if (!gesture || gesture.pointer !== event.pointerId) return;
+    const left = gesture.x - event.clientX;
+    const vertical = Math.abs(gesture.y - event.clientY);
+    if (!gesture.active) {
+      if (Math.max(Math.abs(left), vertical) < 8) return;
+      if (left <= vertical) {
+        drag.current = null;
+        return;
+      }
+      gesture.active = true;
+      setDragging(true);
+    }
+    gesture.distance = Math.max(0, Math.min(left, gesture.limit));
+    setDistance(gesture.distance);
+  }
+
+  function end(event: PointerEvent<HTMLElement>) {
+    const gesture = drag.current;
+    if (!gesture || gesture.pointer !== event.pointerId) return;
+    drag.current = null;
+    setDistance(0);
+    setDragging(false);
+    if (event.type === "pointerup" && gesture.distance === gesture.limit && gesture.x - event.clientX >= gesture.limit) onClear(id);
+  }
+
+  return <li className="notification-row" data-dragging={dragging || undefined} data-revealing={distance > 0 || undefined}
+    style={{ "--notification-offset": `${-distance}px` } as CSSProperties}>
+    <button ref={clearButton} className="notification-clear" type="button" aria-label={`Clear ${title}`} onClick={() => onClear(id)}>
+      <Icon name="close" />Clear
+    </button>
+    <article className="notification-item" onPointerDown={start} onPointerMove={move} onPointerUp={end}
+      onPointerCancel={end} onLostPointerCapture={end}>
+      <span className="row-icon"><Icon name={icon} /></span>
+      <div>
+        <h2>{title}</h2>
+        <p>{id.startsWith("sample-") && "Sample · "}{detail}</p>
+      </div>
+    </article>
+  </li>;
+}
+
 export function Notifications({ bookings, ready }: { bookings: Booking[]; ready: boolean }) {
   const [cleared, setCleared] = useState<string[]>([]);
   const [error, setError] = useState(false);
@@ -32,17 +95,29 @@ export function Notifications({ bookings, ready }: { bookings: Booking[]; ready:
     return () => window.removeEventListener("storage", updateCleared);
   }, []);
 
-  const bookingNotices = bookings.filter(({ id }) => id.startsWith("SKY-DEMO-")).map((booking): Notice => ({
+  const bookingNotices = bookings.filter(({ id }) => id.startsWith("SKY-DEMO-")).map((booking) => ({
     id: booking.id,
     title: "Demo booking saved",
     detail: `${findBookingVehicle(booking.car)?.name ?? "Rental car"} · ${dateLabel(booking.pickup)}`,
-    icon: "calendar",
+    icon: "calendar" as const,
+    created: typeof booking.created === "string" ? Date.parse(booking.created) : NaN,
   }));
-  const updates = [...bookingNotices, ...sampleNotices].filter(({ id }) => !cleared.includes(id));
+  const now = new Date();
+  const today = dayAtOffset(now, 0);
+  const yesterday = dayAtOffset(now, 1);
+  const samples = sampleNotices.map((notice, index) => ({ ...notice, created: index < 4 ? today : index < 8 ? yesterday : dayAtOffset(now, 2) }));
+  const updates = [...bookingNotices, ...samples].filter(({ id }) => !cleared.includes(id));
+  const groups = new Map<number, Notice[]>();
+  for (const notice of updates) {
+    const day = Number.isFinite(notice.created) ? dayAtOffset(new Date(notice.created), 0) : -1;
+    const group = groups.get(day) ?? [];
+    group.push(notice);
+    groups.set(day, group);
+  }
 
-  function clearAll() {
+  function clearNotices(ids: string[]) {
     const dismissed = readClearedNotifications(cleared);
-    const next = [...new Set([...dismissed, ...updates.map(({ id }) => id)])];
+    const next = [...new Set([...dismissed, ...ids])];
     if (!saveLocal(storageKeys.clearedNotifications, JSON.stringify(next))) {
       setError(true);
       return;
@@ -54,20 +129,28 @@ export function Notifications({ bookings, ready }: { bookings: Booking[]; ready:
   return <>
     <SecondaryPageHeader title="Notifications" />
     <div className="notification-actions">
-      <button className="secondary-action" type="button" onClick={clearAll} disabled={!ready || updates.length === 0}>
+      <button className="secondary-action" type="button" onClick={() => clearNotices(updates.map(({ id }) => id))} disabled={!ready || updates.length === 0}>
         <Icon name="close" />Clear all
       </button>
     </div>
     {error && <p className="form-error" role="alert">Couldn’t clear notifications. Try again.</p>}
     <section className="notification-content" aria-label="Rental updates" aria-live="polite">
       {!ready ? <p className="state-copy">Loading notifications…</p> :
-        updates.length ? <ul className="notification-list">{updates.map(({ id, icon, title, detail }) => <li key={id} className="notification-item">
-          <span className="row-icon"><Icon name={icon} /></span>
-          <div>
-            <h2>{title}</h2>
-            <p>{id.startsWith("sample-") && "Sample · "}{detail}</p>
-          </div>
-        </li>)}</ul> : <Empty title="No notifications">New booking updates will appear here.</Empty>}
+        updates.length ? [...groups].sort(([a], [b]) => b - a).map(([day, notices]) => {
+          const date = day === -1 ? null : fullDate.format(day);
+          const relative = day === today ? "Today" : day === yesterday ? "Yesterday" : null;
+          return <details className="notification-group" key={day} open>
+            <summary>
+              <Icon name="right" />
+              <span className="notification-group-date">
+                {relative && <strong>{relative}</strong>}
+                {date ? <time dateTime={calendarDate.format(day)}>{date}</time> : <strong>Date unavailable</strong>}
+              </span>
+              <span className="notification-count" aria-label={`${notices.length} notifications`}>{notices.length}</span>
+            </summary>
+            <ul className="notification-list">{notices.map((notice) => <NotificationRow key={notice.id} notice={notice} onClear={(id) => clearNotices([id])} />)}</ul>
+          </details>;
+        }) : <Empty title="No notifications">New booking updates will appear here.</Empty>}
     </section>
   </>;
 }
