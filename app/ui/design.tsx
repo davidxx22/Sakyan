@@ -32,8 +32,14 @@ export function SecondaryPageHeader({ title, action }: { title: string; action?:
   </header>;
 }
 
-export function PartnerInitial({ name }: { name: string }) {
-  return <span className="partner-initial" aria-hidden="true">{name.charAt(0)}</span>;
+const partnerLogos = new Map([
+  ["David’s Car", "davids-car"],
+  ["Z Car Rental", "z-car-rental"],
+]);
+
+export function PartnerBadge({ name }: { name: string }) {
+  const logo = partnerLogos.get(name);
+  return <span className="partner-badge" data-logo={logo} aria-hidden="true">{!logo && name.charAt(0)}</span>;
 }
 
 export function LocationButton({ area, onClick }: { area: string; onClick: () => void }) {

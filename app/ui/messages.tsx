@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { partners, type Message } from "./data";
-import { Empty, IconButton, PartnerInitial, SecondaryPageHeader } from "./design";
+import { Empty, IconButton, PartnerBadge, SecondaryPageHeader } from "./design";
 import { Icon } from "./icons";
 import { Panel } from "./panels";
 
@@ -78,7 +78,7 @@ export function Messages({ messages, online, ready, onSave }: {
     <div className="message-contacts" aria-label="Rental partner shortcuts">
       {partners.map((partner) => <button type="button" key={partner} className="message-contact"
         aria-label={`New draft for ${partner}`} onClick={() => compose(partner)}>
-        <PartnerInitial name={partner} />
+        <PartnerBadge name={partner} />
         <span>{partner}</span>
       </button>)}
     </div>
@@ -99,7 +99,7 @@ export function Messages({ messages, online, ready, onSave }: {
               if (drafts.length) setPanel({ type: "drafts", partner });
               else compose(partner);
             }}>
-              <PartnerInitial name={partner} />
+              <PartnerBadge name={partner} />
               <span className="message-thread-copy">
                 <strong>{partner}</strong>
                 <span>{preview?.text ?? "No saved drafts"}</span>

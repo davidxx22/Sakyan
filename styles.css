@@ -268,13 +268,36 @@ button, a, input, select { -webkit-tap-highlight-color: transparent; }
 }
 .partner-action { display: inline-flex; min-height: clamp(42px, 12cqw, 50px); align-items: center; margin-top: 10px; padding: 0 16px; border-radius: 9px; background: var(--lime); color: #302248; font-size: clamp(14px, 3.9cqw, 16px); font-weight: 600; }
 .partner-section .section-head { margin-bottom: 8px; }
-.partner-initial { display: inline-grid; flex: none; width: 24px; height: 24px; place-items: center; border-radius: 50%; background: var(--violet-soft); color: var(--violet-ink); font-size: 12px; font-weight: 750; }
+.partner-badge { display: inline-grid; flex: none; width: 24px; height: 24px; place-items: center; border-radius: 50%; background: var(--violet-soft); color: var(--violet-ink); font-size: 12px; font-weight: 750; }
+.partner-badge[data-logo]::before {
+  content: "";
+  background: currentColor;
+  mask-repeat: no-repeat;
+}
+/* Crop the supplied marks inside the badges and tint them with the badge foreground. */
+.partner-badge[data-logo="davids-car"]::before {
+  width: 62%;
+  aspect-ratio: 1;
+  mask-image: url("/assets/davids-car-logo.png");
+  mask-mode: luminance;
+  mask-size: 232% auto;
+  mask-position: center;
+}
+.partner-badge[data-logo="z-car-rental"]::before {
+  width: 76%;
+  aspect-ratio: 3;
+  mask-image: linear-gradient(#000, #000), url("/assets/z-car-rental-logo.png");
+  mask-mode: alpha, luminance;
+  mask-composite: subtract;
+  mask-size: 100% 100%, 193% auto;
+  mask-position: center, 40% 49%;
+}
 .home-sheet .partner-section .section-head { margin-bottom: 14px; }
 .home-partners { display: flex; flex-wrap: wrap; gap: 14px 16px; }
 .home-partner-link { display: grid; width: 88px; justify-items: center; align-content: start; gap: 8px; border-radius: 12px; color: var(--secondary); font-size: 13px; font-weight: 550; text-align: center; overflow-wrap: anywhere; }
-.home-partner-link .partner-initial { width: 56px; height: 56px; background: var(--indigo); color: #fff; font-size: 23px; transition: background var(--easing); }
+.home-partner-link .partner-badge { width: 56px; height: 56px; background: var(--indigo); color: #fff; font-size: 23px; transition: background var(--easing); }
 @media (hover: hover) {
-  .home-partner-link:hover .partner-initial { background: var(--violet); }
+  .home-partner-link:hover .partner-badge { background: var(--violet); }
 }
 .results-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
 .results-actions { display: flex; flex: none; align-items: center; gap: 8px; }
@@ -555,8 +578,8 @@ dialog[open] { animation: panel-enter 180ms ease-out both; }
 .message-search-toggle { border-radius: 50%; color: var(--violet-ink); }
 .message-contacts { display: flex; gap: 12px; margin-bottom: 22px; }
 .message-contact { display: grid; gap: 8px; width: 92px; justify-items: center; padding: 4px 0; border: 0; border-radius: 12px; background: transparent; color: var(--secondary); font-size: 12px; font-weight: 600; text-align: center; }
-.message-contact:hover .partner-initial { background: var(--violet); color: #fff; }
-.message-contact .partner-initial { width: 56px; height: 56px; font-size: 22px; }
+.message-contact:hover .partner-badge { background: var(--violet); color: #fff; }
+.message-contact .partner-badge { width: 56px; height: 56px; font-size: 22px; }
 .message-search { position: relative; display: flex; gap: 8px; align-items: center; min-height: 44px; padding: 0 10px; margin-bottom: 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--soft); color: var(--muted); }
 .message-search .icon { width: 17px; height: 17px; }
 .message-search input { width: 100%; min-width: 0; min-height: 42px; border: 0; background: transparent; color: var(--ink); }
@@ -566,7 +589,7 @@ dialog[open] { animation: panel-enter 180ms ease-out both; }
 .message-threads, .message-list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .message-thread { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 12px; align-items: center; width: 100%; min-height: 70px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--paper); text-align: start; }
 .message-thread:hover { background: var(--soft); }
-.message-thread .partner-initial { width: 44px; height: 44px; font-size: 17px; }
+.message-thread .partner-badge { width: 44px; height: 44px; font-size: 17px; }
 .message-thread-copy, .message-thread-meta { display: grid; gap: 4px; min-width: 0; }
 .message-thread-copy strong { font-size: 15px; font-weight: 650; }
 .message-thread-copy > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); font-size: 13px; }
