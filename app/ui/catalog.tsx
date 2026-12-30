@@ -147,7 +147,7 @@ function FeaturedPartnerCarousel() {
           <div className="partner-copy">
             <p>Featured rental partner</p><h2>{partner}</h2>
             <a className="partner-action" href={href} tabIndex={current ? undefined : -1}>
-              Browse cars <Icon name="arrow" />
+              Browse cars
             </a>
           </div>
           <img className="partner-vehicle" src="/assets/tucson-partner-cutout.webp" width={840} height={505} alt="Hyundai Tucson" />
@@ -232,8 +232,8 @@ export function Home({ area, onLocation, onVehicle, onArea }: CatalogActions & {
         <span><strong>Find cars near you</strong><small>Browse by pickup area</small></span>
         <span className="arrow"><Icon name="right" /></span>
       </button>
-      <HomeCarRow title="Cars near you" cars={filterCars(nearbyFilters)} href={catalogHref(nearbyFilters)}
-        linkLabel="See all cars near you" onVehicle={onVehicle} />
+      <HomeCarRow title="Available near you" cars={filterCars(nearbyFilters)} href={catalogHref(nearbyFilters)}
+        linkLabel="See all available cars near you" onVehicle={onVehicle} />
       <HomeCarRow title="Featured cars" cars={vehicles} href="/cars/"
         linkLabel="See all cars" onVehicle={onVehicle} />
     </div>
