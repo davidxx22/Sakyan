@@ -111,15 +111,7 @@ export function Messages({ messages, online, ready, onSave }: {
       <input id="message-search" type="search" placeholder="Search conversations" value={query}
         onChange={(event) => setQuery(event.target.value)} autoComplete="off" />
     </form>
-    {ready && threads.length > 0 && <div className="message-contacts" role="group" aria-label="Rental partner shortcuts">
-      {threads.map(({ partner }) => <button type="button" key={partner} className="message-contact"
-        aria-label={`New draft for ${partner}`} onClick={() => compose(partner)}>
-        <PartnerBadge name={partner} />
-        <span className="message-contact-name" title={partner}>{partner}</span>
-      </button>)}
-    </div>}
-    <section className="message-inbox" aria-labelledby="message-inbox-title">
-      <h2 className="section-title" id="message-inbox-title">Chats</h2>
+    <section aria-label="Conversations">
       {!online && <p className="message-note" role="status">You’re offline. You can still read chats and save drafts.</p>}
       {!ready ? <p className="state-copy" role="status">Loading chats…</p> : matchingThreads.length === 0 ?
         <p className="state-copy" role="status">No matching conversations.</p> :

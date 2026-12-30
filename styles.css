@@ -299,15 +299,13 @@ button, a, input, select { -webkit-tap-highlight-color: transparent; }
 }
 .partner-badge:is([data-logo="golden-car-rental"], [data-logo="lakbay-wheels"])::before { mix-blend-mode: multiply; }
 .home-sheet .partner-section .section-head { margin-bottom: 14px; }
-:is(.home-partners, .message-contacts) { display: flex; }
-:is(.home-partner-link, .message-contact) { display: grid; flex: 0 0 78px; grid-template-columns: minmax(0, 1fr); gap: 8px; justify-items: center; border-radius: 12px; color: var(--secondary); text-align: center; }
-:is(.home-partner-link, .message-contact) .partner-badge { width: 64px; height: 64px; font-size: 24px; }
-.home-partners { --home-partner-gap: 14px; column-gap: var(--home-partner-gap); overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; scroll-snap-type: x mandatory; }
-.home-partner-link { min-width: 0; align-content: start; font-size: 13px; font-weight: 550; scroll-snap-align: start; }
+.home-partners { --home-partner-gap: 14px; display: flex; column-gap: var(--home-partner-gap); overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; scroll-snap-type: x mandatory; }
+.home-partner-link { display: grid; flex: 0 0 78px; grid-template-columns: minmax(0, 1fr); min-width: 0; gap: 8px; justify-items: center; align-content: start; border-radius: 12px; color: var(--secondary); text-align: center; font-size: 13px; font-weight: 550; scroll-snap-align: start; }
+.home-partner-link .partner-badge { width: 64px; height: 64px; font-size: 24px; }
 .home-partner-link:focus-visible { outline-offset: -2px; }
 .home-partner-name { max-width: 100%; overflow-wrap: anywhere; }
 @media (hover: hover) {
-  :is(.home-partner-link, .message-contact):hover .partner-badge { background: var(--partner-badge-hover); }
+  .home-partner-link:hover .partner-badge { background: var(--partner-badge-hover); }
 }
 .results-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
 .results-actions { display: flex; flex: none; align-items: center; gap: 8px; }
@@ -575,7 +573,7 @@ dialog[open] { animation: panel-enter 180ms ease-out both; }
 :root:has(.secondary-page-shell), body:has(.secondary-page-shell), .secondary-page-shell,
 .secondary-page-shell :is(.pull-refresh, .screen) { background: var(--paper); }
 .secondary-page-shell .pull-refresh-indicator { color: var(--violet-ink); }
-.screen.secondary-page { --secondary-page-gutter: clamp(16px, 4.5vw, 32px); width: min(100%, 720px); min-height: 100dvh; padding: calc(16px + var(--safe-top)) var(--secondary-page-gutter) max(32px, env(safe-area-inset-bottom, 0px)); }
+.screen.secondary-page { width: min(100%, 720px); min-height: 100dvh; padding: calc(16px + var(--safe-top)) clamp(16px, 4.5vw, 32px) max(32px, env(safe-area-inset-bottom, 0px)); }
 .secondary-page-header { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; align-items: center; gap: 8px; margin-bottom: 20px; }
 .secondary-page-header h1 { font-size: clamp(20px, 4vw, 26px); font-weight: 700; text-align: center; letter-spacing: -.025em; }
 .secondary-page-back { padding: 0; border-radius: 50%; color: var(--violet-ink); }
@@ -646,17 +644,6 @@ dialog[open] { animation: panel-enter 180ms ease-out both; }
 :root[data-theme="dark"] .form-error { color: #ffb5bf; }
 .panel-form textarea { width: 100%; padding: 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--soft); color: var(--ink); font: inherit; resize: vertical; }
 .message-search { margin-bottom: 12px; }
-.message-contacts { --message-contact-gap: 6px; column-gap: var(--message-contact-gap); margin-bottom: 22px; padding: 4px 0; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; scroll-snap-type: x proximity; }
-.message-contact { min-width: 0; padding: 4px 0; border: 0; background: transparent; font-size: 12px; font-weight: 600; scroll-snap-align: start; }
-@media (max-width: 480px) {
-  .message-contacts { margin-inline-end: calc(-1 * var(--secondary-page-gutter)); padding-inline-end: var(--secondary-page-gutter); }
-  /* Place the center of the fifth avatar at the screen edge. */
-  .message-contact { flex-basis: calc((100% + var(--secondary-page-gutter) - 4 * var(--message-contact-gap)) / 4.5); }
-  .message-contact .partner-badge { width: min(64px, calc(100% + var(--message-contact-gap) - 20px)); height: auto; aspect-ratio: 1; }
-}
-.message-contact:focus-visible { outline-offset: -2px; }
-.message-contact-name { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.message-inbox .section-title { margin-bottom: 10px; }
 .message-note { color: var(--muted); font-size: 13px; line-height: 1.45; margin-bottom: 12px; }
 .message-threads, .message-list { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
 .message-thread { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; align-items: center; width: 100%; min-height: 64px; padding: 7px 4px; border: 0; border-radius: 12px; background: transparent; text-align: start; }
