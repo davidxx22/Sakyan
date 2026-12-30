@@ -575,8 +575,9 @@ dialog[open] { animation: panel-enter 180ms ease-out both; }
 .notification-group-date { display: grid; flex: 1; gap: 3px; font-size: 15px; }
 .notification-group-date > time { color: var(--muted); font-size: 13px; }
 .notification-count { min-width: 28px; padding: 4px 7px; border-radius: 9px; background: var(--soft); color: var(--secondary); font-size: 13px; text-align: center; }
-.notification-list { display: grid; gap: 10px; margin: 0; padding: 0 0 6px; list-style: none; }
-.notification-row { --notification-clear-width: 80px; --notification-clear-gap: 8px; position: relative; isolation: isolate; overflow: clip; overflow-clip-margin: 8px; }
+/* Keep swiped cards inside the page gutter and leave room for their shadows. */
+.notification-list { display: grid; gap: 10px; margin: 0; padding: 0 0 6px; list-style: none; clip-path: inset(-18px -14px); }
+.notification-row { --notification-clear-width: 80px; --notification-clear-gap: 8px; position: relative; isolation: isolate; }
 .notification-clear { position: absolute; inset: 0 0 0 auto; display: grid; width: var(--notification-clear-width); margin-inline-start: var(--notification-clear-gap); place-content: center; justify-items: center; gap: 4px; border-radius: 14px; font-size: 13px; font-weight: 650; opacity: 0; pointer-events: none; }
 .notification-clear .icon { width: 16px; height: 16px; }
 .notification-row[data-revealing] .notification-clear, .notification-clear:focus-visible { opacity: 1; pointer-events: auto; }
@@ -588,13 +589,13 @@ dialog[open] { animation: panel-enter 180ms ease-out both; }
   padding: 14px;
   border-radius: 14px;
   background: var(--paper);
-  box-shadow: 0 2px 8px #211b3614, 0 1px 2px #211b360d;
+  box-shadow: 0 3px 10px #211b361a, 0 1px 3px #211b3610;
   touch-action: pan-y pinch-zoom;
   user-select: none;
   transform: translateX(var(--notification-offset, 0px));
   transition: transform var(--easing);
 }
-:root[data-theme="dark"] .notification-item { box-shadow: 0 2px 8px #0005, 0 1px 2px #0003; }
+:root[data-theme="dark"] .notification-item { box-shadow: 0 3px 10px #0005, 0 1px 3px #0003; }
 .notification-row[data-dragging] .notification-item { transition: none; }
 .notification-row:not([data-dragging]) .notification-clear:focus-visible + .notification-item { transform: translateX(calc(0px - var(--notification-clear-width) - var(--notification-clear-gap))); }
 .notification-item h2 { font-size: 15px; font-weight: 650; }
