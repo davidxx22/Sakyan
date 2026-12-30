@@ -589,13 +589,13 @@ dialog[open] { animation: panel-enter 180ms ease-out both; }
   padding: 14px;
   border-radius: 14px;
   background: var(--paper);
-  box-shadow: 0 3px 10px #211b361a, 0 1px 3px #211b3610;
+  box-shadow: 0 3px 10px #211b3615, 0 1px 3px #211b360d;
   touch-action: pan-y pinch-zoom;
   user-select: none;
   transform: translateX(var(--notification-offset, 0px));
   transition: transform var(--easing);
 }
-:root[data-theme="dark"] .notification-item { box-shadow: 0 3px 10px #0005, 0 1px 3px #0003; }
+:root[data-theme="dark"] .notification-item { box-shadow: 0 3px 10px #0004, 0 1px 3px #00000029; }
 .notification-row[data-dragging] .notification-item { transition: none; }
 .notification-row:not([data-dragging]) .notification-clear:focus-visible + .notification-item { transform: translateX(calc(0px - var(--notification-clear-width) - var(--notification-clear-gap))); }
 .notification-icon[data-icon="calendar"] { color: #2563bc; background: #eaf2ff; }
