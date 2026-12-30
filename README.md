@@ -38,7 +38,7 @@ After deploying, open the HTTPS deployment URL on your phone. Use **Profile → 
 - Use transparent vehicle cutouts for featured partner ads so the banner artwork shows around each car.
 - Vehicle cards use fixed sample star ratings, and partner initials serve as temporary logos.
 - Search matches vehicle names, partner names and pickup areas. Pickup areas are selected from the catalog. The demo uses whole rental days, a ₱100 service fee and a Pending status for newly saved bookings.
-- Bookings, message drafts, pickup-area preferences and appearance are stored in the current browser. The Messages inbox groups drafts by partner and supports searching draft text. New demo bookings appear on the Notifications page. **Clear all** dismisses existing notices on this device while keeping the bookings. Partner registration remains a coming-soon screen.
+- Bookings, message drafts, pickup-area preferences and appearance are stored in the current browser. The Messages inbox groups drafts by partner and supports searching draft text. Notifications shows sample rental updates and notices from new demo bookings. **Clear all** dismisses existing notices on this device while keeping the bookings. Partner registration remains a coming-soon screen.
 - The surviving files contained no backend configuration. Live inventory, authentication and account editing, payments, booking approval, partner delivery of messages and push notifications require integrations. Demo bookings and message drafts stay on the device.
 - Offline, the app screens, local search, saved booking details, demo booking creation, notifications and drafts remain usable. An offline banner and the Messages page explain connection limits. Uncached pages show a fallback with a link back to Sakyan.
 

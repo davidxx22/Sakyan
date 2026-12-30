@@ -266,7 +266,8 @@ button, a, input, select { -webkit-tap-highlight-color: transparent; }
   filter: drop-shadow(0 6px 8px #26165680);
   pointer-events: none;
 }
-.partner-action { display: inline-flex; min-height: clamp(42px, 12cqw, 50px); align-items: center; margin-top: 10px; padding: 0 16px; border-radius: 9px; background: var(--lime); color: #302248; font-size: clamp(14px, 3.9cqw, 16px); font-weight: 600; }
+.partner-action { display: inline-flex; min-height: clamp(42px, 12cqw, 50px); align-items: center; gap: 4px; margin-top: 10px; padding: 0 10px; border-radius: 9px; background: var(--lime); color: #302248; font-size: clamp(14px, 3.9cqw, 16px); font-weight: 600; white-space: nowrap; }
+.partner-action .icon { width: 16px; height: 16px; }
 .partner-section .section-head { margin-bottom: 8px; }
 .partner-badge { display: inline-grid; flex: none; width: 24px; height: 24px; place-items: center; border-radius: 50%; background: var(--violet-soft); color: var(--violet-ink); font-size: 12px; font-weight: 750; }
 .davids-car-mark { display: block; width: 70%; height: auto; }

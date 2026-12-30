@@ -147,7 +147,7 @@ function FeaturedPartnerCarousel() {
           <div className="partner-copy">
             <p>Featured rental partner</p><h2>{partner}</h2>
             <a className="partner-action" href={href} tabIndex={current ? undefined : -1}>
-              Browse cars
+              Browse cars <Icon name="right" />
             </a>
           </div>
           <img className="partner-vehicle" src="/assets/tucson-partner-cutout.webp" width={840} height={505} alt="Hyundai Tucson" />
