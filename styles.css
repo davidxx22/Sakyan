@@ -204,7 +204,7 @@ button, a, input, select { -webkit-tap-highlight-color: transparent; }
 .chip[aria-pressed="true"] { border-color: transparent; background: var(--violet-soft); color: var(--violet-ink); }
 .chip .icon { width: 16px; height: 16px; }
 .chip .count { color: var(--muted); font-size: 11px; }
-.partner-carousel { --partner-purple: #442eaf; }
+.partner-carousel { --partner-purple: #442eaf; container-type: inline-size; }
 .partner-carousel-track {
   position: relative;
   display: grid;
@@ -235,7 +235,7 @@ button, a, input, select { -webkit-tap-highlight-color: transparent; }
   aspect-ratio: 275 / 145;
   min-height: 144px;
   max-height: 248px;
-  grid-template-columns: minmax(0, 1fr) min(42%, 240px);
+  grid-template-columns: minmax(0, 1fr) min(39%, 240px);
   overflow: hidden;
   border-radius: 16px;
   background: var(--partner-purple);
@@ -250,23 +250,28 @@ button, a, input, select { -webkit-tap-highlight-color: transparent; }
   mask-image: linear-gradient(105deg, transparent 18%, #000 58%);
   pointer-events: none;
 }
-.partner-copy { position: relative; z-index: 1; display: grid; align-content: center; justify-items: start; gap: 6px; padding: 16px 24px; }
-.partner-copy p { color: #e6dcff; font-size: 13px; }
-.partner-copy h2 { font-size: 28px; font-weight: 750; line-height: 1.1; letter-spacing: -.035em; }
+.partner-copy { position: relative; z-index: 1; display: grid; align-content: center; justify-items: start; gap: 6px; padding: 14px 4px 14px clamp(14px, 4.5cqw, 36px); }
+.partner-copy p { color: #e6dcff; font-size: clamp(13px, 4.5cqw, 18px); }
+.partner-copy h2 { font-size: clamp(22px, 8.25cqw, 42px); font-weight: 750; line-height: 1.1; letter-spacing: -.035em; }
 .partner-vehicle {
   position: absolute;
-  inset-inline-end: 8px;
+  inset-inline-end: clamp(-56px, calc(85px - 35cqw), -14px);
   bottom: 4px;
-  width: min(calc(100% - 164px), 304px);
+  width: min(calc(113% - 155px), 404px);
   height: auto;
-  transform: scale(1.18);
-  transform-origin: left bottom;
   filter: drop-shadow(0 6px 8px #26165680);
   pointer-events: none;
 }
-.partner-action { position: relative; inset-block-start: 6px; display: inline-flex; min-height: 38px; align-items: center; margin-top: 4px; padding: 0 16px; border: 0; border-radius: 20px; background: var(--lime); color: #302248; font-size: 12px; font-weight: 700; }
+.partner-action { display: inline-flex; min-height: clamp(42px, 12cqw, 50px); align-items: center; margin-top: 10px; padding: 0 16px; border-radius: 9px; background: var(--lime); color: #302248; font-size: clamp(14px, 3.9cqw, 16px); font-weight: 700; }
 .partner-section .section-head { margin-bottom: 8px; }
 .partner-initial { display: inline-grid; flex: none; width: 24px; height: 24px; place-items: center; border-radius: 50%; background: var(--violet-soft); color: var(--violet-ink); font-size: 12px; font-weight: 750; }
+.home-sheet .partner-section .section-head { margin-bottom: 14px; }
+.home-partners { display: flex; flex-wrap: wrap; gap: 14px 16px; }
+.home-partner-link { display: grid; width: 88px; justify-items: center; align-content: start; gap: 8px; border-radius: 12px; color: var(--secondary); font-size: 13px; font-weight: 550; text-align: center; overflow-wrap: anywhere; }
+.home-partner-link .partner-initial { width: 56px; height: 56px; background: var(--indigo); color: #fff; font-size: 23px; transition: background var(--easing); }
+@media (hover: hover) {
+  .home-partner-link:hover .partner-initial { background: var(--violet); }
+}
 .results-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
 .results-actions { display: flex; flex: none; align-items: center; gap: 8px; }
 .results-head .icon-button, .booking-controls .icon-button { width: 40px; height: 40px; }
@@ -498,9 +503,6 @@ dialog[open] { animation: panel-enter 180ms ease-out both; }
   .home-vehicles .vehicle-card:focus-visible { outline-offset: -3px; }
   .vehicle-card, .booking-card { border-radius: 12px; }
   .profile-groups { grid-template-columns: 1fr; }
-  .partner-copy { padding-inline: 16px 8px; }
-  .partner-copy h2 { font-size: clamp(19px, 6vw, 26px); }
-  .partner-action { min-height: 34px; padding-inline: 14px; }
   .toast { bottom: calc(80px + env(safe-area-inset-bottom)); }
   dialog { inset: auto 0 0; width: min(100%, 480px); max-width: none; margin: 0 auto; padding-block-end: max(20px, env(safe-area-inset-bottom)); border-radius: 20px 20px 0 0; }
 }

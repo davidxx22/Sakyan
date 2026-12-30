@@ -220,12 +220,13 @@ export function Home({ area, onLocation, onVehicle, onArea }: CatalogActions & {
       <SearchBar query={query} onQuery={setQuery}
         onSubmit={() => { location.assign(catalogHref({ ...emptyFilters, query, area })); }} />
       <FeaturedPartnerCarousel />
-      <section className="partner-section" aria-label="Our Partners">
-        <SectionHead title="Our Partners" />
-        <div className="chip-list">
+      <section className="partner-section" aria-label="Our partners">
+        <SectionHead title="Our partners" />
+        <div className="home-partners">
           {partners.map((partner) =>
-            <a key={partner} className="chip" href={catalogHref({ ...emptyFilters, partner })}>
-              <PartnerLabel name={partner} />
+            <a key={partner} className="home-partner-link" href={catalogHref({ ...emptyFilters, partner })}>
+              <PartnerInitial name={partner} />
+              <span>{partner}</span>
             </a>)}
         </div>
       </section>
