@@ -268,7 +268,9 @@ button, a, input, select { -webkit-tap-highlight-color: transparent; }
 }
 .partner-action { display: inline-flex; min-height: clamp(42px, 12cqw, 50px); align-items: center; margin-top: 10px; padding: 0 16px; border-radius: 9px; background: var(--lime); color: #302248; font-size: clamp(14px, 3.9cqw, 16px); font-weight: 600; }
 .partner-section .section-head { margin-bottom: 8px; }
-.partner-badge { display: inline-grid; flex: none; width: 24px; height: 24px; place-items: center; border-radius: 50%; background: var(--violet-soft); color: var(--violet-ink); font-size: 12px; font-weight: 750; }
+.partner-badge { --partner-badge-fill: #ededee; --partner-badge-hover: #e3e3e5; display: inline-grid; flex: none; width: 24px; height: 24px; place-items: center; border-radius: 50%; background: var(--partner-badge-fill); color: #000; font-size: 12px; font-weight: 750; transition: background var(--easing); }
+:root[data-theme="dark"] .partner-badge { --partner-badge-fill: #d7d7da; --partner-badge-hover: #c9c9cd; }
+.partner-badge[data-logo="davids-car"] { color: #d03833; }
 .davids-car-mark { display: block; width: 70%; height: auto; }
 .partner-badge[data-logo="z-car-rental"]::before {
   content: "";
@@ -285,9 +287,9 @@ button, a, input, select { -webkit-tap-highlight-color: transparent; }
 .home-sheet .partner-section .section-head { margin-bottom: 14px; }
 .home-partners { display: flex; flex-wrap: wrap; gap: 14px 16px; }
 .home-partner-link { display: grid; width: 88px; justify-items: center; align-content: start; gap: 8px; border-radius: 12px; color: var(--secondary); font-size: 13px; font-weight: 550; text-align: center; overflow-wrap: anywhere; }
-.home-partner-link .partner-badge { width: 56px; height: 56px; background: var(--indigo); color: #fff; font-size: 23px; transition: background var(--easing); }
+.home-partner-link .partner-badge { width: 56px; height: 56px; font-size: 23px; }
 @media (hover: hover) {
-  .home-partner-link:hover .partner-badge { background: var(--violet); }
+  :is(.home-partner-link, .message-contact):hover .partner-badge { background: var(--partner-badge-hover); }
 }
 .results-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
 .results-actions { display: flex; flex: none; align-items: center; gap: 8px; }
@@ -621,7 +623,6 @@ dialog[open] { animation: panel-enter 180ms ease-out both; }
 .message-contact { display: grid; flex: 0 0 78px; grid-template-columns: minmax(0, 1fr); gap: 8px; justify-items: center; padding: 4px 0; border: 0; border-radius: 12px; background: transparent; color: var(--secondary); font-size: 12px; font-weight: 600; text-align: center; }
 .message-contact:focus-visible { outline-offset: -2px; }
 .message-contact-name { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.message-contact:hover .partner-badge { background: var(--violet); color: #fff; }
 .message-contact .partner-badge { width: 64px; height: 64px; font-size: 24px; }
 .message-inbox .section-title { margin-bottom: 10px; }
 .message-note { color: var(--muted); font-size: 13px; line-height: 1.45; margin-bottom: 12px; }
