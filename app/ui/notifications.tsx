@@ -34,8 +34,10 @@ function NotificationRow({ notice, onClear }: { notice: Notice; onClear: (id: st
   const [dragging, setDragging] = useState(false);
 
   function start(event: PointerEvent<HTMLElement>) {
-    if (!event.isPrimary || event.button !== 0 || !clearButton.current) return;
-    drag.current = { pointer: event.pointerId, x: event.clientX, y: event.clientY, limit: clearButton.current.offsetWidth, distance: 0, active: false };
+    const button = clearButton.current;
+    if (!event.isPrimary || event.button !== 0 || !button) return;
+    const limit = button.offsetWidth + parseFloat(getComputedStyle(button).marginInlineStart);
+    drag.current = { pointer: event.pointerId, x: event.clientX, y: event.clientY, limit, distance: 0, active: false };
     event.currentTarget.setPointerCapture(event.pointerId);
   }
 
