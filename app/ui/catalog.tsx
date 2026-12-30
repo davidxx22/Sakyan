@@ -226,7 +226,7 @@ export function Home({ area, onLocation, onVehicle, onArea }: CatalogActions & {
           {partners.map((partner) =>
             <a key={partner} className="home-partner-link" href={catalogHref({ ...emptyFilters, partner })}>
               <PartnerBadge name={partner} />
-              <span>{partner}</span>
+              <span className="home-partner-name" title={partner}>{partner}</span>
             </a>)}
         </div>
       </section>
