@@ -143,6 +143,7 @@ export const storageKeys = {
   bookings: "sakyan-demo-bookings",
   clearedNotifications: "sakyan-cleared-notifications",
   messages: "sakyan-demo-messages",
+  seenMessages: "sakyan-seen-messages",
   theme: "sakyan-demo-theme",
   area: "sakyan-demo-area",
 } as const;
@@ -183,6 +184,10 @@ export function readClearedNotifications(fallback: string[] = []) {
 
 export function readMessages(fallback: Message[] = []) {
   return readList(storageKeys.messages, isMessage, fallback);
+}
+
+export function readSeenMessages(fallback: string[] = []) {
+  return readList(storageKeys.seenMessages, (id): id is string => typeof id === "string", fallback);
 }
 
 export function readPreference(key: string) {

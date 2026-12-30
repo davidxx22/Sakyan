@@ -1,16 +1,24 @@
-import { useState, type FormEvent } from "react";
-import { partners, type Message } from "./data";
-import { Empty, IconButton, PartnerBadge, SecondaryPageHeader } from "./design";
+import { useEffect, useState, type FormEvent } from "react";
+import { partners, readSeenMessages, saveLocal, storageKeys, type Message } from "./data";
+import { PartnerBadge, SecondaryPageHeader } from "./design";
 import { Icon } from "./icons";
 import { Panel } from "./panels";
 
-type MessagePanel = { type: "compose" | "drafts"; partner: string };
+type MessagePanel = { type: "compose" | "chat"; partner: string };
+type ChatEntry = Message & { kind: "draft" | "sample"; unread?: boolean };
 
-const draftDate = new Intl.DateTimeFormat("en-PH", { month: "short", day: "numeric" });
+const sampleReplies: readonly ChatEntry[] = [
+  { id: "sample-reply-z-pickup", partner: "Z Car Rental", text: "Hi David! What time would you like to pick up the Tucson?", created: "2026-05-21T14:15:00+08:00", kind: "sample", unread: true },
+  { id: "sample-reply-david-innova", partner: "David’s Car", text: "The Innova Silver is available for pickup in Buhangin.", created: "2026-05-21T10:30:00+08:00", kind: "sample" },
+];
 
-function formatDraftDate(created: string) {
+const messageDate = new Intl.DateTimeFormat("en-PH", { month: "short", day: "numeric" });
+const messageTime = new Intl.DateTimeFormat("en-PH", { hour: "numeric", minute: "2-digit" });
+
+function formatMessageDate(created: string) {
   const date = new Date(created);
-  return Number.isFinite(date.getTime()) ? draftDate.format(date) : "";
+  if (!Number.isFinite(date.getTime())) return "";
+  return (date.toDateString() === new Date().toDateString() ? messageTime : messageDate).format(date);
 }
 
 function DraftForm({ initialPartner, ready, onSave, onClose }: {
@@ -48,19 +56,41 @@ export function Messages({ messages, online, ready, onSave }: {
   messages: Message[]; online: boolean; ready: boolean; onSave: (partner: string, text: string) => boolean;
 }) {
   const [panel, setPanel] = useState<MessagePanel | null>(null);
-  const [searchOpen, setSearchOpen] = useState(false);
-  const [query, setQuery] = useState("");
-  const search = query.trim().toLocaleLowerCase();
+  const [seen, setSeen] = useState<string[]>([]);
 
+  useEffect(() => {
+    function syncSeen() {
+      setSeen(readSeenMessages());
+    }
+    syncSeen();
+    window.addEventListener("storage", syncSeen);
+    return () => window.removeEventListener("storage", syncSeen);
+  }, []);
+
+  const entries: ChatEntry[] = [...messages.map((draft): ChatEntry => ({ ...draft, kind: "draft" })), ...sampleReplies];
+  const timestamp = (entry?: ChatEntry) => Date.parse(entry?.created ?? "") || 0;
   const threads = partners.map((partner) => {
-    const drafts = messages.filter((draft) => draft.partner === partner);
-    const nameMatches = partner.toLocaleLowerCase().includes(search);
-    const preview = nameMatches ? drafts[0] : drafts.find((draft) => draft.text.toLocaleLowerCase().includes(search));
-    return { partner, drafts, preview, nameMatches };
-  }).filter(({ nameMatches, preview }) => nameMatches || preview);
+    const chat = entries.filter((entry) => entry.partner === partner).sort((a, b) => timestamp(b) - timestamp(a));
+    const unread = chat.filter((entry) => entry.unread && !seen.includes(entry.id));
+    return { partner, chat, preview: chat[0], unread };
+  }).sort((a, b) => timestamp(b.preview) - timestamp(a.preview));
+  const openChat = panel?.type === "chat" ? threads.find(({ partner }) => partner === panel.partner) : undefined;
 
-  function compose(partner = partners[0]) {
+  function compose(partner: string) {
     setPanel({ type: "compose", partner });
+  }
+
+  function openThread({ partner, chat, unread }: (typeof threads)[number]) {
+    if (chat.length === 0) {
+      compose(partner);
+      return;
+    }
+    if (unread.length) {
+      const next = [...new Set([...readSeenMessages(seen), ...unread.map(({ id }) => id)])];
+      saveLocal(storageKeys.seenMessages, JSON.stringify(next));
+      setSeen(next);
+    }
+    setPanel({ type: "chat", partner });
   }
 
   function closePanel() {
@@ -68,60 +98,44 @@ export function Messages({ messages, online, ready, onSave }: {
   }
 
   return <>
-    <SecondaryPageHeader title="Messages" action={
-      <IconButton name={searchOpen ? "close" : "search"} label={searchOpen ? "Close search" : "Search drafts"}
-        className="message-search-toggle" onClick={() => {
-          setSearchOpen(!searchOpen);
-          if (searchOpen) setQuery("");
-        }} />
-    } />
-    <div className="message-contacts" aria-label="Rental partner shortcuts">
+    <SecondaryPageHeader title="Messages" />
+    <div className="message-contacts" role="group" aria-label="Rental partner shortcuts">
       {partners.map((partner) => <button type="button" key={partner} className="message-contact"
         aria-label={`New draft for ${partner}`} onClick={() => compose(partner)}>
         <PartnerBadge name={partner} />
-        <span>{partner}</span>
+        <span className="message-contact-name" title={partner}>{partner}</span>
       </button>)}
     </div>
-    {searchOpen && <label className="message-search">
-      <Icon name="search" />
-      <span className="clip-label">Search partners or drafts</span>
-      <input type="search" placeholder="Search partners or drafts" value={query} autoFocus
-        onChange={(event) => setQuery(event.target.value)} />
-    </label>}
     <section className="message-inbox" aria-labelledby="message-inbox-title">
-      <h2 className="section-title" id="message-inbox-title">Draft inbox</h2>
-      <p className="message-note" role={online ? undefined : "status"}>{online ? "Demo drafts stay on this device." :
-        "You’re offline. You can still read and save drafts."}</p>
-      {!ready ? <p className="state-copy" role="status">Loading drafts…</p> :
-        threads.length ? <ul className="message-threads">{threads.map(({ partner, drafts, preview }) =>
-          <li key={partner}>
-            <button type="button" className="message-thread" onClick={() => {
-              if (drafts.length) setPanel({ type: "drafts", partner });
-              else compose(partner);
-            }}>
+      <h2 className="section-title" id="message-inbox-title">Chats</h2>
+      {!online && <p className="message-note" role="status">You’re offline. You can still read chats and save drafts.</p>}
+      {!ready ? <p className="state-copy" role="status">Loading chats…</p> :
+        <ul className="message-threads">{threads.map((thread) => {
+          const { partner, preview, unread } = thread;
+          return <li key={partner}>
+            <button type="button" className="message-thread" data-unread={unread.length > 0 || undefined} onClick={() => openThread(thread)}>
               <PartnerBadge name={partner} />
               <span className="message-thread-copy">
                 <strong>{partner}</strong>
-                <span>{preview?.text ?? "No saved drafts"}</span>
+                <span>{preview && (preview.kind === "draft" ? "Draft: " : "Sample · ")}{preview?.text ?? "No messages yet"}</span>
               </span>
-              {preview ? <span className="message-thread-meta">
-                {formatDraftDate(preview.created)}
-                <span className="message-draft-count">{drafts.length}<span className="clip-label"> saved {drafts.length === 1 ? "draft" : "drafts"}</span></span>
-              </span> : <Icon name="right" />}
+              {preview && <span className="message-thread-meta">
+                <span>{formatMessageDate(preview.created)}</span>
+                {unread.length > 0 && <span className="message-unread-count">{unread.length}<span className="clip-label"> unread {unread.length === 1 ? "message" : "messages"}</span></span>}
+              </span>}
             </button>
-          </li>)}</ul> :
-          <Empty title="No matching drafts">Try a different partner name or message.</Empty>}
+          </li>;
+        })}</ul>}
     </section>
-    <div className="message-actions">
-      <button className="primary-action" type="button" onClick={() => compose()}><Icon name="plus" />New draft</button>
-    </div>
     {panel && <Panel title={panel.type === "compose" ? "New draft" : panel.partner} close={closePanel}>
       {panel.type === "compose" ?
         <DraftForm initialPartner={panel.partner} ready={ready} onSave={onSave} onClose={closePanel} /> :
         <div className="panel-stack">
-          <ul className="message-list" aria-label="Saved drafts">
-            {messages.filter((draft) => draft.partner === panel.partner).map((draft) =>
-              <li key={draft.id} className="state-copy message-content">{draft.text}</li>)}
+          <ul className="message-list" aria-label="Chat history">
+            {openChat?.chat.map((entry) => <li key={entry.id}>
+              <small>{entry.kind === "sample" ? "Sample reply" : "Your draft"}</small>
+              <p className="state-copy message-content">{entry.text}</p>
+            </li>)}
           </ul>
           <button className="primary-action" type="button" onClick={() => compose(panel.partner)}><Icon name="plus" />New draft</button>
         </div>}

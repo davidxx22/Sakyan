@@ -202,7 +202,7 @@ export default function SakyanApp({ screen }: { screen: Screen }) {
     <a className="skip-link" href="#content">Skip to content</a>
     <div className={secondaryPage ? "app-shell secondary-page-shell" : "app-shell"}>
       {!secondaryPage && <Navigation screen={screen} />}
-      <main id="content" className={screen === "messages" ? "messages-main" : undefined} tabIndex={-1}>
+      <main id="content" tabIndex={-1}>
         <PullToRefresh onRefresh={refreshApp}>
           <div className={secondaryPage ? "screen pwa-screen secondary-page" : "screen pwa-screen"}>
             {!pwa.online && screen !== "messages" && <p className="offline-notice" role="status"><strong>You’re offline.</strong>{" "}
