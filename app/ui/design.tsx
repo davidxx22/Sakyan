@@ -1,4 +1,4 @@
-import { useEffect, useState, type MouseEvent, type ReactNode } from "react";
+import { useEffect, useId, useState, type MouseEvent, type ReactNode } from "react";
 import { Icon, type IconName } from "./icons";
 import { city, money, type Vehicle } from "./data";
 
@@ -37,9 +37,30 @@ const partnerLogos = new Map([
   ["Z Car Rental", "z-car-rental"],
 ]);
 
+function DavidCarMark() {
+  const id = useId();
+  const silhouette = `${id}-silhouette`;
+  const mask = `${id}-mask`;
+
+  return <svg className="davids-car-mark" viewBox="0 0 451 352" focusable="false">
+    <defs>
+      {/* Turn the red ink opaque and the pale background transparent at the edges. */}
+      <filter id={silhouette} colorInterpolationFilters="sRGB">
+        <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 -1.95 0 0 1.8" />
+      </filter>
+      <mask id={mask} x="0" y="0" width="451" height="352" maskUnits="userSpaceOnUse" style={{ maskType: "alpha" }}>
+        <image href="/assets/davids-car-logo.png" x="-393" y="-168" width="1199" height="869" filter={`url(#${silhouette})`} />
+      </mask>
+    </defs>
+    <rect width="451" height="352" fill="currentColor" mask={`url(#${mask})`} />
+  </svg>;
+}
+
 export function PartnerBadge({ name }: { name: string }) {
   const logo = partnerLogos.get(name);
-  return <span className="partner-badge" data-logo={logo} aria-hidden="true">{!logo && name.charAt(0)}</span>;
+  return <span className="partner-badge" data-logo={logo} aria-hidden="true">
+    {logo === "davids-car" ? <DavidCarMark /> : !logo && name.charAt(0)}
+  </span>;
 }
 
 export function LocationButton({ area, onClick }: { area: string; onClick: () => void }) {

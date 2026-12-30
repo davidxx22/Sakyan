@@ -269,24 +269,15 @@ button, a, input, select { -webkit-tap-highlight-color: transparent; }
 .partner-action { display: inline-flex; min-height: clamp(42px, 12cqw, 50px); align-items: center; margin-top: 10px; padding: 0 16px; border-radius: 9px; background: var(--lime); color: #302248; font-size: clamp(14px, 3.9cqw, 16px); font-weight: 600; }
 .partner-section .section-head { margin-bottom: 8px; }
 .partner-badge { display: inline-grid; flex: none; width: 24px; height: 24px; place-items: center; border-radius: 50%; background: var(--violet-soft); color: var(--violet-ink); font-size: 12px; font-weight: 750; }
-.partner-badge[data-logo]::before {
+.davids-car-mark { display: block; width: 70%; height: auto; }
+.partner-badge[data-logo="z-car-rental"]::before {
   content: "";
+  width: 76%;
+  aspect-ratio: 3;
   background: currentColor;
   mask-repeat: no-repeat;
   mask-mode: alpha, luminance;
   mask-composite: subtract;
-}
-/* Crop the supplied marks inside the badges and tint them with the badge foreground. */
-.partner-badge[data-logo="davids-car"]::before {
-  width: 70%;
-  aspect-ratio: 1.28;
-  mask-image: linear-gradient(#000, #000), url("/assets/davids-car-logo.png");
-  mask-size: 100% 100%, 266% auto;
-  mask-position: center, 52.5% 32.5%;
-}
-.partner-badge[data-logo="z-car-rental"]::before {
-  width: 76%;
-  aspect-ratio: 3;
   mask-image: linear-gradient(#000, #000), url("/assets/z-car-rental-logo.png");
   mask-size: 100% 100%, 193% auto;
   mask-position: center, 40% 49%;
